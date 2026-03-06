@@ -101,7 +101,7 @@ namespace RiceFlow_Management_System
                 System.Threading.Thread.Sleep(30);
                 Application.DoEvents();
             }
-
+    
             this.Location = original;
         }
 

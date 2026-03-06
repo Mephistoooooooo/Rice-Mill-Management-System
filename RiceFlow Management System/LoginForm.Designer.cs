@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlLogo = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblAppTitle = new System.Windows.Forms.Label();
@@ -42,22 +42,22 @@
             this.lnkForgotPassword = new System.Windows.Forms.LinkLabel();
             this.OpenEyeButtonLogin = new System.Windows.Forms.Button();
             this.CloseEyeButtonLogin = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
+            this.pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
             // 
-            // panel1
+            // pnlLogo
             // 
-            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.lblSubtitle);
-            this.panel1.Controls.Add(this.lblAppTitle);
-            this.panel1.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.panel1.Location = new System.Drawing.Point(30, 130);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(420, 120);
-            this.panel1.TabIndex = 0;
-            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            this.pnlLogo.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlLogo.Controls.Add(this.label1);
+            this.pnlLogo.Controls.Add(this.lblSubtitle);
+            this.pnlLogo.Controls.Add(this.lblAppTitle);
+            this.pnlLogo.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.pnlLogo.Location = new System.Drawing.Point(30, 130);
+            this.pnlLogo.Name = "pnlLogo";
+            this.pnlLogo.Size = new System.Drawing.Size(420, 120);
+            this.pnlLogo.TabIndex = 0;
+            this.pnlLogo.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // label1
             // 
@@ -136,6 +136,7 @@
             this.txtPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
             this.txtPassword.Location = new System.Drawing.Point(33, 285);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '●';
@@ -231,7 +232,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtUsername);
             this.Controls.Add(this.picLogo);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pnlLogo);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -241,8 +242,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "RiceFlow Management System Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pnlLogo.ResumeLayout(false);
+            this.pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -251,7 +252,7 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnlLogo;
         private System.Windows.Forms.Label lblAppTitle;
         private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblSubtitle;
