@@ -80,5 +80,23 @@ namespace RiceFlow_Management_System
         {
             lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
         }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            pnlLogoutConfirm.Visible = true;
+            pnlLogoutConfirm.BringToFront();
+        }
+
+        private void btnLogoutYes_Click(object sender, EventArgs e)
+        {
+            LoginForm login = new LoginForm();
+            login.Show();
+            this.Close();
+        }
+
+        private void btnLogoutNo_Click(object sender, EventArgs e)
+        {
+            pnlLogoutConfirm.Visible = false;
+        }
     }
 }
