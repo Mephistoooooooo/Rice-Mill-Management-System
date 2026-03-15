@@ -54,6 +54,7 @@
             this.pnlLogo.Controls.Add(this.lblAppTitle);
             this.pnlLogo.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.pnlLogo.Location = new System.Drawing.Point(30, 130);
+            this.pnlLogo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.pnlLogo.Name = "pnlLogo";
             this.pnlLogo.Size = new System.Drawing.Size(420, 120);
             this.pnlLogo.TabIndex = 0;
@@ -65,7 +66,8 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.label1.Location = new System.Drawing.Point(3, 96);
+            this.label1.Location = new System.Drawing.Point(4, 96);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(59, 13);
             this.label1.TabIndex = 2;
@@ -76,6 +78,7 @@
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
             this.lblSubtitle.Location = new System.Drawing.Point(82, 59);
+            this.lblSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(167, 15);
             this.lblSubtitle.TabIndex = 2;
@@ -87,20 +90,22 @@
             this.lblAppTitle.AutoSize = true;
             this.lblAppTitle.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAppTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
-            this.lblAppTitle.Location = new System.Drawing.Point(74, 29);
+            this.lblAppTitle.Location = new System.Drawing.Point(92, 29);
+            this.lblAppTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAppTitle.Name = "lblAppTitle";
-            this.lblAppTitle.Size = new System.Drawing.Size(175, 30);
+            this.lblAppTitle.Size = new System.Drawing.Size(137, 30);
             this.lblAppTitle.TabIndex = 1;
-            this.lblAppTitle.Text = "🌾 RiceFlow MS";
+            this.lblAppTitle.Text = "🌾 RiceFlow";
             // 
             // picLogo
             // 
             this.picLogo.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.picLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
             this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
-            this.picLogo.Location = new System.Drawing.Point(171, 92);
+            this.picLogo.Location = new System.Drawing.Point(172, 92);
+            this.picLogo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(64, 64);
+            this.picLogo.Size = new System.Drawing.Size(64, 63);
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picLogo.TabIndex = 1;
             this.picLogo.TabStop = false;
@@ -113,6 +118,7 @@
             this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
             this.txtUsername.Location = new System.Drawing.Point(33, 242);
+            this.txtUsername.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(340, 20);
             this.txtUsername.TabIndex = 2;
@@ -125,6 +131,7 @@
             this.label2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
             this.label2.Location = new System.Drawing.Point(36, 269);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(67, 13);
             this.label2.TabIndex = 3;
@@ -138,6 +145,7 @@
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
             this.txtPassword.Location = new System.Drawing.Point(33, 285);
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '●';
             this.txtPassword.Size = new System.Drawing.Size(340, 20);
@@ -150,6 +158,7 @@
             this.lblError.AutoSize = true;
             this.lblError.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(82)))), ((int)(((byte)(82)))));
             this.lblError.Location = new System.Drawing.Point(33, 308);
+            this.lblError.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblError.Name = "lblError";
             this.lblError.Size = new System.Drawing.Size(0, 15);
             this.lblError.TabIndex = 5;
@@ -165,6 +174,7 @@
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnLogin.ForeColor = System.Drawing.Color.Black;
             this.btnLogin.Location = new System.Drawing.Point(33, 336);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(340, 42);
             this.btnLogin.TabIndex = 7;
@@ -180,6 +190,7 @@
             this.lnkForgotPassword.Enabled = false;
             this.lnkForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
             this.lnkForgotPassword.Location = new System.Drawing.Point(51, 385);
+            this.lnkForgotPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lnkForgotPassword.Name = "lnkForgotPassword";
             this.lnkForgotPassword.Size = new System.Drawing.Size(100, 15);
             this.lnkForgotPassword.TabIndex = 8;
@@ -196,6 +207,7 @@
             this.OpenEyeButtonLogin.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.OpenEyeButtonLogin.Image = ((System.Drawing.Image)(resources.GetObject("OpenEyeButtonLogin.Image")));
             this.OpenEyeButtonLogin.Location = new System.Drawing.Point(349, 285);
+            this.OpenEyeButtonLogin.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.OpenEyeButtonLogin.Name = "OpenEyeButtonLogin";
             this.OpenEyeButtonLogin.Size = new System.Drawing.Size(24, 20);
             this.OpenEyeButtonLogin.TabIndex = 9;
@@ -210,6 +222,7 @@
             this.CloseEyeButtonLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.CloseEyeButtonLogin.Image = ((System.Drawing.Image)(resources.GetObject("CloseEyeButtonLogin.Image")));
             this.CloseEyeButtonLogin.Location = new System.Drawing.Point(349, 285);
+            this.CloseEyeButtonLogin.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.CloseEyeButtonLogin.Name = "CloseEyeButtonLogin";
             this.CloseEyeButtonLogin.Size = new System.Drawing.Size(24, 20);
             this.CloseEyeButtonLogin.TabIndex = 10;
@@ -240,7 +253,7 @@
             this.MaximizeBox = false;
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "RiceFlow Management System Login";
+            this.Text = "RiceFlow: Integrated POS and Stock Management System";
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.pnlLogo.ResumeLayout(false);
             this.pnlLogo.PerformLayout();
@@ -267,4 +280,4 @@
         private System.Windows.Forms.Button CloseEyeButtonLogin;
     }
 }
-
+//LoginForm.Designer.cs

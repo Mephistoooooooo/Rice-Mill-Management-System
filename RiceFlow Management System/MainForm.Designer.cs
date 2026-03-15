@@ -30,14 +30,23 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.pnlUserInfo = new System.Windows.Forms.Panel();
             this.lblRole = new System.Windows.Forms.Label();
             this.lblUsername = new System.Windows.Forms.Label();
+            this.btnLogout = new System.Windows.Forms.Button();
             this.lblAnalytics = new System.Windows.Forms.Label();
             this.btnReports = new System.Windows.Forms.Button();
             this.btnCustomers = new System.Windows.Forms.Button();
@@ -50,15 +59,6 @@
             this.lblBrandTag = new System.Windows.Forms.Label();
             this.lblBrandName = new System.Windows.Forms.Label();
             this.picsideLogo = new System.Windows.Forms.PictureBox();
-            this.pnlTopBar = new System.Windows.Forms.Panel();
-            this.pnlClock = new System.Windows.Forms.Panel();
-            this.lblDateTime = new System.Windows.Forms.Label();
-            this.lblPageSubtitle = new System.Windows.Forms.Label();
-            this.lblPageTitle = new System.Windows.Forms.Label();
-            this.pnlReports = new System.Windows.Forms.Panel();
-            this.pnlCustomers = new System.Windows.Forms.Panel();
-            this.pnlInventory = new System.Windows.Forms.Panel();
-            this.pnlOrders = new System.Windows.Forms.Panel();
             this.pnlDashboard = new System.Windows.Forms.Panel();
             this.pnlRecentTrans = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -71,33 +71,63 @@
             this.lblLowStockTitle = new System.Windows.Forms.Label();
             this.picLowStockIcon = new System.Windows.Forms.PictureBox();
             this.pnlCard4 = new System.Windows.Forms.Panel();
+            this.picCusts = new System.Windows.Forms.PictureBox();
             this.lblCustsValue = new System.Windows.Forms.Label();
             this.lblCustsLabel = new System.Windows.Forms.Label();
             this.pnlCard3 = new System.Windows.Forms.Panel();
+            this.picStocks = new System.Windows.Forms.PictureBox();
             this.lblStockValue = new System.Windows.Forms.Label();
             this.lblStockLabel = new System.Windows.Forms.Label();
             this.pnlCard2 = new System.Windows.Forms.Panel();
+            this.picOrders = new System.Windows.Forms.PictureBox();
             this.lblOrdersValue = new System.Windows.Forms.Label();
             this.lblOrdersLabel = new System.Windows.Forms.Label();
             this.pnlCard1 = new System.Windows.Forms.Panel();
+            this.picSales = new System.Windows.Forms.PictureBox();
             this.lblSalesValue = new System.Windows.Forms.Label();
             this.lblSalesLabel = new System.Windows.Forms.Label();
             this.clockTimer = new System.Windows.Forms.Timer(this.components);
-            this.picSales = new System.Windows.Forms.PictureBox();
-            this.picOrders = new System.Windows.Forms.PictureBox();
-            this.picStocks = new System.Windows.Forms.PictureBox();
-            this.picCusts = new System.Windows.Forms.PictureBox();
-            this.btnLogout = new System.Windows.Forms.Button();
+            this.pnlTitleBar = new System.Windows.Forms.Panel();
+            this.btnMinimize = new System.Windows.Forms.Button();
+            this.btnMaximize = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.lblTitleBar = new System.Windows.Forms.Label();
+            this.lblPageTitle = new System.Windows.Forms.Label();
+            this.lblPageSubtitle = new System.Windows.Forms.Label();
+            this.pnlClock = new System.Windows.Forms.Panel();
+            this.lblDateTime = new System.Windows.Forms.Label();
+            this.pnlTopBar = new System.Windows.Forms.Panel();
             this.pnlLogoutConfirm = new System.Windows.Forms.Panel();
-            this.lblLogoutMsg = new System.Windows.Forms.Label();
-            this.btnLogoutYes = new System.Windows.Forms.Button();
             this.btnLogoutNo = new System.Windows.Forms.Button();
+            this.btnLogoutYes = new System.Windows.Forms.Button();
+            this.lblLogoutMsg = new System.Windows.Forms.Label();
+            this.pnlInventory = new System.Windows.Forms.Panel();
+            this.pnlInventoryTop = new System.Windows.Forms.Panel();
+            this.btnAddProduct = new System.Windows.Forms.Button();
+            this.lblInventoryCount = new System.Windows.Forms.Label();
+            this.pnlInventoryGrid = new System.Windows.Forms.Panel();
+            this.dgvInventory = new System.Windows.Forms.DataGridView();
+            this.pnlCustomers = new System.Windows.Forms.Panel();
+            this.pnlCustomersTop = new System.Windows.Forms.Panel();
+            this.btnAddCustomer = new System.Windows.Forms.Button();
+            this.lblCustomerCount = new System.Windows.Forms.Label();
+            this.pnlCustomersGrid = new System.Windows.Forms.Panel();
+            this.dgvCustomers = new System.Windows.Forms.DataGridView();
+            this.pnlOrders = new System.Windows.Forms.Panel();
+            this.pnlOrdersTop = new System.Windows.Forms.Panel();
+            this.btnAddOrder = new System.Windows.Forms.Button();
+            this.lblOrderCount = new System.Windows.Forms.Label();
+            this.pnlOrdersGrid = new System.Windows.Forms.Panel();
+            this.dgvOrders = new System.Windows.Forms.DataGridView();
+            this.pnlReports = new System.Windows.Forms.Panel();
+            this.pnlReportsTop = new System.Windows.Forms.Panel();
+            this.lblReportsTitle = new System.Windows.Forms.Label();
+            this.pnlReportsGrid = new System.Windows.Forms.Panel();
+            this.dgvReports = new System.Windows.Forms.DataGridView();
             this.pnlSidebar.SuspendLayout();
             this.pnlUserInfo.SuspendLayout();
             this.pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picsideLogo)).BeginInit();
-            this.pnlTopBar.SuspendLayout();
-            this.pnlClock.SuspendLayout();
             this.pnlDashboard.SuspendLayout();
             this.pnlRecentTrans.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -106,14 +136,33 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvLowStock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLowStockIcon)).BeginInit();
             this.pnlCard4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picCusts)).BeginInit();
             this.pnlCard3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picStocks)).BeginInit();
             this.pnlCard2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picOrders)).BeginInit();
             this.pnlCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picSales)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picOrders)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picStocks)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picCusts)).BeginInit();
+            this.pnlTitleBar.SuspendLayout();
+            this.pnlClock.SuspendLayout();
+            this.pnlTopBar.SuspendLayout();
             this.pnlLogoutConfirm.SuspendLayout();
+            this.pnlInventory.SuspendLayout();
+            this.pnlInventoryTop.SuspendLayout();
+            this.pnlInventoryGrid.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).BeginInit();
+            this.pnlCustomers.SuspendLayout();
+            this.pnlCustomersTop.SuspendLayout();
+            this.pnlCustomersGrid.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
+            this.pnlOrders.SuspendLayout();
+            this.pnlOrdersTop.SuspendLayout();
+            this.pnlOrdersGrid.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
+            this.pnlReports.SuspendLayout();
+            this.pnlReportsTop.SuspendLayout();
+            this.pnlReportsGrid.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReports)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSidebar
@@ -167,6 +216,21 @@
             this.lblUsername.Size = new System.Drawing.Size(84, 15);
             this.lblUsername.TabIndex = 0;
             this.lblUsername.Text = "Administrator";
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(82)))), ((int)(((byte)(82)))));
+            this.btnLogout.Location = new System.Drawing.Point(10, 48);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(180, 25);
+            this.btnLogout.TabIndex = 13;
+            this.btnLogout.Text = "⏻  Logout";
+            this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogout.UseVisualStyleBackColor = true;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // lblAnalytics
             // 
@@ -312,9 +376,9 @@
             this.lblBrandName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
             this.lblBrandName.Location = new System.Drawing.Point(45, 18);
             this.lblBrandName.Name = "lblBrandName";
-            this.lblBrandName.Size = new System.Drawing.Size(97, 20);
+            this.lblBrandName.Size = new System.Drawing.Size(71, 20);
             this.lblBrandName.TabIndex = 3;
-            this.lblBrandName.Text = "RiceFlow MS";
+            this.lblBrandName.Text = "RiceFlow";
             // 
             // picsideLogo
             // 
@@ -328,95 +392,6 @@
             this.picsideLogo.TabIndex = 2;
             this.picsideLogo.TabStop = false;
             // 
-            // pnlTopBar
-            // 
-            this.pnlTopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
-            this.pnlTopBar.Controls.Add(this.pnlClock);
-            this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
-            this.pnlTopBar.Controls.Add(this.lblPageTitle);
-            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTopBar.Location = new System.Drawing.Point(220, 0);
-            this.pnlTopBar.Name = "pnlTopBar";
-            this.pnlTopBar.Size = new System.Drawing.Size(864, 54);
-            this.pnlTopBar.TabIndex = 9;
-            // 
-            // pnlClock
-            // 
-            this.pnlClock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
-            this.pnlClock.Controls.Add(this.lblDateTime);
-            this.pnlClock.Location = new System.Drawing.Point(611, 12);
-            this.pnlClock.Name = "pnlClock";
-            this.pnlClock.Size = new System.Drawing.Size(220, 36);
-            this.pnlClock.TabIndex = 2;
-            // 
-            // lblDateTime
-            // 
-            this.lblDateTime.AutoSize = true;
-            this.lblDateTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblDateTime.Location = new System.Drawing.Point(10, 10);
-            this.lblDateTime.Name = "lblDateTime";
-            this.lblDateTime.Size = new System.Drawing.Size(17, 15);
-            this.lblDateTime.TabIndex = 0;
-            this.lblDateTime.Text = "--";
-            // 
-            // lblPageSubtitle
-            // 
-            this.lblPageSubtitle.AutoSize = true;
-            this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblPageSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblPageSubtitle.Location = new System.Drawing.Point(21, 35);
-            this.lblPageSubtitle.Name = "lblPageSubtitle";
-            this.lblPageSubtitle.Size = new System.Drawing.Size(167, 13);
-            this.lblPageSubtitle.TabIndex = 1;
-            this.lblPageSubtitle.Text = "Overview of today\'s operations";
-            // 
-            // lblPageTitle
-            // 
-            this.lblPageTitle.AutoSize = true;
-            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.lblPageTitle.Location = new System.Drawing.Point(20, 14);
-            this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(93, 21);
-            this.lblPageTitle.TabIndex = 0;
-            this.lblPageTitle.Text = "Dashboard";
-            // 
-            // pnlReports
-            // 
-            this.pnlReports.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlReports.Location = new System.Drawing.Point(220, 54);
-            this.pnlReports.Name = "pnlReports";
-            this.pnlReports.Size = new System.Drawing.Size(864, 567);
-            this.pnlReports.TabIndex = 10;
-            this.pnlReports.Visible = false;
-            // 
-            // pnlCustomers
-            // 
-            this.pnlCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlCustomers.Location = new System.Drawing.Point(220, 54);
-            this.pnlCustomers.Name = "pnlCustomers";
-            this.pnlCustomers.Size = new System.Drawing.Size(864, 567);
-            this.pnlCustomers.TabIndex = 11;
-            this.pnlCustomers.Visible = false;
-            // 
-            // pnlInventory
-            // 
-            this.pnlInventory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlInventory.Location = new System.Drawing.Point(220, 54);
-            this.pnlInventory.Name = "pnlInventory";
-            this.pnlInventory.Size = new System.Drawing.Size(864, 567);
-            this.pnlInventory.TabIndex = 12;
-            this.pnlInventory.Visible = false;
-            // 
-            // pnlOrders
-            // 
-            this.pnlOrders.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlOrders.Location = new System.Drawing.Point(220, 54);
-            this.pnlOrders.Name = "pnlOrders";
-            this.pnlOrders.Size = new System.Drawing.Size(864, 567);
-            this.pnlOrders.TabIndex = 13;
-            this.pnlOrders.Visible = false;
-            // 
             // pnlDashboard
             // 
             this.pnlDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
@@ -426,10 +401,9 @@
             this.pnlDashboard.Controls.Add(this.pnlCard3);
             this.pnlDashboard.Controls.Add(this.pnlCard2);
             this.pnlDashboard.Controls.Add(this.pnlCard1);
-            this.pnlDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlDashboard.Location = new System.Drawing.Point(220, 54);
+            this.pnlDashboard.Location = new System.Drawing.Point(220, 0);
             this.pnlDashboard.Name = "pnlDashboard";
-            this.pnlDashboard.Size = new System.Drawing.Size(864, 567);
+            this.pnlDashboard.Size = new System.Drawing.Size(864, 621);
             this.pnlDashboard.TabIndex = 14;
             // 
             // pnlRecentTrans
@@ -439,7 +413,7 @@
             this.pnlRecentTrans.Controls.Add(this.lblRecentSub);
             this.pnlRecentTrans.Controls.Add(this.lblRecentTitle);
             this.pnlRecentTrans.Controls.Add(this.pictureBox1);
-            this.pnlRecentTrans.Location = new System.Drawing.Point(355, 140);
+            this.pnlRecentTrans.Location = new System.Drawing.Point(362, 295);
             this.pnlRecentTrans.Name = "pnlRecentTrans";
             this.pnlRecentTrans.Size = new System.Drawing.Size(490, 200);
             this.pnlRecentTrans.TabIndex = 19;
@@ -448,23 +422,23 @@
             // 
             this.dataGridView1.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
             this.dataGridView1.Location = new System.Drawing.Point(12, 58);
             this.dataGridView1.Name = "dataGridView1";
@@ -510,7 +484,7 @@
             this.pnlLowStock.Controls.Add(this.lblLowStockSub);
             this.pnlLowStock.Controls.Add(this.lblLowStockTitle);
             this.pnlLowStock.Controls.Add(this.picLowStockIcon);
-            this.pnlLowStock.Location = new System.Drawing.Point(20, 140);
+            this.pnlLowStock.Location = new System.Drawing.Point(24, 295);
             this.pnlLowStock.Name = "pnlLowStock";
             this.pnlLowStock.Size = new System.Drawing.Size(320, 200);
             this.pnlLowStock.TabIndex = 18;
@@ -520,25 +494,25 @@
             this.dgvLowStock.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvLowStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvLowStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvLowStock.DefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvLowStock.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvLowStock.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
             this.dgvLowStock.Location = new System.Drawing.Point(12, 58);
             this.dgvLowStock.Name = "dgvLowStock";
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvLowStock.RowHeadersDefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvLowStock.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvLowStock.Size = new System.Drawing.Size(296, 130);
             this.dgvLowStock.TabIndex = 3;
             // 
@@ -580,10 +554,20 @@
             this.pnlCard4.Controls.Add(this.picCusts);
             this.pnlCard4.Controls.Add(this.lblCustsValue);
             this.pnlCard4.Controls.Add(this.lblCustsLabel);
-            this.pnlCard4.Location = new System.Drawing.Point(545, 20);
+            this.pnlCard4.Location = new System.Drawing.Point(554, 100);
             this.pnlCard4.Name = "pnlCard4";
             this.pnlCard4.Size = new System.Drawing.Size(160, 110);
             this.pnlCard4.TabIndex = 17;
+            // 
+            // picCusts
+            // 
+            this.picCusts.Image = ((System.Drawing.Image)(resources.GetObject("picCusts.Image")));
+            this.picCusts.Location = new System.Drawing.Point(15, 8);
+            this.picCusts.Name = "picCusts";
+            this.picCusts.Size = new System.Drawing.Size(32, 32);
+            this.picCusts.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picCusts.TabIndex = 3;
+            this.picCusts.TabStop = false;
             // 
             // lblCustsValue
             // 
@@ -613,10 +597,20 @@
             this.pnlCard3.Controls.Add(this.picStocks);
             this.pnlCard3.Controls.Add(this.lblStockValue);
             this.pnlCard3.Controls.Add(this.lblStockLabel);
-            this.pnlCard3.Location = new System.Drawing.Point(370, 20);
+            this.pnlCard3.Location = new System.Drawing.Point(379, 100);
             this.pnlCard3.Name = "pnlCard3";
             this.pnlCard3.Size = new System.Drawing.Size(160, 110);
             this.pnlCard3.TabIndex = 3;
+            // 
+            // picStocks
+            // 
+            this.picStocks.Image = ((System.Drawing.Image)(resources.GetObject("picStocks.Image")));
+            this.picStocks.Location = new System.Drawing.Point(15, 8);
+            this.picStocks.Name = "picStocks";
+            this.picStocks.Size = new System.Drawing.Size(32, 32);
+            this.picStocks.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picStocks.TabIndex = 3;
+            this.picStocks.TabStop = false;
             // 
             // lblStockValue
             // 
@@ -646,10 +640,20 @@
             this.pnlCard2.Controls.Add(this.picOrders);
             this.pnlCard2.Controls.Add(this.lblOrdersValue);
             this.pnlCard2.Controls.Add(this.lblOrdersLabel);
-            this.pnlCard2.Location = new System.Drawing.Point(195, 20);
+            this.pnlCard2.Location = new System.Drawing.Point(204, 100);
             this.pnlCard2.Name = "pnlCard2";
             this.pnlCard2.Size = new System.Drawing.Size(160, 110);
             this.pnlCard2.TabIndex = 2;
+            // 
+            // picOrders
+            // 
+            this.picOrders.Image = ((System.Drawing.Image)(resources.GetObject("picOrders.Image")));
+            this.picOrders.Location = new System.Drawing.Point(15, 10);
+            this.picOrders.Name = "picOrders";
+            this.picOrders.Size = new System.Drawing.Size(32, 32);
+            this.picOrders.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picOrders.TabIndex = 3;
+            this.picOrders.TabStop = false;
             // 
             // lblOrdersValue
             // 
@@ -679,10 +683,21 @@
             this.pnlCard1.Controls.Add(this.picSales);
             this.pnlCard1.Controls.Add(this.lblSalesValue);
             this.pnlCard1.Controls.Add(this.lblSalesLabel);
-            this.pnlCard1.Location = new System.Drawing.Point(20, 20);
+            this.pnlCard1.Location = new System.Drawing.Point(24, 100);
             this.pnlCard1.Name = "pnlCard1";
             this.pnlCard1.Size = new System.Drawing.Size(160, 110);
             this.pnlCard1.TabIndex = 1;
+            // 
+            // picSales
+            // 
+            this.picSales.BackColor = System.Drawing.Color.Transparent;
+            this.picSales.Image = ((System.Drawing.Image)(resources.GetObject("picSales.Image")));
+            this.picSales.Location = new System.Drawing.Point(12, 10);
+            this.picSales.Name = "picSales";
+            this.picSales.Size = new System.Drawing.Size(32, 32);
+            this.picSales.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picSales.TabIndex = 3;
+            this.picSales.TabStop = false;
             // 
             // lblSalesValue
             // 
@@ -712,61 +727,124 @@
             this.clockTimer.Interval = 1000;
             this.clockTimer.Tick += new System.EventHandler(this.clockTimer_Tick);
             // 
-            // picSales
+            // pnlTitleBar
             // 
-            this.picSales.BackColor = System.Drawing.Color.Transparent;
-            this.picSales.Image = ((System.Drawing.Image)(resources.GetObject("picSales.Image")));
-            this.picSales.Location = new System.Drawing.Point(12, 10);
-            this.picSales.Name = "picSales";
-            this.picSales.Size = new System.Drawing.Size(32, 32);
-            this.picSales.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picSales.TabIndex = 3;
-            this.picSales.TabStop = false;
+            this.pnlTitleBar.Controls.Add(this.btnMinimize);
+            this.pnlTitleBar.Controls.Add(this.btnMaximize);
+            this.pnlTitleBar.Controls.Add(this.btnClose);
+            this.pnlTitleBar.Controls.Add(this.lblTitleBar);
+            this.pnlTitleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTitleBar.Location = new System.Drawing.Point(220, 0);
+            this.pnlTitleBar.Name = "pnlTitleBar";
+            this.pnlTitleBar.Size = new System.Drawing.Size(864, 32);
+            this.pnlTitleBar.TabIndex = 23;
+            this.pnlTitleBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pnlTitleBar_MouseDown);
+            this.pnlTitleBar.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pnlTitleBar_MouseMove);
             // 
-            // picOrders
+            // btnMinimize
             // 
-            this.picOrders.Image = ((System.Drawing.Image)(resources.GetObject("picOrders.Image")));
-            this.picOrders.Location = new System.Drawing.Point(15, 10);
-            this.picOrders.Name = "picOrders";
-            this.picOrders.Size = new System.Drawing.Size(32, 32);
-            this.picOrders.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picOrders.TabIndex = 3;
-            this.picOrders.TabStop = false;
+            this.btnMinimize.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMinimize.FlatAppearance.BorderSize = 0;
+            this.btnMinimize.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMinimize.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnMinimize.Location = new System.Drawing.Point(765, 3);
+            this.btnMinimize.Name = "btnMinimize";
+            this.btnMinimize.Size = new System.Drawing.Size(29, 26);
+            this.btnMinimize.TabIndex = 4;
+            this.btnMinimize.Text = "─";
+            this.btnMinimize.UseVisualStyleBackColor = true;
+            this.btnMinimize.Click += new System.EventHandler(this.btnMinimize_Click);
             // 
-            // picStocks
+            // btnMaximize
             // 
-            this.picStocks.Image = ((System.Drawing.Image)(resources.GetObject("picStocks.Image")));
-            this.picStocks.Location = new System.Drawing.Point(15, 8);
-            this.picStocks.Name = "picStocks";
-            this.picStocks.Size = new System.Drawing.Size(32, 32);
-            this.picStocks.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picStocks.TabIndex = 3;
-            this.picStocks.TabStop = false;
+            this.btnMaximize.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMaximize.FlatAppearance.BorderSize = 0;
+            this.btnMaximize.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMaximize.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnMaximize.Location = new System.Drawing.Point(800, 3);
+            this.btnMaximize.Name = "btnMaximize";
+            this.btnMaximize.Size = new System.Drawing.Size(29, 26);
+            this.btnMaximize.TabIndex = 3;
+            this.btnMaximize.Text = "🗖";
+            this.btnMaximize.UseVisualStyleBackColor = true;
+            this.btnMaximize.Click += new System.EventHandler(this.btnMaximize_Click);
             // 
-            // picCusts
+            // btnClose
             // 
-            this.picCusts.Image = ((System.Drawing.Image)(resources.GetObject("picCusts.Image")));
-            this.picCusts.Location = new System.Drawing.Point(15, 8);
-            this.picCusts.Name = "picCusts";
-            this.picCusts.Size = new System.Drawing.Size(32, 32);
-            this.picCusts.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picCusts.TabIndex = 3;
-            this.picCusts.TabStop = false;
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnClose.Location = new System.Drawing.Point(835, 3);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(29, 26);
+            this.btnClose.TabIndex = 2;
+            this.btnClose.Text = "✕";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // btnLogout
+            // lblTitleBar
             // 
-            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogout.FlatAppearance.BorderSize = 0;
-            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(82)))), ((int)(((byte)(82)))));
-            this.btnLogout.Location = new System.Drawing.Point(10, 48);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(180, 25);
-            this.btnLogout.TabIndex = 13;
-            this.btnLogout.Text = "⏻  Logout";
-            this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLogout.UseVisualStyleBackColor = true;
-            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            this.lblTitleBar.AutoSize = true;
+            this.lblTitleBar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblTitleBar.Location = new System.Drawing.Point(10, 8);
+            this.lblTitleBar.Name = "lblTitleBar";
+            this.lblTitleBar.Size = new System.Drawing.Size(309, 15);
+            this.lblTitleBar.TabIndex = 0;
+            this.lblTitleBar.Text = "RiceFlow: Integrated POS and Stock Management System";
+            // 
+            // lblPageTitle
+            // 
+            this.lblPageTitle.AutoSize = true;
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblPageTitle.Location = new System.Drawing.Point(20, 14);
+            this.lblPageTitle.Name = "lblPageTitle";
+            this.lblPageTitle.Size = new System.Drawing.Size(93, 21);
+            this.lblPageTitle.TabIndex = 0;
+            this.lblPageTitle.Text = "Dashboard";
+            // 
+            // lblPageSubtitle
+            // 
+            this.lblPageSubtitle.AutoSize = true;
+            this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPageSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblPageSubtitle.Location = new System.Drawing.Point(21, 35);
+            this.lblPageSubtitle.Name = "lblPageSubtitle";
+            this.lblPageSubtitle.Size = new System.Drawing.Size(167, 13);
+            this.lblPageSubtitle.TabIndex = 1;
+            this.lblPageSubtitle.Text = "Overview of today\'s operations";
+            // 
+            // pnlClock
+            // 
+            this.pnlClock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            this.pnlClock.Controls.Add(this.lblDateTime);
+            this.pnlClock.Location = new System.Drawing.Point(611, 12);
+            this.pnlClock.Name = "pnlClock";
+            this.pnlClock.Size = new System.Drawing.Size(220, 36);
+            this.pnlClock.TabIndex = 2;
+            // 
+            // lblDateTime
+            // 
+            this.lblDateTime.AutoSize = true;
+            this.lblDateTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblDateTime.Location = new System.Drawing.Point(10, 10);
+            this.lblDateTime.Name = "lblDateTime";
+            this.lblDateTime.Size = new System.Drawing.Size(17, 15);
+            this.lblDateTime.TabIndex = 0;
+            this.lblDateTime.Text = "--";
+            // 
+            // pnlTopBar
+            // 
+            this.pnlTopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlTopBar.Controls.Add(this.pnlClock);
+            this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
+            this.pnlTopBar.Controls.Add(this.lblPageTitle);
+            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTopBar.Location = new System.Drawing.Point(220, 32);
+            this.pnlTopBar.Name = "pnlTopBar";
+            this.pnlTopBar.Size = new System.Drawing.Size(864, 54);
+            this.pnlTopBar.TabIndex = 24;
             // 
             // pnlLogoutConfirm
             // 
@@ -774,22 +852,25 @@
             this.pnlLogoutConfirm.Controls.Add(this.btnLogoutNo);
             this.pnlLogoutConfirm.Controls.Add(this.btnLogoutYes);
             this.pnlLogoutConfirm.Controls.Add(this.lblLogoutMsg);
-            this.pnlLogoutConfirm.Location = new System.Drawing.Point(380, 250);
+            this.pnlLogoutConfirm.Location = new System.Drawing.Point(392, 235);
             this.pnlLogoutConfirm.Name = "pnlLogoutConfirm";
             this.pnlLogoutConfirm.Size = new System.Drawing.Size(300, 150);
-            this.pnlLogoutConfirm.TabIndex = 21;
+            this.pnlLogoutConfirm.TabIndex = 25;
             this.pnlLogoutConfirm.Visible = false;
             // 
-            // lblLogoutMsg
+            // btnLogoutNo
             // 
-            this.lblLogoutMsg.AutoSize = true;
-            this.lblLogoutMsg.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLogoutMsg.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.lblLogoutMsg.Location = new System.Drawing.Point(31, 41);
-            this.lblLogoutMsg.Name = "lblLogoutMsg";
-            this.lblLogoutMsg.Size = new System.Drawing.Size(240, 21);
-            this.lblLogoutMsg.TabIndex = 0;
-            this.lblLogoutMsg.Text = "Are you sure you want to logout?";
+            this.btnLogoutNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.btnLogoutNo.FlatAppearance.BorderSize = 0;
+            this.btnLogoutNo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogoutNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.btnLogoutNo.Location = new System.Drawing.Point(170, 90);
+            this.btnLogoutNo.Name = "btnLogoutNo";
+            this.btnLogoutNo.Size = new System.Drawing.Size(90, 32);
+            this.btnLogoutNo.TabIndex = 2;
+            this.btnLogoutNo.Text = "Cancel";
+            this.btnLogoutNo.UseVisualStyleBackColor = false;
+            this.btnLogoutNo.Click += new System.EventHandler(this.btnLogoutNo_Click);
             // 
             // btnLogoutYes
             // 
@@ -806,19 +887,357 @@
             this.btnLogoutYes.UseVisualStyleBackColor = false;
             this.btnLogoutYes.Click += new System.EventHandler(this.btnLogoutYes_Click);
             // 
-            // btnLogoutNo
+            // lblLogoutMsg
             // 
-            this.btnLogoutNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
-            this.btnLogoutNo.FlatAppearance.BorderSize = 0;
-            this.btnLogoutNo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogoutNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.btnLogoutNo.Location = new System.Drawing.Point(170, 90);
-            this.btnLogoutNo.Name = "btnLogoutNo";
-            this.btnLogoutNo.Size = new System.Drawing.Size(90, 32);
-            this.btnLogoutNo.TabIndex = 2;
-            this.btnLogoutNo.Text = "Cancel";
-            this.btnLogoutNo.UseVisualStyleBackColor = false;
-            this.btnLogoutNo.Click += new System.EventHandler(this.btnLogoutNo_Click);
+            this.lblLogoutMsg.AutoSize = true;
+            this.lblLogoutMsg.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogoutMsg.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblLogoutMsg.Location = new System.Drawing.Point(31, 41);
+            this.lblLogoutMsg.Name = "lblLogoutMsg";
+            this.lblLogoutMsg.Size = new System.Drawing.Size(240, 21);
+            this.lblLogoutMsg.TabIndex = 0;
+            this.lblLogoutMsg.Text = "Are you sure you want to logout?";
+            // 
+            // pnlInventory
+            // 
+            this.pnlInventory.Controls.Add(this.pnlInventoryGrid);
+            this.pnlInventory.Controls.Add(this.pnlInventoryTop);
+            this.pnlInventory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlInventory.Location = new System.Drawing.Point(220, 86);
+            this.pnlInventory.Name = "pnlInventory";
+            this.pnlInventory.Size = new System.Drawing.Size(864, 535);
+            this.pnlInventory.TabIndex = 26;
+            this.pnlInventory.Visible = false;
+            // 
+            // pnlInventoryTop
+            // 
+            this.pnlInventoryTop.Controls.Add(this.lblInventoryCount);
+            this.pnlInventoryTop.Controls.Add(this.btnAddProduct);
+            this.pnlInventoryTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlInventoryTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlInventoryTop.Name = "pnlInventoryTop";
+            this.pnlInventoryTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlInventoryTop.TabIndex = 27;
+            // 
+            // btnAddProduct
+            // 
+            this.btnAddProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.btnAddProduct.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddProduct.FlatAppearance.BorderSize = 0;
+            this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddProduct.ForeColor = System.Drawing.Color.Black;
+            this.btnAddProduct.Location = new System.Drawing.Point(20, 12);
+            this.btnAddProduct.Name = "btnAddProduct";
+            this.btnAddProduct.Size = new System.Drawing.Size(130, 36);
+            this.btnAddProduct.TabIndex = 0;
+            this.btnAddProduct.Text = "+ Add Product";
+            this.btnAddProduct.UseVisualStyleBackColor = false;
+            // 
+            // lblInventoryCount
+            // 
+            this.lblInventoryCount.AutoSize = true;
+            this.lblInventoryCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblInventoryCount.Location = new System.Drawing.Point(170, 20);
+            this.lblInventoryCount.Name = "lblInventoryCount";
+            this.lblInventoryCount.Size = new System.Drawing.Size(95, 15);
+            this.lblInventoryCount.TabIndex = 1;
+            this.lblInventoryCount.Text = "Total Products: 0";
+            // 
+            // pnlInventoryGrid
+            // 
+            this.pnlInventoryGrid.Controls.Add(this.dgvInventory);
+            this.pnlInventoryGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlInventoryGrid.Location = new System.Drawing.Point(0, 60);
+            this.pnlInventoryGrid.Name = "pnlInventoryGrid";
+            this.pnlInventoryGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlInventoryGrid.Size = new System.Drawing.Size(864, 475);
+            this.pnlInventoryGrid.TabIndex = 28;
+            // 
+            // dgvInventory
+            // 
+            this.dgvInventory.AllowUserToAddRows = false;
+            this.dgvInventory.AllowUserToDeleteRows = false;
+            this.dgvInventory.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvInventory.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvInventory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvInventory.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvInventory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvInventory.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvInventory.Location = new System.Drawing.Point(20, 10);
+            this.dgvInventory.Name = "dgvInventory";
+            this.dgvInventory.ReadOnly = true;
+            this.dgvInventory.RowHeadersVisible = false;
+            this.dgvInventory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvInventory.Size = new System.Drawing.Size(824, 445);
+            this.dgvInventory.TabIndex = 0;
+            // 
+            // pnlCustomers
+            // 
+            this.pnlCustomers.Controls.Add(this.pnlCustomersGrid);
+            this.pnlCustomers.Controls.Add(this.pnlCustomersTop);
+            this.pnlCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCustomers.Location = new System.Drawing.Point(220, 86);
+            this.pnlCustomers.Name = "pnlCustomers";
+            this.pnlCustomers.Size = new System.Drawing.Size(864, 535);
+            this.pnlCustomers.TabIndex = 27;
+            this.pnlCustomers.Visible = false;
+            // 
+            // pnlCustomersTop
+            // 
+            this.pnlCustomersTop.Controls.Add(this.lblCustomerCount);
+            this.pnlCustomersTop.Controls.Add(this.btnAddCustomer);
+            this.pnlCustomersTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlCustomersTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlCustomersTop.Name = "pnlCustomersTop";
+            this.pnlCustomersTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlCustomersTop.TabIndex = 2;
+            // 
+            // btnAddCustomer
+            // 
+            this.btnAddCustomer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.btnAddCustomer.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddCustomer.FlatAppearance.BorderSize = 0;
+            this.btnAddCustomer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddCustomer.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddCustomer.ForeColor = System.Drawing.Color.Black;
+            this.btnAddCustomer.Location = new System.Drawing.Point(20, 12);
+            this.btnAddCustomer.Name = "btnAddCustomer";
+            this.btnAddCustomer.Size = new System.Drawing.Size(130, 36);
+            this.btnAddCustomer.TabIndex = 0;
+            this.btnAddCustomer.Text = "+ Add Customer";
+            this.btnAddCustomer.UseVisualStyleBackColor = false;
+            // 
+            // lblCustomerCount
+            // 
+            this.lblCustomerCount.AutoSize = true;
+            this.lblCustomerCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblCustomerCount.Location = new System.Drawing.Point(170, 20);
+            this.lblCustomerCount.Name = "lblCustomerCount";
+            this.lblCustomerCount.Size = new System.Drawing.Size(105, 15);
+            this.lblCustomerCount.TabIndex = 1;
+            this.lblCustomerCount.Text = "Total Customers: 0";
+            // 
+            // pnlCustomersGrid
+            // 
+            this.pnlCustomersGrid.Controls.Add(this.dgvCustomers);
+            this.pnlCustomersGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCustomersGrid.Location = new System.Drawing.Point(0, 60);
+            this.pnlCustomersGrid.Name = "pnlCustomersGrid";
+            this.pnlCustomersGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlCustomersGrid.Size = new System.Drawing.Size(864, 475);
+            this.pnlCustomersGrid.TabIndex = 3;
+            // 
+            // dgvCustomers
+            // 
+            this.dgvCustomers.AllowUserToAddRows = false;
+            this.dgvCustomers.AllowUserToDeleteRows = false;
+            this.dgvCustomers.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvCustomers.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCustomers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            this.dgvCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomers.DefaultCellStyle = dataGridViewCellStyle8;
+            this.dgvCustomers.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvCustomers.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvCustomers.Location = new System.Drawing.Point(20, 10);
+            this.dgvCustomers.Name = "dgvCustomers";
+            this.dgvCustomers.ReadOnly = true;
+            this.dgvCustomers.RowHeadersVisible = false;
+            this.dgvCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCustomers.Size = new System.Drawing.Size(824, 445);
+            this.dgvCustomers.TabIndex = 0;
+            // 
+            // pnlOrders
+            // 
+            this.pnlOrders.Controls.Add(this.pnlOrdersGrid);
+            this.pnlOrders.Controls.Add(this.pnlOrdersTop);
+            this.pnlOrders.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlOrders.Location = new System.Drawing.Point(220, 86);
+            this.pnlOrders.Name = "pnlOrders";
+            this.pnlOrders.Size = new System.Drawing.Size(864, 535);
+            this.pnlOrders.TabIndex = 28;
+            this.pnlOrders.Visible = false;
+            // 
+            // pnlOrdersTop
+            // 
+            this.pnlOrdersTop.Controls.Add(this.lblOrderCount);
+            this.pnlOrdersTop.Controls.Add(this.btnAddOrder);
+            this.pnlOrdersTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlOrdersTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlOrdersTop.Name = "pnlOrdersTop";
+            this.pnlOrdersTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlOrdersTop.TabIndex = 0;
+            // 
+            // btnAddOrder
+            // 
+            this.btnAddOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.btnAddOrder.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddOrder.FlatAppearance.BorderSize = 0;
+            this.btnAddOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddOrder.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddOrder.ForeColor = System.Drawing.Color.Black;
+            this.btnAddOrder.Location = new System.Drawing.Point(20, 12);
+            this.btnAddOrder.Name = "btnAddOrder";
+            this.btnAddOrder.Size = new System.Drawing.Size(130, 36);
+            this.btnAddOrder.TabIndex = 0;
+            this.btnAddOrder.Text = "+ New Order";
+            this.btnAddOrder.UseVisualStyleBackColor = false;
+            // 
+            // lblOrderCount
+            // 
+            this.lblOrderCount.AutoSize = true;
+            this.lblOrderCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblOrderCount.Location = new System.Drawing.Point(170, 20);
+            this.lblOrderCount.Name = "lblOrderCount";
+            this.lblOrderCount.Size = new System.Drawing.Size(83, 15);
+            this.lblOrderCount.TabIndex = 1;
+            this.lblOrderCount.Text = "Total Orders: 0";
+            // 
+            // pnlOrdersGrid
+            // 
+            this.pnlOrdersGrid.Controls.Add(this.dgvOrders);
+            this.pnlOrdersGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlOrdersGrid.Location = new System.Drawing.Point(0, 60);
+            this.pnlOrdersGrid.Name = "pnlOrdersGrid";
+            this.pnlOrdersGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlOrdersGrid.Size = new System.Drawing.Size(864, 475);
+            this.pnlOrdersGrid.TabIndex = 1;
+            // 
+            // dgvOrders
+            // 
+            this.dgvOrders.AllowUserToAddRows = false;
+            this.dgvOrders.AllowUserToDeleteRows = false;
+            this.dgvOrders.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvOrders.DefaultCellStyle = dataGridViewCellStyle10;
+            this.dgvOrders.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvOrders.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvOrders.Location = new System.Drawing.Point(20, 10);
+            this.dgvOrders.Name = "dgvOrders";
+            this.dgvOrders.ReadOnly = true;
+            this.dgvOrders.RowHeadersVisible = false;
+            this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvOrders.Size = new System.Drawing.Size(824, 445);
+            this.dgvOrders.TabIndex = 0;
+            // 
+            // pnlReports
+            // 
+            this.pnlReports.Controls.Add(this.pnlReportsGrid);
+            this.pnlReports.Controls.Add(this.pnlReportsTop);
+            this.pnlReports.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReports.Location = new System.Drawing.Point(220, 86);
+            this.pnlReports.Name = "pnlReports";
+            this.pnlReports.Size = new System.Drawing.Size(864, 535);
+            this.pnlReports.TabIndex = 29;
+            this.pnlReports.Visible = false;
+            // 
+            // pnlReportsTop
+            // 
+            this.pnlReportsTop.Controls.Add(this.lblReportsTitle);
+            this.pnlReportsTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlReportsTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlReportsTop.Name = "pnlReportsTop";
+            this.pnlReportsTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlReportsTop.TabIndex = 0;
+            // 
+            // lblReportsTitle
+            // 
+            this.lblReportsTitle.AutoSize = true;
+            this.lblReportsTitle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReportsTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblReportsTitle.Location = new System.Drawing.Point(20, 18);
+            this.lblReportsTitle.Name = "lblReportsTitle";
+            this.lblReportsTitle.Size = new System.Drawing.Size(158, 17);
+            this.lblReportsTitle.TabIndex = 0;
+            this.lblReportsTitle.Text = "Sales & Inventory Reports";
+            // 
+            // pnlReportsGrid
+            // 
+            this.pnlReportsGrid.Controls.Add(this.dgvReports);
+            this.pnlReportsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReportsGrid.Location = new System.Drawing.Point(0, 60);
+            this.pnlReportsGrid.Name = "pnlReportsGrid";
+            this.pnlReportsGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlReportsGrid.Size = new System.Drawing.Size(864, 475);
+            this.pnlReportsGrid.TabIndex = 1;
+            // 
+            // dgvReports
+            // 
+            this.dgvReports.AllowUserToAddRows = false;
+            this.dgvReports.AllowUserToDeleteRows = false;
+            this.dgvReports.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvReports.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvReports.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvReports.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvReports.DefaultCellStyle = dataGridViewCellStyle12;
+            this.dgvReports.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvReports.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvReports.Location = new System.Drawing.Point(20, 10);
+            this.dgvReports.Name = "dgvReports";
+            this.dgvReports.ReadOnly = true;
+            this.dgvReports.RowHeadersVisible = false;
+            this.dgvReports.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvReports.Size = new System.Drawing.Size(824, 445);
+            this.dgvReports.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -826,22 +1245,24 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
             this.ClientSize = new System.Drawing.Size(1084, 621);
-            this.Controls.Add(this.pnlLogoutConfirm);
-            this.Controls.Add(this.pnlDashboard);
-            this.Controls.Add(this.pnlOrders);
-            this.Controls.Add(this.pnlInventory);
-            this.Controls.Add(this.pnlCustomers);
             this.Controls.Add(this.pnlReports);
+            this.Controls.Add(this.pnlOrders);
+            this.Controls.Add(this.pnlCustomers);
+            this.Controls.Add(this.pnlInventory);
+            this.Controls.Add(this.pnlLogoutConfirm);
             this.Controls.Add(this.pnlTopBar);
+            this.Controls.Add(this.pnlTitleBar);
+            this.Controls.Add(this.pnlDashboard);
             this.Controls.Add(this.pnlSidebar);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.MaximizeBox = false;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "RiceFlow Management System";
+            this.Text = "RiceFlow: Integrated POS and Stock Management System";
             this.Load += new System.EventHandler(this.MainForm_Load);
+            this.Resize += new System.EventHandler(this.MainForm_Resize);
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
             this.pnlUserInfo.ResumeLayout(false);
@@ -849,10 +1270,6 @@
             this.pnlLogo.ResumeLayout(false);
             this.pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picsideLogo)).EndInit();
-            this.pnlTopBar.ResumeLayout(false);
-            this.pnlTopBar.PerformLayout();
-            this.pnlClock.ResumeLayout(false);
-            this.pnlClock.PerformLayout();
             this.pnlDashboard.ResumeLayout(false);
             this.pnlRecentTrans.ResumeLayout(false);
             this.pnlRecentTrans.PerformLayout();
@@ -864,18 +1281,44 @@
             ((System.ComponentModel.ISupportInitialize)(this.picLowStockIcon)).EndInit();
             this.pnlCard4.ResumeLayout(false);
             this.pnlCard4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picCusts)).EndInit();
             this.pnlCard3.ResumeLayout(false);
             this.pnlCard3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picStocks)).EndInit();
             this.pnlCard2.ResumeLayout(false);
             this.pnlCard2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picOrders)).EndInit();
             this.pnlCard1.ResumeLayout(false);
             this.pnlCard1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picSales)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picOrders)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picStocks)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picCusts)).EndInit();
+            this.pnlTitleBar.ResumeLayout(false);
+            this.pnlTitleBar.PerformLayout();
+            this.pnlClock.ResumeLayout(false);
+            this.pnlClock.PerformLayout();
+            this.pnlTopBar.ResumeLayout(false);
+            this.pnlTopBar.PerformLayout();
             this.pnlLogoutConfirm.ResumeLayout(false);
             this.pnlLogoutConfirm.PerformLayout();
+            this.pnlInventory.ResumeLayout(false);
+            this.pnlInventoryTop.ResumeLayout(false);
+            this.pnlInventoryTop.PerformLayout();
+            this.pnlInventoryGrid.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).EndInit();
+            this.pnlCustomers.ResumeLayout(false);
+            this.pnlCustomersTop.ResumeLayout(false);
+            this.pnlCustomersTop.PerformLayout();
+            this.pnlCustomersGrid.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
+            this.pnlOrders.ResumeLayout(false);
+            this.pnlOrdersTop.ResumeLayout(false);
+            this.pnlOrdersTop.PerformLayout();
+            this.pnlOrdersGrid.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).EndInit();
+            this.pnlReports.ResumeLayout(false);
+            this.pnlReportsTop.ResumeLayout(false);
+            this.pnlReportsTop.PerformLayout();
+            this.pnlReportsGrid.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReports)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -898,15 +1341,6 @@
         private System.Windows.Forms.Label lblBrandTag;
         private System.Windows.Forms.Label lblBrandName;
         private System.Windows.Forms.PictureBox picsideLogo;
-        private System.Windows.Forms.Panel pnlTopBar;
-        private System.Windows.Forms.Panel pnlClock;
-        private System.Windows.Forms.Label lblDateTime;
-        private System.Windows.Forms.Label lblPageSubtitle;
-        private System.Windows.Forms.Label lblPageTitle;
-        private System.Windows.Forms.Panel pnlReports;
-        private System.Windows.Forms.Panel pnlCustomers;
-        private System.Windows.Forms.Panel pnlInventory;
-        private System.Windows.Forms.Panel pnlOrders;
         private System.Windows.Forms.Panel pnlDashboard;
         private System.Windows.Forms.Panel pnlCard4;
         private System.Windows.Forms.Panel pnlCard3;
@@ -936,9 +1370,42 @@
         private System.Windows.Forms.PictureBox picOrders;
         private System.Windows.Forms.PictureBox picSales;
         private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Panel pnlTitleBar;
+        private System.Windows.Forms.Label lblTitleBar;
+        private System.Windows.Forms.Button btnMinimize;
+        private System.Windows.Forms.Button btnMaximize;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Label lblPageTitle;
+        private System.Windows.Forms.Label lblPageSubtitle;
+        private System.Windows.Forms.Panel pnlClock;
+        private System.Windows.Forms.Label lblDateTime;
+        private System.Windows.Forms.Panel pnlTopBar;
         private System.Windows.Forms.Panel pnlLogoutConfirm;
-        private System.Windows.Forms.Label lblLogoutMsg;
         private System.Windows.Forms.Button btnLogoutNo;
         private System.Windows.Forms.Button btnLogoutYes;
+        private System.Windows.Forms.Label lblLogoutMsg;
+        private System.Windows.Forms.Panel pnlInventory;
+        private System.Windows.Forms.Panel pnlInventoryTop;
+        private System.Windows.Forms.Label lblInventoryCount;
+        private System.Windows.Forms.Button btnAddProduct;
+        private System.Windows.Forms.Panel pnlInventoryGrid;
+        private System.Windows.Forms.DataGridView dgvInventory;
+        private System.Windows.Forms.Panel pnlCustomers;
+        private System.Windows.Forms.Panel pnlCustomersGrid;
+        private System.Windows.Forms.Panel pnlCustomersTop;
+        private System.Windows.Forms.Label lblCustomerCount;
+        private System.Windows.Forms.Button btnAddCustomer;
+        private System.Windows.Forms.DataGridView dgvCustomers;
+        private System.Windows.Forms.Panel pnlOrders;
+        private System.Windows.Forms.Panel pnlOrdersGrid;
+        private System.Windows.Forms.Panel pnlOrdersTop;
+        private System.Windows.Forms.Label lblOrderCount;
+        private System.Windows.Forms.Button btnAddOrder;
+        private System.Windows.Forms.DataGridView dgvOrders;
+        private System.Windows.Forms.Panel pnlReports;
+        private System.Windows.Forms.Panel pnlReportsGrid;
+        private System.Windows.Forms.Panel pnlReportsTop;
+        private System.Windows.Forms.Label lblReportsTitle;
+        private System.Windows.Forms.DataGridView dgvReports;
     }
 }
