@@ -13,6 +13,8 @@ namespace RiceFlow_Management_System
     public partial class MainForm : Form
     {
         private Point dragOffset;
+        private List<Product> products = new List<Product>();
+        private int nextProductId = 1;
 
         public MainForm()
         {
@@ -26,6 +28,7 @@ namespace RiceFlow_Management_System
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+            SetupInventoryColumns();
             LoadDashboardData();
         }
 
@@ -36,11 +39,80 @@ namespace RiceFlow_Management_System
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
         }
 
+        private void SetupInventoryColumns()
+        {
+            dgvInventory.Columns.Clear();
+            dgvInventory.Columns.Add("ProductName", "Product Name");
+            dgvInventory.Columns.Add("RiceType", "Rice Type");
+            dgvInventory.Columns.Add("Stock", "Stock (kg)");
+            dgvInventory.Columns.Add("Price", "Price/kg (₱)");
+            dgvInventory.Columns.Add("Threshold", "Low Stock (kg)");
+
+            DataGridViewButtonColumn deleteBtn = new DataGridViewButtonColumn();
+            deleteBtn.Name = "Delete";
+            deleteBtn.HeaderText = "Action";
+            deleteBtn.Text = "Delete";
+            deleteBtn.UseColumnTextForButtonValue = true;
+            deleteBtn.Width = 80;
+            deleteBtn.FlatStyle = FlatStyle.Flat;
+            dgvInventory.Columns.Add(deleteBtn);
+
+            dgvInventory.Columns["ProductName"].Width = 180;
+            dgvInventory.Columns["RiceType"].Width = 100;
+            dgvInventory.Columns["Stock"].Width = 90;
+            dgvInventory.Columns["Price"].Width = 90;
+            dgvInventory.Columns["Threshold"].Width = 110;
+
+            dgvInventory.CellClick += dgvInventory_CellClick;
+        }
+
+        private void RefreshInventoryGrid()
+        {
+            dgvInventory.Rows.Clear();
+            foreach (Product p in products)
+            {
+                dgvInventory.Rows.Add(
+                    p.Name,
+                    p.RiceType,
+                    p.Stock + " kg",
+                    "₱" + p.Price,
+                    p.Threshold + " kg"
+                );
+            }
+            lblInventoryCount.Text = "Total Products: " + products.Count;
+        }
+
+        private void RefreshDashboard()
+        {
+            double totalStock = 0;
+            foreach (Product p in products)
+                totalStock += p.Stock;
+
+            lblStockValue.Text = totalStock > 0 ? totalStock + " kg" : "0 kg";
+            lblCustsValue.Text = "5";
+
+            dgvLowStock.Rows.Clear();
+            bool hasLowStock = false;
+            foreach (Product p in products)
+            {
+                if (p.Stock <= p.Threshold)
+                {
+                    dgvLowStock.Rows.Add(p.Name, p.Stock + " kg", "Low");
+                    hasLowStock = true;
+                }
+            }
+
+            if (!hasLowStock && products.Count > 0)
+            {
+                dgvLowStock.Rows.Clear();
+            }
+        }
+
         private void LoadDashboardData()
         {
             lblSalesValue.Text = "₱2,620";
             lblOrdersValue.Text = "3";
-            lblStockValue.Text = "2,570 kg";
+            lblStockValue.Text = "0 kg";
             lblCustsValue.Text = "5";
 
             dgvLowStock.Columns.Clear();
@@ -55,8 +127,6 @@ namespace RiceFlow_Management_System
             dgvLowStock.Columns["Product"].Width = 140;
             dgvLowStock.Columns["Stock"].Width = 70;
             dgvLowStock.Columns["Status"].Width = 70;
-            dgvLowStock.Rows.Add("Dinorado Premium", "120 kg", "Low");
-            dgvLowStock.Rows.Add("Sinandomeng", "80 kg", "Critical");
 
             dataGridView1.Columns.Clear();
             dataGridView1.RowHeadersVisible = false;
@@ -120,6 +190,7 @@ namespace RiceFlow_Management_System
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
+            RefreshDashboard();
         }
 
         private void btnOrders_Click(object sender, EventArgs e)
@@ -130,6 +201,7 @@ namespace RiceFlow_Management_System
         private void btnInventory_Click(object sender, EventArgs e)
         {
             SetActivePage(btnInventory, pnlInventory, "Inventory", "Track and manage rice stock levels");
+            pnlAddProduct.Visible = false;
         }
 
         private void btnCustomers_Click(object sender, EventArgs e)
@@ -140,12 +212,97 @@ namespace RiceFlow_Management_System
         private void btnReports_Click(object sender, EventArgs e)
         {
             SetActivePage(btnReports, pnlReports, "Reports", "View sales and inventory reports");
-            
         }
 
         private void clockTimer_Tick(object sender, EventArgs e)
         {
             lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
+        }
+
+        private void btnAddProduct_Click(object sender, EventArgs e)
+        {
+            txtProductName.Clear();
+            comboBox1.SelectedIndex = -1;
+            txtStock.Clear();
+            txtPrice.Clear();
+            txtThreshold.Clear();
+            pnlAddProduct.Visible = true;
+            pnlAddProduct.BringToFront();
+        }
+
+        private void btnSaveProduct_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtProductName.Text))
+            {
+                MessageBox.Show("Product name is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtProductName.Focus();
+                return;
+            }
+
+            if (comboBox1.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a rice type.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboBox1.Focus();
+                return;
+            }
+
+            if (!double.TryParse(txtStock.Text, out double stock) || stock < 0)
+            {
+                MessageBox.Show("Enter a valid stock quantity.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtStock.Focus();
+                return;
+            }
+
+            if (!double.TryParse(txtPrice.Text, out double price) || price <= 0)
+            {
+                MessageBox.Show("Enter a valid price.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrice.Focus();
+                return;
+            }
+
+            double threshold = 50;
+            if (!string.IsNullOrWhiteSpace(txtThreshold.Text))
+                double.TryParse(txtThreshold.Text, out threshold);
+
+            Product newProduct = new Product
+            {
+                Id = nextProductId++,
+                Name = txtProductName.Text.Trim(),
+                RiceType = comboBox1.SelectedItem.ToString(),
+                Stock = stock,
+                Price = price,
+                Threshold = threshold
+            };
+
+            products.Add(newProduct);
+            RefreshInventoryGrid();
+            RefreshDashboard();
+            pnlAddProduct.Visible = false;
+        }
+
+        private void btnCancelProduct_Click(object sender, EventArgs e)
+        {
+            pnlAddProduct.Visible = false;
+        }
+
+        private void dgvInventory_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == dgvInventory.Columns["Delete"].Index && e.RowIndex >= 0)
+            {
+                DialogResult result = MessageBox.Show(
+                    "Are you sure you want to delete this product?",
+                    "Delete Product",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result == DialogResult.Yes)
+                {
+                    products.RemoveAt(e.RowIndex);
+                    RefreshInventoryGrid();
+                    RefreshDashboard();
+                }
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -182,6 +339,16 @@ namespace RiceFlow_Management_System
                 this.WindowState = FormWindowState.Normal;
             else
                 this.WindowState = FormWindowState.Maximized;
+        }
+
+        private void btnAddOrder_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAddCustomer_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
