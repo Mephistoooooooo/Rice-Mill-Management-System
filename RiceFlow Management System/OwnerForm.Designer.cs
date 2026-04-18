@@ -1,880 +1,1237 @@
-﻿namespace RiceMillManagement
+﻿namespace RiceFlow_Management_System
 {
-	partial class OwnerForm
-	{
+    partial class OwnerForm
+    {
+        private System.ComponentModel.IContainer components = null;
 
-		private System.ComponentModel.IContainer components = null;
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+                components.Dispose();
+            base.Dispose(disposing);
+        }
 
+        #region Windows Form Designer generated code
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OwnerForm));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.pnlTitleBar = new System.Windows.Forms.Panel();
+            this.lblTitleBar = new System.Windows.Forms.Label();
+            this.btnMinimize = new System.Windows.Forms.Button();
+            this.btnMaximize = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pnlSidebar = new System.Windows.Forms.Panel();
+            this.pnlLogo = new System.Windows.Forms.Panel();
+            this.picsideLogo = new System.Windows.Forms.PictureBox();
+            this.lblBrandName = new System.Windows.Forms.Label();
+            this.lblBrandTag = new System.Windows.Forms.Label();
+            this.btnDashboard = new System.Windows.Forms.Button();
+            this.btnReports = new System.Windows.Forms.Button();
+            this.btnExpenses = new System.Windows.Forms.Button();
+            this.pnlUserInfo = new System.Windows.Forms.Panel();
+            this.lblUsername = new System.Windows.Forms.Label();
+            this.lblRole = new System.Windows.Forms.Label();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.pnlTopBar = new System.Windows.Forms.Panel();
+            this.lblPageTitle = new System.Windows.Forms.Label();
+            this.lblPageSubtitle = new System.Windows.Forms.Label();
+            this.pnlClock = new System.Windows.Forms.Panel();
+            this.lblDateTime = new System.Windows.Forms.Label();
+            this.pnlLogoutConfirm = new System.Windows.Forms.Panel();
+            this.lblLogoutMsg = new System.Windows.Forms.Label();
+            this.btnLogoutYes = new System.Windows.Forms.Button();
+            this.btnLogoutNo = new System.Windows.Forms.Button();
+            this.pnlDashboard = new System.Windows.Forms.Panel();
+            this.pnlCard1 = new System.Windows.Forms.Panel();
+            this.lblCard1Label = new System.Windows.Forms.Label();
+            this.lblCard1Value = new System.Windows.Forms.Label();
+            this.pnlCard2 = new System.Windows.Forms.Panel();
+            this.lblCard2Label = new System.Windows.Forms.Label();
+            this.lblCard2Value = new System.Windows.Forms.Label();
+            this.pnlCard3 = new System.Windows.Forms.Panel();
+            this.lblCard3Label = new System.Windows.Forms.Label();
+            this.lblCard3Value = new System.Windows.Forms.Label();
+            this.pnlCard4 = new System.Windows.Forms.Panel();
+            this.lblCard4Label = new System.Windows.Forms.Label();
+            this.lblCard4Value = new System.Windows.Forms.Label();
+            this.pnlRecentTrans = new System.Windows.Forms.Panel();
+            this.lblRecentTransTitle = new System.Windows.Forms.Label();
+            this.lblRecentTransSub = new System.Windows.Forms.Label();
+            this.dgvRecentTrans = new System.Windows.Forms.DataGridView();
+            this.pnlReports = new System.Windows.Forms.Panel();
+            this.pnlReportsTop = new System.Windows.Forms.Panel();
+            this.lblReportsTitle = new System.Windows.Forms.Label();
+            this.pnlReportsGrid = new System.Windows.Forms.Panel();
+            this.pnlProfitReport = new System.Windows.Forms.Panel();
+            this.lblProfitTitle = new System.Windows.Forms.Label();
+            this.dgvProfitReport = new System.Windows.Forms.DataGridView();
+            this.pnlSalesSummary = new System.Windows.Forms.Panel();
+            this.lblSalesTitle = new System.Windows.Forms.Label();
+            this.dgvSalesSummary = new System.Windows.Forms.DataGridView();
+            this.pnlCustomerSummary = new System.Windows.Forms.Panel();
+            this.lblCustomerTitle = new System.Windows.Forms.Label();
+            this.dgvCustomerSummary = new System.Windows.Forms.DataGridView();
+            this.pnlExpenses = new System.Windows.Forms.Panel();
+            this.pnlExpensesTop = new System.Windows.Forms.Panel();
+            this.btnAddExpenseOpen = new System.Windows.Forms.Button();
+            this.lblExpenseCount = new System.Windows.Forms.Label();
+            this.pnlExpensesGrid = new System.Windows.Forms.Panel();
+            this.dgvExpenseList = new System.Windows.Forms.DataGridView();
+            this.pnlAddExpense = new System.Windows.Forms.Panel();
+            this.lblAddExpenseTitle = new System.Windows.Forms.Label();
+            this.lblExpCycle = new System.Windows.Forms.Label();
+            this.cmbExpenseCycle = new System.Windows.Forms.ComboBox();
+            this.lblExpType = new System.Windows.Forms.Label();
+            this.cmbExpenseType = new System.Windows.Forms.ComboBox();
+            this.lblExpDate = new System.Windows.Forms.Label();
+            this.dtpExpenseDate = new System.Windows.Forms.DateTimePicker();
+            this.lblExpAmount = new System.Windows.Forms.Label();
+            this.txtExpenseAmount = new System.Windows.Forms.TextBox();
+            this.lblExpNotes = new System.Windows.Forms.Label();
+            this.txtExpenseNotes = new System.Windows.Forms.TextBox();
+            this.btnSaveExpense = new System.Windows.Forms.Button();
+            this.btnCancelExpense = new System.Windows.Forms.Button();
+            this.clockTimer = new System.Windows.Forms.Timer(this.components);
+            this.pnlTitleBar.SuspendLayout();
+            this.pnlSidebar.SuspendLayout();
+            this.pnlLogo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picsideLogo)).BeginInit();
+            this.pnlUserInfo.SuspendLayout();
+            this.pnlTopBar.SuspendLayout();
+            this.pnlClock.SuspendLayout();
+            this.pnlLogoutConfirm.SuspendLayout();
+            this.pnlDashboard.SuspendLayout();
+            this.pnlCard1.SuspendLayout();
+            this.pnlCard2.SuspendLayout();
+            this.pnlCard3.SuspendLayout();
+            this.pnlCard4.SuspendLayout();
+            this.pnlRecentTrans.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTrans)).BeginInit();
+            this.pnlReports.SuspendLayout();
+            this.pnlReportsTop.SuspendLayout();
+            this.pnlReportsGrid.SuspendLayout();
+            this.pnlProfitReport.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).BeginInit();
+            this.pnlSalesSummary.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).BeginInit();
+            this.pnlCustomerSummary.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).BeginInit();
+            this.pnlExpenses.SuspendLayout();
+            this.pnlExpensesTop.SuspendLayout();
+            this.pnlExpensesGrid.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenseList)).BeginInit();
+            this.pnlAddExpense.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // pnlTitleBar
+            // 
+            this.pnlTitleBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlTitleBar.Controls.Add(this.lblTitleBar);
+            this.pnlTitleBar.Controls.Add(this.btnMinimize);
+            this.pnlTitleBar.Controls.Add(this.btnMaximize);
+            this.pnlTitleBar.Controls.Add(this.btnClose);
+            this.pnlTitleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTitleBar.Location = new System.Drawing.Point(0, 0);
+            this.pnlTitleBar.Name = "pnlTitleBar";
+            this.pnlTitleBar.Size = new System.Drawing.Size(1084, 35);
+            this.pnlTitleBar.TabIndex = 0;
+            this.pnlTitleBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pnlTitleBar_MouseDown);
+            this.pnlTitleBar.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pnlTitleBar_MouseMove);
+            // 
+            // lblTitleBar
+            // 
+            this.lblTitleBar.AutoSize = true;
+            this.lblTitleBar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblTitleBar.Location = new System.Drawing.Point(10, 10);
+            this.lblTitleBar.Name = "lblTitleBar";
+            this.lblTitleBar.Size = new System.Drawing.Size(309, 15);
+            this.lblTitleBar.TabIndex = 0;
+            this.lblTitleBar.Text = "RiceFlow: Integrated POS and Stock Management System";
+            // 
+            // btnMinimize
+            // 
+            this.btnMinimize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnMinimize.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMinimize.FlatAppearance.BorderSize = 0;
+            this.btnMinimize.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMinimize.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnMinimize.Location = new System.Drawing.Point(984, 0);
+            this.btnMinimize.Name = "btnMinimize";
+            this.btnMinimize.Size = new System.Drawing.Size(32, 35);
+            this.btnMinimize.TabIndex = 1;
+            this.btnMinimize.Text = "─";
+            this.btnMinimize.Click += new System.EventHandler(this.btnMinimize_Click);
+            // 
+            // btnMaximize
+            // 
+            this.btnMaximize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnMaximize.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMaximize.FlatAppearance.BorderSize = 0;
+            this.btnMaximize.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMaximize.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnMaximize.Location = new System.Drawing.Point(1016, 0);
+            this.btnMaximize.Name = "btnMaximize";
+            this.btnMaximize.Size = new System.Drawing.Size(32, 35);
+            this.btnMaximize.TabIndex = 2;
+            this.btnMaximize.Text = "🗖";
+            this.btnMaximize.Click += new System.EventHandler(this.btnMaximize_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnClose.Location = new System.Drawing.Point(1048, 0);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(32, 35);
+            this.btnClose.TabIndex = 3;
+            this.btnClose.Text = "✕";
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // pnlSidebar
+            // 
+            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlSidebar.Controls.Add(this.pnlLogo);
+            this.pnlSidebar.Controls.Add(this.btnDashboard);
+            this.pnlSidebar.Controls.Add(this.btnReports);
+            this.pnlSidebar.Controls.Add(this.btnExpenses);
+            this.pnlSidebar.Controls.Add(this.pnlUserInfo);
+            this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlSidebar.Location = new System.Drawing.Point(0, 35);
+            this.pnlSidebar.Name = "pnlSidebar";
+            this.pnlSidebar.Size = new System.Drawing.Size(220, 586);
+            this.pnlSidebar.TabIndex = 1;
+            // 
+            // pnlLogo
+            // 
+            this.pnlLogo.Controls.Add(this.picsideLogo);
+            this.pnlLogo.Controls.Add(this.lblBrandName);
+            this.pnlLogo.Controls.Add(this.lblBrandTag);
+            this.pnlLogo.Location = new System.Drawing.Point(0, 0);
+            this.pnlLogo.Name = "pnlLogo";
+            this.pnlLogo.Size = new System.Drawing.Size(220, 68);
+            this.pnlLogo.TabIndex = 0;
+            // 
+            // picsideLogo
+            // 
+            this.picsideLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.picsideLogo.Image = ((System.Drawing.Image)(resources.GetObject("picsideLogo.Image")));
+            this.picsideLogo.Location = new System.Drawing.Point(12, 16);
+            this.picsideLogo.Name = "picsideLogo";
+            this.picsideLogo.Size = new System.Drawing.Size(36, 36);
+            this.picsideLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picsideLogo.TabIndex = 0;
+            this.picsideLogo.TabStop = false;
+            // 
+            // lblBrandName
+            // 
+            this.lblBrandName.AutoSize = true;
+            this.lblBrandName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.lblBrandName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblBrandName.Location = new System.Drawing.Point(56, 18);
+            this.lblBrandName.Name = "lblBrandName";
+            this.lblBrandName.Size = new System.Drawing.Size(71, 20);
+            this.lblBrandName.TabIndex = 1;
+            this.lblBrandName.Text = "RiceFlow";
+            // 
+            // lblBrandTag
+            // 
+            this.lblBrandTag.AutoSize = true;
+            this.lblBrandTag.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblBrandTag.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblBrandTag.Location = new System.Drawing.Point(56, 40);
+            this.lblBrandTag.Name = "lblBrandTag";
+            this.lblBrandTag.Size = new System.Drawing.Size(59, 13);
+            this.lblBrandTag.TabIndex = 2;
+            this.lblBrandTag.Text = "RFMS v1.0";
+            // 
+            // btnDashboard
+            // 
+            this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDashboard.FlatAppearance.BorderSize = 0;
+            this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnDashboard.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnDashboard.Location = new System.Drawing.Point(0, 82);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.btnDashboard.Size = new System.Drawing.Size(220, 42);
+            this.btnDashboard.TabIndex = 1;
+            this.btnDashboard.Text = "📊  Dashboard";
+            this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
+            // 
+            // btnReports
+            // 
+            this.btnReports.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReports.FlatAppearance.BorderSize = 0;
+            this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReports.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnReports.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnReports.Location = new System.Drawing.Point(0, 124);
+            this.btnReports.Name = "btnReports";
+            this.btnReports.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.btnReports.Size = new System.Drawing.Size(220, 42);
+            this.btnReports.TabIndex = 2;
+            this.btnReports.Text = "📄  Reports";
+            this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // btnExpenses
+            // 
+            this.btnExpenses.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExpenses.FlatAppearance.BorderSize = 0;
+            this.btnExpenses.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExpenses.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.btnExpenses.Location = new System.Drawing.Point(0, 166);
+            this.btnExpenses.Name = "btnExpenses";
+            this.btnExpenses.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.btnExpenses.Size = new System.Drawing.Size(220, 42);
+            this.btnExpenses.TabIndex = 3;
+            this.btnExpenses.Text = "💰  Expenses";
+            this.btnExpenses.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExpenses.Click += new System.EventHandler(this.btnExpenses_Click);
+            // 
+            // pnlUserInfo
+            // 
+            this.pnlUserInfo.Controls.Add(this.lblUsername);
+            this.pnlUserInfo.Controls.Add(this.lblRole);
+            this.pnlUserInfo.Controls.Add(this.btnLogout);
+            this.pnlUserInfo.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlUserInfo.Location = new System.Drawing.Point(0, 506);
+            this.pnlUserInfo.Name = "pnlUserInfo";
+            this.pnlUserInfo.Size = new System.Drawing.Size(220, 80);
+            this.pnlUserInfo.TabIndex = 4;
+            // 
+            // lblUsername
+            // 
+            this.lblUsername.AutoSize = true;
+            this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblUsername.Location = new System.Drawing.Point(12, 8);
+            this.lblUsername.Name = "lblUsername";
+            this.lblUsername.Size = new System.Drawing.Size(43, 15);
+            this.lblUsername.TabIndex = 0;
+            this.lblUsername.Text = "owner";
+            // 
+            // lblRole
+            // 
+            this.lblRole.AutoSize = true;
+            this.lblRole.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblRole.Location = new System.Drawing.Point(12, 24);
+            this.lblRole.Name = "lblRole";
+            this.lblRole.Size = new System.Drawing.Size(42, 13);
+            this.lblRole.TabIndex = 1;
+            this.lblRole.Text = "Owner";
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(82)))), ((int)(((byte)(82)))));
+            this.btnLogout.Location = new System.Drawing.Point(10, 48);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(180, 25);
+            this.btnLogout.TabIndex = 2;
+            this.btnLogout.Text = "⏻  Logout";
+            this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // pnlTopBar
+            // 
+            this.pnlTopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlTopBar.Controls.Add(this.lblPageTitle);
+            this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
+            this.pnlTopBar.Controls.Add(this.pnlClock);
+            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTopBar.Location = new System.Drawing.Point(220, 35);
+            this.pnlTopBar.Name = "pnlTopBar";
+            this.pnlTopBar.Size = new System.Drawing.Size(864, 54);
+            this.pnlTopBar.TabIndex = 2;
+            // 
+            // lblPageTitle
+            // 
+            this.lblPageTitle.AutoSize = true;
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblPageTitle.Location = new System.Drawing.Point(20, 8);
+            this.lblPageTitle.Name = "lblPageTitle";
+            this.lblPageTitle.Size = new System.Drawing.Size(93, 21);
+            this.lblPageTitle.TabIndex = 0;
+            this.lblPageTitle.Text = "Dashboard";
+            // 
+            // lblPageSubtitle
+            // 
+            this.lblPageSubtitle.AutoSize = true;
+            this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblPageSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblPageSubtitle.Location = new System.Drawing.Point(21, 32);
+            this.lblPageSubtitle.Name = "lblPageSubtitle";
+            this.lblPageSubtitle.Size = new System.Drawing.Size(184, 13);
+            this.lblPageSubtitle.TabIndex = 1;
+            this.lblPageSubtitle.Text = "Overview of business performance";
+            // 
+            // pnlClock
+            // 
+            this.pnlClock.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlClock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            this.pnlClock.Controls.Add(this.lblDateTime);
+            this.pnlClock.Location = new System.Drawing.Point(614, 9);
+            this.pnlClock.Name = "pnlClock";
+            this.pnlClock.Size = new System.Drawing.Size(230, 36);
+            this.pnlClock.TabIndex = 2;
+            // 
+            // lblDateTime
+            // 
+            this.lblDateTime.AutoSize = true;
+            this.lblDateTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblDateTime.Location = new System.Drawing.Point(10, 10);
+            this.lblDateTime.Name = "lblDateTime";
+            this.lblDateTime.Size = new System.Drawing.Size(17, 15);
+            this.lblDateTime.TabIndex = 0;
+            this.lblDateTime.Text = "--";
+            // 
+            // pnlLogoutConfirm
+            // 
+            this.pnlLogoutConfirm.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            this.pnlLogoutConfirm.Controls.Add(this.lblLogoutMsg);
+            this.pnlLogoutConfirm.Controls.Add(this.btnLogoutYes);
+            this.pnlLogoutConfirm.Controls.Add(this.btnLogoutNo);
+            this.pnlLogoutConfirm.Location = new System.Drawing.Point(392, 235);
+            this.pnlLogoutConfirm.Name = "pnlLogoutConfirm";
+            this.pnlLogoutConfirm.Size = new System.Drawing.Size(300, 150);
+            this.pnlLogoutConfirm.TabIndex = 9;
+            this.pnlLogoutConfirm.Visible = false;
+            // 
+            // lblLogoutMsg
+            // 
+            this.lblLogoutMsg.AutoSize = true;
+            this.lblLogoutMsg.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Italic);
+            this.lblLogoutMsg.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblLogoutMsg.Location = new System.Drawing.Point(20, 35);
+            this.lblLogoutMsg.Name = "lblLogoutMsg";
+            this.lblLogoutMsg.Size = new System.Drawing.Size(217, 19);
+            this.lblLogoutMsg.TabIndex = 0;
+            this.lblLogoutMsg.Text = "Are you sure you want to logout?";
+            // 
+            // btnLogoutYes
+            // 
+            this.btnLogoutYes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(82)))), ((int)(((byte)(82)))));
+            this.btnLogoutYes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogoutYes.FlatAppearance.BorderSize = 0;
+            this.btnLogoutYes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogoutYes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnLogoutYes.ForeColor = System.Drawing.Color.Black;
+            this.btnLogoutYes.Location = new System.Drawing.Point(20, 95);
+            this.btnLogoutYes.Name = "btnLogoutYes";
+            this.btnLogoutYes.Size = new System.Drawing.Size(120, 32);
+            this.btnLogoutYes.TabIndex = 1;
+            this.btnLogoutYes.Text = "Yes, Logout";
+            this.btnLogoutYes.UseVisualStyleBackColor = false;
+            this.btnLogoutYes.Click += new System.EventHandler(this.btnLogoutYes_Click);
+            // 
+            // btnLogoutNo
+            // 
+            this.btnLogoutNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.btnLogoutNo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogoutNo.FlatAppearance.BorderSize = 0;
+            this.btnLogoutNo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogoutNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.btnLogoutNo.Location = new System.Drawing.Point(160, 95);
+            this.btnLogoutNo.Name = "btnLogoutNo";
+            this.btnLogoutNo.Size = new System.Drawing.Size(100, 32);
+            this.btnLogoutNo.TabIndex = 2;
+            this.btnLogoutNo.Text = "Cancel";
+            this.btnLogoutNo.UseVisualStyleBackColor = false;
+            this.btnLogoutNo.Click += new System.EventHandler(this.btnLogoutNo_Click);
+            // 
+            // pnlDashboard
+            // 
+            this.pnlDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+            this.pnlDashboard.Controls.Add(this.pnlCard1);
+            this.pnlDashboard.Controls.Add(this.pnlCard2);
+            this.pnlDashboard.Controls.Add(this.pnlCard3);
+            this.pnlDashboard.Controls.Add(this.pnlCard4);
+            this.pnlDashboard.Controls.Add(this.pnlRecentTrans);
+            this.pnlDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDashboard.Location = new System.Drawing.Point(220, 89);
+            this.pnlDashboard.Name = "pnlDashboard";
+            this.pnlDashboard.Size = new System.Drawing.Size(864, 532);
+            this.pnlDashboard.TabIndex = 3;
+            // 
+            // pnlCard1
+            // 
+            this.pnlCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlCard1.Controls.Add(this.lblCard1Label);
+            this.pnlCard1.Controls.Add(this.lblCard1Value);
+            this.pnlCard1.Location = new System.Drawing.Point(24, 20);
+            this.pnlCard1.Name = "pnlCard1";
+            this.pnlCard1.Size = new System.Drawing.Size(190, 100);
+            this.pnlCard1.TabIndex = 0;
+            // 
+            // lblCard1Label
+            // 
+            this.lblCard1Label.AutoSize = true;
+            this.lblCard1Label.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblCard1Label.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblCard1Label.Location = new System.Drawing.Point(12, 14);
+            this.lblCard1Label.Name = "lblCard1Label";
+            this.lblCard1Label.Size = new System.Drawing.Size(72, 13);
+            this.lblCard1Label.TabIndex = 0;
+            this.lblCard1Label.Text = "SALES TODAY";
+            // 
+            // lblCard1Value
+            // 
+            this.lblCard1Value.AutoSize = true;
+            this.lblCard1Value.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblCard1Value.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblCard1Value.Location = new System.Drawing.Point(12, 38);
+            this.lblCard1Value.Name = "lblCard1Value";
+            this.lblCard1Value.Size = new System.Drawing.Size(43, 32);
+            this.lblCard1Value.TabIndex = 1;
+            this.lblCard1Value.Text = "₱0";
+            // 
+            // pnlCard2
+            // 
+            this.pnlCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlCard2.Controls.Add(this.lblCard2Label);
+            this.pnlCard2.Controls.Add(this.lblCard2Value);
+            this.pnlCard2.Location = new System.Drawing.Point(234, 20);
+            this.pnlCard2.Name = "pnlCard2";
+            this.pnlCard2.Size = new System.Drawing.Size(190, 100);
+            this.pnlCard2.TabIndex = 1;
+            // 
+            // lblCard2Label
+            // 
+            this.lblCard2Label.AutoSize = true;
+            this.lblCard2Label.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblCard2Label.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblCard2Label.Location = new System.Drawing.Point(12, 14);
+            this.lblCard2Label.Name = "lblCard2Label";
+            this.lblCard2Label.Size = new System.Drawing.Size(89, 13);
+            this.lblCard2Label.TabIndex = 0;
+            this.lblCard2Label.Text = "TOTAL EXPENSES";
+            // 
+            // lblCard2Value
+            // 
+            this.lblCard2Value.AutoSize = true;
+            this.lblCard2Value.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblCard2Value.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblCard2Value.Location = new System.Drawing.Point(12, 38);
+            this.lblCard2Value.Name = "lblCard2Value";
+            this.lblCard2Value.Size = new System.Drawing.Size(43, 32);
+            this.lblCard2Value.TabIndex = 1;
+            this.lblCard2Value.Text = "₱0";
+            // 
+            // pnlCard3
+            // 
+            this.pnlCard3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlCard3.Controls.Add(this.lblCard3Label);
+            this.pnlCard3.Controls.Add(this.lblCard3Value);
+            this.pnlCard3.Location = new System.Drawing.Point(444, 20);
+            this.pnlCard3.Name = "pnlCard3";
+            this.pnlCard3.Size = new System.Drawing.Size(190, 100);
+            this.pnlCard3.TabIndex = 2;
+            // 
+            // lblCard3Label
+            // 
+            this.lblCard3Label.AutoSize = true;
+            this.lblCard3Label.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblCard3Label.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblCard3Label.Location = new System.Drawing.Point(12, 14);
+            this.lblCard3Label.Name = "lblCard3Label";
+            this.lblCard3Label.Size = new System.Drawing.Size(65, 13);
+            this.lblCard3Label.TabIndex = 0;
+            this.lblCard3Label.Text = "NET PROFIT";
+            // 
+            // lblCard3Value
+            // 
+            this.lblCard3Value.AutoSize = true;
+            this.lblCard3Value.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblCard3Value.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblCard3Value.Location = new System.Drawing.Point(12, 38);
+            this.lblCard3Value.Name = "lblCard3Value";
+            this.lblCard3Value.Size = new System.Drawing.Size(43, 32);
+            this.lblCard3Value.TabIndex = 1;
+            this.lblCard3Value.Text = "₱0";
+            // 
+            // pnlCard4
+            // 
+            this.pnlCard4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlCard4.Controls.Add(this.lblCard4Label);
+            this.pnlCard4.Controls.Add(this.lblCard4Value);
+            this.pnlCard4.Location = new System.Drawing.Point(654, 20);
+            this.pnlCard4.Name = "pnlCard4";
+            this.pnlCard4.Size = new System.Drawing.Size(190, 100);
+            this.pnlCard4.TabIndex = 3;
+            // 
+            // lblCard4Label
+            // 
+            this.lblCard4Label.AutoSize = true;
+            this.lblCard4Label.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblCard4Label.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblCard4Label.Location = new System.Drawing.Point(12, 14);
+            this.lblCard4Label.Name = "lblCard4Label";
+            this.lblCard4Label.Size = new System.Drawing.Size(112, 13);
+            this.lblCard4Label.TabIndex = 0;
+            this.lblCard4Label.Text = "MILLING SCHEDULES";
+            // 
+            // lblCard4Value
+            // 
+            this.lblCard4Value.AutoSize = true;
+            this.lblCard4Value.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblCard4Value.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblCard4Value.Location = new System.Drawing.Point(12, 38);
+            this.lblCard4Value.Name = "lblCard4Value";
+            this.lblCard4Value.Size = new System.Drawing.Size(28, 32);
+            this.lblCard4Value.TabIndex = 1;
+            this.lblCard4Value.Text = "0";
+            // 
+            // pnlRecentTrans
+            // 
+            this.pnlRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlRecentTrans.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlRecentTrans.Controls.Add(this.lblRecentTransTitle);
+            this.pnlRecentTrans.Controls.Add(this.lblRecentTransSub);
+            this.pnlRecentTrans.Controls.Add(this.dgvRecentTrans);
+            this.pnlRecentTrans.Location = new System.Drawing.Point(24, 140);
+            this.pnlRecentTrans.Name = "pnlRecentTrans";
+            this.pnlRecentTrans.Size = new System.Drawing.Size(1484, 802);
+            this.pnlRecentTrans.TabIndex = 4;
+            // 
+            // lblRecentTransTitle
+            // 
+            this.lblRecentTransTitle.AutoSize = true;
+            this.lblRecentTransTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblRecentTransTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblRecentTransTitle.Location = new System.Drawing.Point(12, 14);
+            this.lblRecentTransTitle.Name = "lblRecentTransTitle";
+            this.lblRecentTransTitle.Size = new System.Drawing.Size(161, 13);
+            this.lblRecentTransTitle.TabIndex = 0;
+            this.lblRecentTransTitle.Text = "RECENT MILLING SCHEDULES";
+            // 
+            // lblRecentTransSub
+            // 
+            this.lblRecentTransSub.AutoSize = true;
+            this.lblRecentTransSub.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblRecentTransSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblRecentTransSub.Location = new System.Drawing.Point(12, 34);
+            this.lblRecentTransSub.Name = "lblRecentTransSub";
+            this.lblRecentTransSub.Size = new System.Drawing.Size(100, 13);
+            this.lblRecentTransSub.TabIndex = 1;
+            this.lblRecentTransSub.Text = "Latest 5 schedules";
+            // 
+            // dgvRecentTrans
+            // 
+            this.dgvRecentTrans.AllowUserToAddRows = false;
+            this.dgvRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvRecentTrans.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvRecentTrans.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.dgvRecentTrans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(60)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecentTrans.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvRecentTrans.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvRecentTrans.Location = new System.Drawing.Point(12, 58);
+            this.dgvRecentTrans.Name = "dgvRecentTrans";
+            this.dgvRecentTrans.ReadOnly = true;
+            this.dgvRecentTrans.RowHeadersVisible = false;
+            this.dgvRecentTrans.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvRecentTrans.Size = new System.Drawing.Size(1460, 727);
+            this.dgvRecentTrans.TabIndex = 2;
+            // 
+            // pnlReports
+            // 
+            this.pnlReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+            this.pnlReports.Controls.Add(this.pnlReportsTop);
+            this.pnlReports.Controls.Add(this.pnlReportsGrid);
+            this.pnlReports.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReports.Location = new System.Drawing.Point(220, 89);
+            this.pnlReports.Name = "pnlReports";
+            this.pnlReports.Size = new System.Drawing.Size(864, 532);
+            this.pnlReports.TabIndex = 4;
+            this.pnlReports.Visible = false;
+            // 
+            // pnlReportsTop
+            // 
+            this.pnlReportsTop.Controls.Add(this.lblReportsTitle);
+            this.pnlReportsTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlReportsTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlReportsTop.Name = "pnlReportsTop";
+            this.pnlReportsTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlReportsTop.TabIndex = 0;
+            // 
+            // lblReportsTitle
+            // 
+            this.lblReportsTitle.AutoSize = true;
+            this.lblReportsTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblReportsTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.lblReportsTitle.Location = new System.Drawing.Point(20, 18);
+            this.lblReportsTitle.Name = "lblReportsTitle";
+            this.lblReportsTitle.Size = new System.Drawing.Size(230, 19);
+            this.lblReportsTitle.TabIndex = 0;
+            this.lblReportsTitle.Text = "Sales, Profit & Customer Summary";
+            // 
+            // pnlReportsGrid
+            // 
+            this.pnlReportsGrid.Controls.Add(this.pnlProfitReport);
+            this.pnlReportsGrid.Controls.Add(this.pnlSalesSummary);
+            this.pnlReportsGrid.Controls.Add(this.pnlCustomerSummary);
+            this.pnlReportsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReportsGrid.Location = new System.Drawing.Point(0, 0);
+            this.pnlReportsGrid.Name = "pnlReportsGrid";
+            this.pnlReportsGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlReportsGrid.Size = new System.Drawing.Size(864, 532);
+            this.pnlReportsGrid.TabIndex = 1;
+            // 
+            // pnlProfitReport
+            // 
+            this.pnlProfitReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlProfitReport.Controls.Add(this.lblProfitTitle);
+            this.pnlProfitReport.Controls.Add(this.dgvProfitReport);
+            this.pnlProfitReport.Location = new System.Drawing.Point(20, 10);
+            this.pnlProfitReport.Name = "pnlProfitReport";
+            this.pnlProfitReport.Size = new System.Drawing.Size(390, 220);
+            this.pnlProfitReport.TabIndex = 0;
+            // 
+            // lblProfitTitle
+            // 
+            this.lblProfitTitle.AutoSize = true;
+            this.lblProfitTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblProfitTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblProfitTitle.Location = new System.Drawing.Point(12, 10);
+            this.lblProfitTitle.Name = "lblProfitTitle";
+            this.lblProfitTitle.Size = new System.Drawing.Size(88, 13);
+            this.lblProfitTitle.TabIndex = 0;
+            this.lblProfitTitle.Text = "PROFIT REPORT";
+            // 
+            // dgvProfitReport
+            // 
+            this.dgvProfitReport.AllowUserToAddRows = false;
+            this.dgvProfitReport.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvProfitReport.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvProfitReport.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvProfitReport.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvProfitReport.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvProfitReport.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvProfitReport.Location = new System.Drawing.Point(12, 32);
+            this.dgvProfitReport.Name = "dgvProfitReport";
+            this.dgvProfitReport.ReadOnly = true;
+            this.dgvProfitReport.RowHeadersVisible = false;
+            this.dgvProfitReport.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvProfitReport.Size = new System.Drawing.Size(366, 175);
+            this.dgvProfitReport.TabIndex = 1;
+            // 
+            // pnlSalesSummary
+            // 
+            this.pnlSalesSummary.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlSalesSummary.Controls.Add(this.lblSalesTitle);
+            this.pnlSalesSummary.Controls.Add(this.dgvSalesSummary);
+            this.pnlSalesSummary.Location = new System.Drawing.Point(430, 10);
+            this.pnlSalesSummary.Name = "pnlSalesSummary";
+            this.pnlSalesSummary.Size = new System.Drawing.Size(390, 220);
+            this.pnlSalesSummary.TabIndex = 1;
+            // 
+            // lblSalesTitle
+            // 
+            this.lblSalesTitle.AutoSize = true;
+            this.lblSalesTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblSalesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblSalesTitle.Location = new System.Drawing.Point(12, 10);
+            this.lblSalesTitle.Name = "lblSalesTitle";
+            this.lblSalesTitle.Size = new System.Drawing.Size(100, 13);
+            this.lblSalesTitle.TabIndex = 0;
+            this.lblSalesTitle.Text = "SALES SUMMARY";
+            // 
+            // dgvSalesSummary
+            // 
+            this.dgvSalesSummary.AllowUserToAddRows = false;
+            this.dgvSalesSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvSalesSummary.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvSalesSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvSalesSummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvSalesSummary.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvSalesSummary.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvSalesSummary.Location = new System.Drawing.Point(12, 32);
+            this.dgvSalesSummary.Name = "dgvSalesSummary";
+            this.dgvSalesSummary.ReadOnly = true;
+            this.dgvSalesSummary.RowHeadersVisible = false;
+            this.dgvSalesSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSalesSummary.Size = new System.Drawing.Size(366, 175);
+            this.dgvSalesSummary.TabIndex = 1;
+            // 
+            // pnlCustomerSummary
+            // 
+            this.pnlCustomerSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlCustomerSummary.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.pnlCustomerSummary.Controls.Add(this.lblCustomerTitle);
+            this.pnlCustomerSummary.Controls.Add(this.dgvCustomerSummary);
+            this.pnlCustomerSummary.Location = new System.Drawing.Point(20, 250);
+            this.pnlCustomerSummary.Name = "pnlCustomerSummary";
+            this.pnlCustomerSummary.Size = new System.Drawing.Size(1464, 652);
+            this.pnlCustomerSummary.TabIndex = 2;
+            // 
+            // lblCustomerTitle
+            // 
+            this.lblCustomerTitle.AutoSize = true;
+            this.lblCustomerTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblCustomerTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblCustomerTitle.Location = new System.Drawing.Point(12, 10);
+            this.lblCustomerTitle.Name = "lblCustomerTitle";
+            this.lblCustomerTitle.Size = new System.Drawing.Size(127, 13);
+            this.lblCustomerTitle.TabIndex = 0;
+            this.lblCustomerTitle.Text = "CUSTOMER SUMMARY";
+            // 
+            // dgvCustomerSummary
+            // 
+            this.dgvCustomerSummary.AllowUserToAddRows = false;
+            this.dgvCustomerSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvCustomerSummary.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvCustomerSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvCustomerSummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvCustomerSummary.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvCustomerSummary.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvCustomerSummary.Location = new System.Drawing.Point(12, 32);
+            this.dgvCustomerSummary.Name = "dgvCustomerSummary";
+            this.dgvCustomerSummary.ReadOnly = true;
+            this.dgvCustomerSummary.RowHeadersVisible = false;
+            this.dgvCustomerSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCustomerSummary.Size = new System.Drawing.Size(1440, 607);
+            this.dgvCustomerSummary.TabIndex = 1;
+            // 
+            // pnlExpenses
+            // 
+            this.pnlExpenses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+            this.pnlExpenses.Controls.Add(this.pnlExpensesTop);
+            this.pnlExpenses.Controls.Add(this.pnlExpensesGrid);
+            this.pnlExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlExpenses.Location = new System.Drawing.Point(220, 89);
+            this.pnlExpenses.Name = "pnlExpenses";
+            this.pnlExpenses.Size = new System.Drawing.Size(864, 532);
+            this.pnlExpenses.TabIndex = 5;
+            this.pnlExpenses.Visible = false;
+            // 
+            // pnlExpensesTop
+            // 
+            this.pnlExpensesTop.Controls.Add(this.btnAddExpenseOpen);
+            this.pnlExpensesTop.Controls.Add(this.lblExpenseCount);
+            this.pnlExpensesTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlExpensesTop.Location = new System.Drawing.Point(0, 0);
+            this.pnlExpensesTop.Name = "pnlExpensesTop";
+            this.pnlExpensesTop.Size = new System.Drawing.Size(864, 60);
+            this.pnlExpensesTop.TabIndex = 0;
+            // 
+            // btnAddExpenseOpen
+            // 
+            this.btnAddExpenseOpen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.btnAddExpenseOpen.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddExpenseOpen.FlatAppearance.BorderSize = 0;
+            this.btnAddExpenseOpen.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddExpenseOpen.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddExpenseOpen.ForeColor = System.Drawing.Color.Black;
+            this.btnAddExpenseOpen.Location = new System.Drawing.Point(20, 12);
+            this.btnAddExpenseOpen.Name = "btnAddExpenseOpen";
+            this.btnAddExpenseOpen.Size = new System.Drawing.Size(140, 36);
+            this.btnAddExpenseOpen.TabIndex = 0;
+            this.btnAddExpenseOpen.Text = "+ Add Expense";
+            this.btnAddExpenseOpen.UseVisualStyleBackColor = false;
+            this.btnAddExpenseOpen.Click += new System.EventHandler(this.btnAddExpenseOpen_Click);
+            // 
+            // lblExpenseCount
+            // 
+            this.lblExpenseCount.AutoSize = true;
+            this.lblExpenseCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpenseCount.Location = new System.Drawing.Point(175, 22);
+            this.lblExpenseCount.Name = "lblExpenseCount";
+            this.lblExpenseCount.Size = new System.Drawing.Size(117, 15);
+            this.lblExpenseCount.TabIndex = 1;
+            this.lblExpenseCount.Text = "Total Expenses: ₱0.00";
+            // 
+            // pnlExpensesGrid
+            // 
+            this.pnlExpensesGrid.Controls.Add(this.dgvExpenseList);
+            this.pnlExpensesGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlExpensesGrid.Location = new System.Drawing.Point(0, 0);
+            this.pnlExpensesGrid.Name = "pnlExpensesGrid";
+            this.pnlExpensesGrid.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this.pnlExpensesGrid.Size = new System.Drawing.Size(864, 532);
+            this.pnlExpensesGrid.TabIndex = 1;
+            // 
+            // dgvExpenseList
+            // 
+            this.dgvExpenseList.AllowUserToAddRows = false;
+            this.dgvExpenseList.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.dgvExpenseList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvExpenseList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvExpenseList.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvExpenseList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvExpenseList.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(51)))), ((int)(((byte)(71)))));
+            this.dgvExpenseList.Location = new System.Drawing.Point(20, 10);
+            this.dgvExpenseList.Name = "dgvExpenseList";
+            this.dgvExpenseList.ReadOnly = true;
+            this.dgvExpenseList.RowHeadersVisible = false;
+            this.dgvExpenseList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvExpenseList.Size = new System.Drawing.Size(824, 502);
+            this.dgvExpenseList.TabIndex = 0;
+            // 
+            // pnlAddExpense
+            // 
+            this.pnlAddExpense.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
+            this.pnlAddExpense.Controls.Add(this.lblAddExpenseTitle);
+            this.pnlAddExpense.Controls.Add(this.lblExpCycle);
+            this.pnlAddExpense.Controls.Add(this.cmbExpenseCycle);
+            this.pnlAddExpense.Controls.Add(this.lblExpType);
+            this.pnlAddExpense.Controls.Add(this.cmbExpenseType);
+            this.pnlAddExpense.Controls.Add(this.lblExpDate);
+            this.pnlAddExpense.Controls.Add(this.dtpExpenseDate);
+            this.pnlAddExpense.Controls.Add(this.lblExpAmount);
+            this.pnlAddExpense.Controls.Add(this.txtExpenseAmount);
+            this.pnlAddExpense.Controls.Add(this.lblExpNotes);
+            this.pnlAddExpense.Controls.Add(this.txtExpenseNotes);
+            this.pnlAddExpense.Controls.Add(this.btnSaveExpense);
+            this.pnlAddExpense.Controls.Add(this.btnCancelExpense);
+            this.pnlAddExpense.Location = new System.Drawing.Point(322, 89);
+            this.pnlAddExpense.Name = "pnlAddExpense";
+            this.pnlAddExpense.Size = new System.Drawing.Size(440, 420);
+            this.pnlAddExpense.TabIndex = 8;
+            this.pnlAddExpense.Visible = false;
+            // 
+            // lblAddExpenseTitle
+            // 
+            this.lblAddExpenseTitle.AutoSize = true;
+            this.lblAddExpenseTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblAddExpenseTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.lblAddExpenseTitle.Location = new System.Drawing.Point(20, 20);
+            this.lblAddExpenseTitle.Name = "lblAddExpenseTitle";
+            this.lblAddExpenseTitle.Size = new System.Drawing.Size(114, 20);
+            this.lblAddExpenseTitle.TabIndex = 0;
+            this.lblAddExpenseTitle.Text = "+ Add Expense";
+            // 
+            // lblExpCycle
+            // 
+            this.lblExpCycle.AutoSize = true;
+            this.lblExpCycle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblExpCycle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpCycle.Location = new System.Drawing.Point(20, 60);
+            this.lblExpCycle.Name = "lblExpCycle";
+            this.lblExpCycle.Size = new System.Drawing.Size(89, 13);
+            this.lblExpCycle.TabIndex = 1;
+            this.lblExpCycle.Text = "MILLING CYCLE";
+            // 
+            // cmbExpenseCycle
+            // 
+            this.cmbExpenseCycle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.cmbExpenseCycle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbExpenseCycle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.cmbExpenseCycle.Location = new System.Drawing.Point(20, 78);
+            this.cmbExpenseCycle.Name = "cmbExpenseCycle";
+            this.cmbExpenseCycle.Size = new System.Drawing.Size(400, 23);
+            this.cmbExpenseCycle.TabIndex = 2;
+            // 
+            // lblExpType
+            // 
+            this.lblExpType.AutoSize = true;
+            this.lblExpType.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblExpType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpType.Location = new System.Drawing.Point(20, 116);
+            this.lblExpType.Name = "lblExpType";
+            this.lblExpType.Size = new System.Drawing.Size(83, 13);
+            this.lblExpType.TabIndex = 3;
+            this.lblExpType.Text = "EXPENSE TYPE";
+            // 
+            // cmbExpenseType
+            // 
+            this.cmbExpenseType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.cmbExpenseType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbExpenseType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.cmbExpenseType.Items.AddRange(new object[] {
+            "Hand-fee",
+            "Cargo",
+            "Labor"});
+            this.cmbExpenseType.Location = new System.Drawing.Point(20, 134);
+            this.cmbExpenseType.Name = "cmbExpenseType";
+            this.cmbExpenseType.Size = new System.Drawing.Size(400, 23);
+            this.cmbExpenseType.TabIndex = 4;
+            // 
+            // lblExpDate
+            // 
+            this.lblExpDate.AutoSize = true;
+            this.lblExpDate.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblExpDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpDate.Location = new System.Drawing.Point(20, 172);
+            this.lblExpDate.Name = "lblExpDate";
+            this.lblExpDate.Size = new System.Drawing.Size(34, 13);
+            this.lblExpDate.TabIndex = 5;
+            this.lblExpDate.Text = "DATE";
+            // 
+            // dtpExpenseDate
+            // 
+            this.dtpExpenseDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpExpenseDate.Location = new System.Drawing.Point(20, 190);
+            this.dtpExpenseDate.Name = "dtpExpenseDate";
+            this.dtpExpenseDate.Size = new System.Drawing.Size(190, 23);
+            this.dtpExpenseDate.TabIndex = 6;
+            // 
+            // lblExpAmount
+            // 
+            this.lblExpAmount.AutoSize = true;
+            this.lblExpAmount.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblExpAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpAmount.Location = new System.Drawing.Point(230, 172);
+            this.lblExpAmount.Name = "lblExpAmount";
+            this.lblExpAmount.Size = new System.Drawing.Size(75, 13);
+            this.lblExpAmount.TabIndex = 7;
+            this.lblExpAmount.Text = "AMOUNT (₱)";
+            // 
+            // txtExpenseAmount
+            // 
+            this.txtExpenseAmount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.txtExpenseAmount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtExpenseAmount.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtExpenseAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.txtExpenseAmount.Location = new System.Drawing.Point(230, 190);
+            this.txtExpenseAmount.Name = "txtExpenseAmount";
+            this.txtExpenseAmount.Size = new System.Drawing.Size(190, 18);
+            this.txtExpenseAmount.TabIndex = 8;
+            // 
+            // lblExpNotes
+            // 
+            this.lblExpNotes.AutoSize = true;
+            this.lblExpNotes.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblExpNotes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblExpNotes.Location = new System.Drawing.Point(20, 228);
+            this.lblExpNotes.Name = "lblExpNotes";
+            this.lblExpNotes.Size = new System.Drawing.Size(97, 13);
+            this.lblExpNotes.TabIndex = 9;
+            this.lblExpNotes.Text = "NOTES (optional)";
+            // 
+            // txtExpenseNotes
+            // 
+            this.txtExpenseNotes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.txtExpenseNotes.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtExpenseNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtExpenseNotes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.txtExpenseNotes.Location = new System.Drawing.Point(20, 246);
+            this.txtExpenseNotes.Name = "txtExpenseNotes";
+            this.txtExpenseNotes.Size = new System.Drawing.Size(400, 18);
+            this.txtExpenseNotes.TabIndex = 10;
+            // 
+            // btnSaveExpense
+            // 
+            this.btnSaveExpense.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.btnSaveExpense.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaveExpense.FlatAppearance.BorderSize = 0;
+            this.btnSaveExpense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveExpense.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSaveExpense.ForeColor = System.Drawing.Color.Black;
+            this.btnSaveExpense.Location = new System.Drawing.Point(20, 350);
+            this.btnSaveExpense.Name = "btnSaveExpense";
+            this.btnSaveExpense.Size = new System.Drawing.Size(180, 36);
+            this.btnSaveExpense.TabIndex = 11;
+            this.btnSaveExpense.Text = "Save Expense";
+            this.btnSaveExpense.UseVisualStyleBackColor = false;
+            this.btnSaveExpense.Click += new System.EventHandler(this.btnSaveExpense_Click);
+            // 
+            // btnCancelExpense
+            // 
+            this.btnCancelExpense.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.btnCancelExpense.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelExpense.FlatAppearance.BorderSize = 0;
+            this.btnCancelExpense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelExpense.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.btnCancelExpense.Location = new System.Drawing.Point(220, 350);
+            this.btnCancelExpense.Name = "btnCancelExpense";
+            this.btnCancelExpense.Size = new System.Drawing.Size(180, 36);
+            this.btnCancelExpense.TabIndex = 12;
+            this.btnCancelExpense.Text = "Cancel";
+            this.btnCancelExpense.UseVisualStyleBackColor = false;
+            this.btnCancelExpense.Click += new System.EventHandler(this.btnCancelExpense_Click);
+            // 
+            // clockTimer
+            // 
+            this.clockTimer.Interval = 1000;
+            this.clockTimer.Tick += new System.EventHandler(this.clockTimer_Tick);
+            // 
+            // OwnerForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(17)))), ((int)(((byte)(23)))));
+            this.ClientSize = new System.Drawing.Size(1084, 621);
+            this.Controls.Add(this.pnlDashboard);
+            this.Controls.Add(this.pnlReports);
+            this.Controls.Add(this.pnlExpenses);
+            this.Controls.Add(this.pnlTopBar);
+            this.Controls.Add(this.pnlSidebar);
+            this.Controls.Add(this.pnlTitleBar);
+            this.Controls.Add(this.pnlAddExpense);
+            this.Controls.Add(this.pnlLogoutConfirm);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximizeBox = false;
+            this.Name = "OwnerForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "RiceFlow: Integrated POS and Stock Management System";
+            this.Load += new System.EventHandler(this.OwnerForm_Load);
+            this.Resize += new System.EventHandler(this.OwnerForm_Resize);
+            this.pnlTitleBar.ResumeLayout(false);
+            this.pnlTitleBar.PerformLayout();
+            this.pnlSidebar.ResumeLayout(false);
+            this.pnlLogo.ResumeLayout(false);
+            this.pnlLogo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picsideLogo)).EndInit();
+            this.pnlUserInfo.ResumeLayout(false);
+            this.pnlUserInfo.PerformLayout();
+            this.pnlTopBar.ResumeLayout(false);
+            this.pnlTopBar.PerformLayout();
+            this.pnlClock.ResumeLayout(false);
+            this.pnlClock.PerformLayout();
+            this.pnlLogoutConfirm.ResumeLayout(false);
+            this.pnlLogoutConfirm.PerformLayout();
+            this.pnlDashboard.ResumeLayout(false);
+            this.pnlCard1.ResumeLayout(false);
+            this.pnlCard1.PerformLayout();
+            this.pnlCard2.ResumeLayout(false);
+            this.pnlCard2.PerformLayout();
+            this.pnlCard3.ResumeLayout(false);
+            this.pnlCard3.PerformLayout();
+            this.pnlCard4.ResumeLayout(false);
+            this.pnlCard4.PerformLayout();
+            this.pnlRecentTrans.ResumeLayout(false);
+            this.pnlRecentTrans.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTrans)).EndInit();
+            this.pnlReports.ResumeLayout(false);
+            this.pnlReportsTop.ResumeLayout(false);
+            this.pnlReportsTop.PerformLayout();
+            this.pnlReportsGrid.ResumeLayout(false);
+            this.pnlProfitReport.ResumeLayout(false);
+            this.pnlProfitReport.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).EndInit();
+            this.pnlSalesSummary.ResumeLayout(false);
+            this.pnlSalesSummary.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).EndInit();
+            this.pnlCustomerSummary.ResumeLayout(false);
+            this.pnlCustomerSummary.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).EndInit();
+            this.pnlExpenses.ResumeLayout(false);
+            this.pnlExpensesTop.ResumeLayout(false);
+            this.pnlExpensesTop.PerformLayout();
+            this.pnlExpensesGrid.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenseList)).EndInit();
+            this.pnlAddExpense.ResumeLayout(false);
+            this.pnlAddExpense.PerformLayout();
+            this.ResumeLayout(false);
 
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && (components != null))
-			{
-				components.Dispose();
-			}
+        }
+        #endregion
 
-			base.Dispose(disposing);
-		}
-
-		#region Windows Form Designer generated code
-
-		private void InitializeComponent()
-		{
-			this.components = new System.ComponentModel.Container();
-			this.panelSidebar = new System.Windows.Forms.Panel();
-			this.btnLogout = new System.Windows.Forms.Button();
-			this.btnExpenses = new System.Windows.Forms.Button();
-			this.btnReports = new System.Windows.Forms.Button();
-			this.btnDashboard = new System.Windows.Forms.Button();
-			this.panelLogo = new System.Windows.Forms.Panel();
-			this.lblOwnerPanel = new System.Windows.Forms.Label();
-			this.lblSystemName = new System.Windows.Forms.Label();
-			this.panelHeader = new System.Windows.Forms.Panel();
-			this.lblDateTime = new System.Windows.Forms.Label();
-			this.lblHeaderSubtitle = new System.Windows.Forms.Label();
-			this.lblHeaderTitle = new System.Windows.Forms.Label();
-			this.panelMain = new System.Windows.Forms.Panel();
-			this.panelDashboard = new System.Windows.Forms.Panel();
-			this.grpDashboardNotes = new System.Windows.Forms.GroupBox();
-			this.lblDashboardInfo = new System.Windows.Forms.Label();
-			this.panelCardCycles = new System.Windows.Forms.Panel();
-			this.lblTrackedCyclesTitle = new System.Windows.Forms.Label();
-			this.lblTrackedCyclesValue = new System.Windows.Forms.Label();
-			this.panelCardProfit = new System.Windows.Forms.Panel();
-			this.lblNetProfitTitle = new System.Windows.Forms.Label();
-			this.lblNetProfitValue = new System.Windows.Forms.Label();
-			this.panelCardExpenses = new System.Windows.Forms.Panel();
-			this.lblTotalExpensesTitle = new System.Windows.Forms.Label();
-			this.lblTotalExpensesValue = new System.Windows.Forms.Label();
-			this.panelCardSales = new System.Windows.Forms.Panel();
-			this.lblTotalSalesTitle = new System.Windows.Forms.Label();
-			this.lblTotalSalesValue = new System.Windows.Forms.Label();
-			this.panelReports = new System.Windows.Forms.Panel();
-			this.grpCustomerSummary = new System.Windows.Forms.GroupBox();
-			this.dgvCustomerSummary = new System.Windows.Forms.DataGridView();
-			this.grpSalesSummary = new System.Windows.Forms.GroupBox();
-			this.dgvSalesSummary = new System.Windows.Forms.DataGridView();
-			this.grpProfitReport = new System.Windows.Forms.GroupBox();
-			this.dgvProfitReport = new System.Windows.Forms.DataGridView();
-			this.panelExpenses = new System.Windows.Forms.Panel();
-			this.grpExpenseList = new System.Windows.Forms.GroupBox();
-			this.dgvExpenses = new System.Windows.Forms.DataGridView();
-			this.grpExpenseEntry = new System.Windows.Forms.GroupBox();
-			this.btnClearExpense = new System.Windows.Forms.Button();
-			this.btnAddExpense = new System.Windows.Forms.Button();
-			this.txtNotes = new System.Windows.Forms.TextBox();
-			this.txtAmount = new System.Windows.Forms.TextBox();
-			this.dtpExpenseDate = new System.Windows.Forms.DateTimePicker();
-			this.cmbExpenseType = new System.Windows.Forms.ComboBox();
-			this.cmbCycle = new System.Windows.Forms.ComboBox();
-			this.lblNotes = new System.Windows.Forms.Label();
-			this.lblAmount = new System.Windows.Forms.Label();
-			this.lblExpenseDate = new System.Windows.Forms.Label();
-			this.lblExpenseType = new System.Windows.Forms.Label();
-			this.lblCycle = new System.Windows.Forms.Label();
-			this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-			this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-			this.toolStripStatusTime = new System.Windows.Forms.ToolStripStatusLabel();
-			this.timerClock = new System.Windows.Forms.Timer(this.components);
-			this.panelSidebar.SuspendLayout();
-			this.panelLogo.SuspendLayout();
-			this.panelHeader.SuspendLayout();
-			this.panelMain.SuspendLayout();
-			this.panelDashboard.SuspendLayout();
-			this.grpDashboardNotes.SuspendLayout();
-			this.panelCardCycles.SuspendLayout();
-			this.panelCardProfit.SuspendLayout();
-			this.panelCardExpenses.SuspendLayout();
-			this.panelCardSales.SuspendLayout();
-			this.panelReports.SuspendLayout();
-			this.grpCustomerSummary.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).BeginInit();
-			this.grpSalesSummary.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).BeginInit();
-			this.grpProfitReport.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).BeginInit();
-			this.panelExpenses.SuspendLayout();
-			this.grpExpenseList.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).BeginInit();
-			this.grpExpenseEntry.SuspendLayout();
-			this.statusStrip1.SuspendLayout();
-			this.SuspendLayout();
-			// 
-			// panelSidebar
-			// 
-			this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(28)))), ((int)(((byte)(40)))));
-			this.panelSidebar.Controls.Add(this.btnLogout);
-			this.panelSidebar.Controls.Add(this.btnExpenses);
-			this.panelSidebar.Controls.Add(this.btnReports);
-			this.panelSidebar.Controls.Add(this.btnDashboard);
-			this.panelSidebar.Controls.Add(this.panelLogo);
-			this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
-			this.panelSidebar.Location = new System.Drawing.Point(0, 0);
-			this.panelSidebar.Name = "panelSidebar";
-			this.panelSidebar.Size = new System.Drawing.Size(250, 740);
-			this.panelSidebar.TabIndex = 0;
-			// 
-			// btnLogout
-			// 
-			this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(48)))), ((int)(((byte)(49)))));
-			this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnLogout.FlatAppearance.BorderSize = 0;
-			this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-			this.btnLogout.ForeColor = System.Drawing.Color.White;
-			this.btnLogout.Location = new System.Drawing.Point(20, 670);
-			this.btnLogout.Name = "btnLogout";
-			this.btnLogout.Size = new System.Drawing.Size(210, 42);
-			this.btnLogout.TabIndex = 4;
-			this.btnLogout.Text = "Logout";
-			this.btnLogout.UseVisualStyleBackColor = false;
-			// 
-			// btnExpenses
-			// 
-			this.btnExpenses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(44)))), ((int)(((byte)(62)))));
-			this.btnExpenses.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnExpenses.FlatAppearance.BorderSize = 0;
-			this.btnExpenses.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnExpenses.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-			this.btnExpenses.ForeColor = System.Drawing.Color.White;
-			this.btnExpenses.Location = new System.Drawing.Point(20, 240);
-			this.btnExpenses.Name = "btnExpenses";
-			this.btnExpenses.Size = new System.Drawing.Size(210, 48);
-			this.btnExpenses.TabIndex = 3;
-			this.btnExpenses.Text = "Expenses";
-			this.btnExpenses.UseVisualStyleBackColor = false;
-			// 
-			// btnReports
-			// 
-			this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(44)))), ((int)(((byte)(62)))));
-			this.btnReports.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnReports.FlatAppearance.BorderSize = 0;
-			this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnReports.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-			this.btnReports.ForeColor = System.Drawing.Color.White;
-			this.btnReports.Location = new System.Drawing.Point(20, 180);
-			this.btnReports.Name = "btnReports";
-			this.btnReports.Size = new System.Drawing.Size(210, 48);
-			this.btnReports.TabIndex = 2;
-			this.btnReports.Text = "Reports";
-			this.btnReports.UseVisualStyleBackColor = false;
-			// 
-			// btnDashboard
-			// 
-			this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-			this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnDashboard.FlatAppearance.BorderSize = 0;
-			this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnDashboard.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-			this.btnDashboard.ForeColor = System.Drawing.Color.White;
-			this.btnDashboard.Location = new System.Drawing.Point(20, 120);
-			this.btnDashboard.Name = "btnDashboard";
-			this.btnDashboard.Size = new System.Drawing.Size(210, 48);
-			this.btnDashboard.TabIndex = 1;
-			this.btnDashboard.Text = "Dashboard";
-			this.btnDashboard.UseVisualStyleBackColor = false;
-			// 
-			// panelLogo
-			// 
-			this.panelLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(22)))), ((int)(((byte)(35)))));
-			this.panelLogo.Controls.Add(this.lblOwnerPanel);
-			this.panelLogo.Controls.Add(this.lblSystemName);
-			this.panelLogo.Dock = System.Windows.Forms.DockStyle.Top;
-			this.panelLogo.Location = new System.Drawing.Point(0, 0);
-			this.panelLogo.Name = "panelLogo";
-			this.panelLogo.Size = new System.Drawing.Size(250, 100);
-			this.panelLogo.TabIndex = 0;
-			// 
-			// lblOwnerPanel
-			// 
-			this.lblOwnerPanel.AutoSize = true;
-			this.lblOwnerPanel.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblOwnerPanel.ForeColor = System.Drawing.Color.Gainsboro;
-			this.lblOwnerPanel.Location = new System.Drawing.Point(21, 58);
-			this.lblOwnerPanel.Name = "lblOwnerPanel";
-			this.lblOwnerPanel.Size = new System.Drawing.Size(87, 19);
-			this.lblOwnerPanel.TabIndex = 1;
-			this.lblOwnerPanel.Text = "Owner Panel";
-			// 
-			// lblSystemName
-			// 
-			this.lblSystemName.AutoSize = true;
-			this.lblSystemName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-			this.lblSystemName.ForeColor = System.Drawing.Color.White;
-			this.lblSystemName.Location = new System.Drawing.Point(20, 22);
-			this.lblSystemName.Name = "lblSystemName";
-			this.lblSystemName.Size = new System.Drawing.Size(160, 21);
-			this.lblSystemName.TabIndex = 0;
-			this.lblSystemName.Text = "Rice Milling System";
-			// 
-			// panelHeader
-			// 
-			this.panelHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(50)))));
-			this.panelHeader.Controls.Add(this.lblDateTime);
-			this.panelHeader.Controls.Add(this.lblHeaderSubtitle);
-			this.panelHeader.Controls.Add(this.lblHeaderTitle);
-			this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
-			this.panelHeader.Location = new System.Drawing.Point(250, 0);
-			this.panelHeader.Name = "panelHeader";
-			this.panelHeader.Size = new System.Drawing.Size(1050, 100);
-			this.panelHeader.TabIndex = 1;
-			// 
-			// lblDateTime
-			// 
-			this.lblDateTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-			this.lblDateTime.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-			this.lblDateTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-			this.lblDateTime.Location = new System.Drawing.Point(628, 20);
-			this.lblDateTime.Name = "lblDateTime";
-			this.lblDateTime.Size = new System.Drawing.Size(390, 24);
-			this.lblDateTime.TabIndex = 2;
-			this.lblDateTime.Text = "Date and time";
-			this.lblDateTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// lblHeaderSubtitle
-			// 
-			this.lblHeaderSubtitle.AutoSize = true;
-			this.lblHeaderSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblHeaderSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-			this.lblHeaderSubtitle.Location = new System.Drawing.Point(32, 60);
-			this.lblHeaderSubtitle.Name = "lblHeaderSubtitle";
-			this.lblHeaderSubtitle.Size = new System.Drawing.Size(219, 19);
-			this.lblHeaderSubtitle.TabIndex = 1;
-			this.lblHeaderSubtitle.Text = "Overview of business performance";
-			// 
-			// lblHeaderTitle
-			// 
-			this.lblHeaderTitle.AutoSize = true;
-			this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-			this.lblHeaderTitle.ForeColor = System.Drawing.Color.White;
-			this.lblHeaderTitle.Location = new System.Drawing.Point(28, 15);
-			this.lblHeaderTitle.Name = "lblHeaderTitle";
-			this.lblHeaderTitle.Size = new System.Drawing.Size(220, 32);
-			this.lblHeaderTitle.TabIndex = 0;
-			this.lblHeaderTitle.Text = "Owner Dashboard";
-			// 
-			// panelMain
-			// 
-			this.panelMain.Controls.Add(this.panelDashboard);
-			this.panelMain.Controls.Add(this.panelReports);
-			this.panelMain.Controls.Add(this.panelExpenses);
-			this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panelMain.Location = new System.Drawing.Point(250, 100);
-			this.panelMain.Name = "panelMain";
-			this.panelMain.Size = new System.Drawing.Size(1050, 618);
-			this.panelMain.TabIndex = 2;
-			// 
-			// panelDashboard
-			// 
-			this.panelDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(50)))));
-			this.panelDashboard.Controls.Add(this.grpDashboardNotes);
-			this.panelDashboard.Controls.Add(this.panelCardCycles);
-			this.panelDashboard.Controls.Add(this.panelCardProfit);
-			this.panelDashboard.Controls.Add(this.panelCardExpenses);
-			this.panelDashboard.Controls.Add(this.panelCardSales);
-			this.panelDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panelDashboard.Location = new System.Drawing.Point(0, 0);
-			this.panelDashboard.Name = "panelDashboard";
-			this.panelDashboard.Padding = new System.Windows.Forms.Padding(20);
-			this.panelDashboard.Size = new System.Drawing.Size(1050, 618);
-			this.panelDashboard.TabIndex = 0;
-			// 
-			// grpDashboardNotes
-			// 
-			this.grpDashboardNotes.Controls.Add(this.lblDashboardInfo);
-			this.grpDashboardNotes.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpDashboardNotes.ForeColor = System.Drawing.Color.White;
-			this.grpDashboardNotes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpDashboardNotes.Location = new System.Drawing.Point(25, 212);
-			this.grpDashboardNotes.Name = "grpDashboardNotes";
-			this.grpDashboardNotes.Size = new System.Drawing.Size(980, 360);
-			this.grpDashboardNotes.TabIndex = 4;
-			this.grpDashboardNotes.TabStop = false;
-			this.grpDashboardNotes.Text = "Business Overview";
-			// 
-			// lblDashboardInfo
-			// 
-			this.lblDashboardInfo.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblDashboardInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-			this.lblDashboardInfo.Location = new System.Drawing.Point(24, 38);
-			this.lblDashboardInfo.Name = "lblDashboardInfo";
-			this.lblDashboardInfo.Size = new System.Drawing.Size(930, 290);
-			this.lblDashboardInfo.TabIndex = 0;
-			this.lblDashboardInfo.Text = "Dashboard information";
-			// 
-			// panelCardCycles
-			// 
-			this.panelCardCycles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.panelCardCycles.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.panelCardCycles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(150)))), ((int)(((byte)(150)))));
-			this.panelCardCycles.Controls.Add(this.lblTrackedCyclesTitle);
-			this.panelCardCycles.Controls.Add(this.lblTrackedCyclesValue);
-			this.panelCardCycles.Location = new System.Drawing.Point(790, 25);
-			this.panelCardCycles.Name = "panelCardCycles";
-			this.panelCardCycles.Size = new System.Drawing.Size(215, 160);
-			this.panelCardCycles.TabIndex = 3;
-			// 
-			// lblTrackedCyclesTitle
-			// 
-			this.lblTrackedCyclesTitle.AutoSize = true;
-			this.lblTrackedCyclesTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.lblTrackedCyclesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-			this.lblTrackedCyclesTitle.Location = new System.Drawing.Point(18, 20);
-			this.lblTrackedCyclesTitle.Name = "lblTrackedCyclesTitle";
-			this.lblTrackedCyclesTitle.Size = new System.Drawing.Size(108, 19);
-			this.lblTrackedCyclesTitle.TabIndex = 0;
-			this.lblTrackedCyclesTitle.Text = "Tracked Cycles";
-			// 
-			// lblTrackedCyclesValue
-			// 
-			this.lblTrackedCyclesValue.AutoSize = true;
-			this.lblTrackedCyclesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-			this.lblTrackedCyclesValue.ForeColor = System.Drawing.Color.White;
-			this.lblTrackedCyclesValue.Location = new System.Drawing.Point(18, 64);
-			this.lblTrackedCyclesValue.Name = "lblTrackedCyclesValue";
-			this.lblTrackedCyclesValue.Size = new System.Drawing.Size(33, 37);
-			this.lblTrackedCyclesValue.TabIndex = 1;
-			this.lblTrackedCyclesValue.Text = "0";
-			// 
-			// panelCardProfit
-			// 
-			this.panelCardProfit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.panelCardProfit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.panelCardProfit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(150)))), ((int)(((byte)(150)))));
-			this.panelCardProfit.Controls.Add(this.lblNetProfitTitle);
-			this.panelCardProfit.Controls.Add(this.lblNetProfitValue);
-			this.panelCardProfit.Location = new System.Drawing.Point(535, 25);
-			this.panelCardProfit.Name = "panelCardProfit";
-			this.panelCardProfit.Size = new System.Drawing.Size(215, 160);
-			this.panelCardProfit.TabIndex = 2;
-			// 
-			// lblNetProfitTitle
-			// 
-			this.lblNetProfitTitle.AutoSize = true;
-			this.lblNetProfitTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.lblNetProfitTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-			this.lblNetProfitTitle.Location = new System.Drawing.Point(18, 20);
-			this.lblNetProfitTitle.Name = "lblNetProfitTitle";
-			this.lblNetProfitTitle.Size = new System.Drawing.Size(75, 19);
-			this.lblNetProfitTitle.TabIndex = 0;
-			this.lblNetProfitTitle.Text = "Net Profit";
-			// 
-			// lblNetProfitValue
-			// 
-			this.lblNetProfitValue.AutoSize = true;
-			this.lblNetProfitValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-			this.lblNetProfitValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-			this.lblNetProfitValue.Location = new System.Drawing.Point(18, 64);
-			this.lblNetProfitValue.Name = "lblNetProfitValue";
-			this.lblNetProfitValue.Size = new System.Drawing.Size(89, 37);
-			this.lblNetProfitValue.TabIndex = 1;
-			this.lblNetProfitValue.Text = "₱0.00";
-			// 
-			// panelCardExpenses
-			// 
-			this.panelCardExpenses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.panelCardExpenses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.panelCardExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(150)))), ((int)(((byte)(150)))));
-			this.panelCardExpenses.Controls.Add(this.lblTotalExpensesTitle);
-			this.panelCardExpenses.Controls.Add(this.lblTotalExpensesValue);
-			this.panelCardExpenses.Location = new System.Drawing.Point(280, 25);
-			this.panelCardExpenses.Name = "panelCardExpenses";
-			this.panelCardExpenses.Size = new System.Drawing.Size(215, 160);
-			this.panelCardExpenses.TabIndex = 1;
-			// 
-			// lblTotalExpensesTitle
-			// 
-			this.lblTotalExpensesTitle.AutoSize = true;
-			this.lblTotalExpensesTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.lblTotalExpensesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-			this.lblTotalExpensesTitle.Location = new System.Drawing.Point(18, 20);
-			this.lblTotalExpensesTitle.Name = "lblTotalExpensesTitle";
-			this.lblTotalExpensesTitle.Size = new System.Drawing.Size(106, 19);
-			this.lblTotalExpensesTitle.TabIndex = 0;
-			this.lblTotalExpensesTitle.Text = "Total Expenses";
-			// 
-			// lblTotalExpensesValue
-			// 
-			this.lblTotalExpensesValue.AutoSize = true;
-			this.lblTotalExpensesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-			this.lblTotalExpensesValue.ForeColor = System.Drawing.Color.White;
-			this.lblTotalExpensesValue.Location = new System.Drawing.Point(18, 64);
-			this.lblTotalExpensesValue.Name = "lblTotalExpensesValue";
-			this.lblTotalExpensesValue.Size = new System.Drawing.Size(89, 37);
-			this.lblTotalExpensesValue.TabIndex = 1;
-			this.lblTotalExpensesValue.Text = "₱0.00";
-			// 
-			// panelCardSales
-			// 
-			this.panelCardSales.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.panelCardSales.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			this.panelCardSales.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(150)))), ((int)(((byte)(150)))));
-			this.panelCardSales.Controls.Add(this.lblTotalSalesTitle);
-			this.panelCardSales.Controls.Add(this.lblTotalSalesValue);
-			this.panelCardSales.Location = new System.Drawing.Point(25, 25);
-			this.panelCardSales.Name = "panelCardSales";
-			this.panelCardSales.Size = new System.Drawing.Size(215, 160);
-			this.panelCardSales.TabIndex = 0;
-			// 
-			// lblTotalSalesTitle
-			// 
-			this.lblTotalSalesTitle.AutoSize = true;
-			this.lblTotalSalesTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.lblTotalSalesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-			this.lblTotalSalesTitle.Location = new System.Drawing.Point(18, 20);
-			this.lblTotalSalesTitle.Name = "lblTotalSalesTitle";
-			this.lblTotalSalesTitle.Size = new System.Drawing.Size(80, 19);
-			this.lblTotalSalesTitle.TabIndex = 0;
-			this.lblTotalSalesTitle.Text = "Total Sales";
-			// 
-			// lblTotalSalesValue
-			// 
-			this.lblTotalSalesValue.AutoSize = true;
-			this.lblTotalSalesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-			this.lblTotalSalesValue.ForeColor = System.Drawing.Color.White;
-			this.lblTotalSalesValue.Location = new System.Drawing.Point(18, 64);
-			this.lblTotalSalesValue.Name = "lblTotalSalesValue";
-			this.lblTotalSalesValue.Size = new System.Drawing.Size(89, 37);
-			this.lblTotalSalesValue.TabIndex = 1;
-			this.lblTotalSalesValue.Text = "₱0.00";
-			// 
-			// panelReports
-			// 
-			this.panelReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(50)))));
-			this.panelReports.Controls.Add(this.grpCustomerSummary);
-			this.panelReports.Controls.Add(this.grpSalesSummary);
-			this.panelReports.Controls.Add(this.grpProfitReport);
-			this.panelReports.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panelReports.Location = new System.Drawing.Point(0, 0);
-			this.panelReports.Name = "panelReports";
-			this.panelReports.Padding = new System.Windows.Forms.Padding(20);
-			this.panelReports.Size = new System.Drawing.Size(1050, 618);
-			this.panelReports.TabIndex = 1;
-			this.panelReports.Visible = false;
-			// 
-			// grpCustomerSummary
-			// 
-			this.grpCustomerSummary.Controls.Add(this.dgvCustomerSummary);
-			this.grpCustomerSummary.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpCustomerSummary.ForeColor = System.Drawing.Color.White;
-			this.grpCustomerSummary.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpCustomerSummary.Location = new System.Drawing.Point(25, 360);
-			this.grpCustomerSummary.Name = "grpCustomerSummary";
-			this.grpCustomerSummary.Size = new System.Drawing.Size(980, 220);
-			this.grpCustomerSummary.TabIndex = 2;
-			this.grpCustomerSummary.TabStop = false;
-			this.grpCustomerSummary.Text = "Customer Summary";
-			// 
-			// dgvCustomerSummary
-			// 
-			this.dgvCustomerSummary.AllowUserToAddRows = false;
-			this.dgvCustomerSummary.AllowUserToDeleteRows = false;
-			this.dgvCustomerSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-			this.dgvCustomerSummary.BackgroundColor = System.Drawing.Color.White;
-			this.dgvCustomerSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.dgvCustomerSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dgvCustomerSummary.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.dgvCustomerSummary.Location = new System.Drawing.Point(3, 23);
-			this.dgvCustomerSummary.Name = "dgvCustomerSummary";
-			this.dgvCustomerSummary.ReadOnly = true;
-			this.dgvCustomerSummary.RowHeadersVisible = false;
-			this.dgvCustomerSummary.RowHeadersWidth = 51;
-			this.dgvCustomerSummary.RowTemplate.Height = 29;
-			this.dgvCustomerSummary.Size = new System.Drawing.Size(974, 194);
-			this.dgvCustomerSummary.TabIndex = 0;
-			// 
-			// grpSalesSummary
-			// 
-			this.grpSalesSummary.Controls.Add(this.dgvSalesSummary);
-			this.grpSalesSummary.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpSalesSummary.ForeColor = System.Drawing.Color.White;
-			this.grpSalesSummary.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpSalesSummary.Location = new System.Drawing.Point(535, 25);
-			this.grpSalesSummary.Name = "grpSalesSummary";
-			this.grpSalesSummary.Size = new System.Drawing.Size(470, 300);
-			this.grpSalesSummary.TabIndex = 1;
-			this.grpSalesSummary.TabStop = false;
-			this.grpSalesSummary.Text = "Sales Summary";
-			// 
-			// dgvSalesSummary
-			// 
-			this.dgvSalesSummary.AllowUserToAddRows = false;
-			this.dgvSalesSummary.AllowUserToDeleteRows = false;
-			this.dgvSalesSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-			this.dgvSalesSummary.BackgroundColor = System.Drawing.Color.White;
-			this.dgvSalesSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.dgvSalesSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dgvSalesSummary.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.dgvSalesSummary.Location = new System.Drawing.Point(3, 23);
-			this.dgvSalesSummary.Name = "dgvSalesSummary";
-			this.dgvSalesSummary.ReadOnly = true;
-			this.dgvSalesSummary.RowHeadersVisible = false;
-			this.dgvSalesSummary.RowHeadersWidth = 51;
-			this.dgvSalesSummary.RowTemplate.Height = 29;
-			this.dgvSalesSummary.Size = new System.Drawing.Size(464, 274);
-			this.dgvSalesSummary.TabIndex = 0;
-			// 
-			// grpProfitReport
-			// 
-			this.grpProfitReport.Controls.Add(this.dgvProfitReport);
-			this.grpProfitReport.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpProfitReport.ForeColor = System.Drawing.Color.White;
-			this.grpProfitReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpProfitReport.Location = new System.Drawing.Point(25, 25);
-			this.grpProfitReport.Name = "grpProfitReport";
-			this.grpProfitReport.Size = new System.Drawing.Size(470, 300);
-			this.grpProfitReport.TabIndex = 0;
-			this.grpProfitReport.TabStop = false;
-			this.grpProfitReport.Text = "Profit Report";
-			// 
-			// dgvProfitReport
-			// 
-			this.dgvProfitReport.AllowUserToAddRows = false;
-			this.dgvProfitReport.AllowUserToDeleteRows = false;
-			this.dgvProfitReport.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-			this.dgvProfitReport.BackgroundColor = System.Drawing.Color.White;
-			this.dgvProfitReport.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.dgvProfitReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dgvProfitReport.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.dgvProfitReport.Location = new System.Drawing.Point(3, 23);
-			this.dgvProfitReport.Name = "dgvProfitReport";
-			this.dgvProfitReport.ReadOnly = true;
-			this.dgvProfitReport.RowHeadersVisible = false;
-			this.dgvProfitReport.RowHeadersWidth = 51;
-			this.dgvProfitReport.RowTemplate.Height = 29;
-			this.dgvProfitReport.Size = new System.Drawing.Size(464, 274);
-			this.dgvProfitReport.TabIndex = 0;
-			// 
-			// panelExpenses
-			// 
-			this.panelExpenses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(35)))), ((int)(((byte)(50)))));
-			this.panelExpenses.Controls.Add(this.grpExpenseList);
-			this.panelExpenses.Controls.Add(this.grpExpenseEntry);
-			this.panelExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.panelExpenses.Location = new System.Drawing.Point(0, 0);
-			this.panelExpenses.Name = "panelExpenses";
-			this.panelExpenses.Padding = new System.Windows.Forms.Padding(20);
-			this.panelExpenses.Size = new System.Drawing.Size(1050, 618);
-			this.panelExpenses.TabIndex = 2;
-			this.panelExpenses.Visible = false;
-			// 
-			// grpExpenseList
-			// 
-			this.grpExpenseList.Controls.Add(this.dgvExpenses);
-			this.grpExpenseList.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpExpenseList.ForeColor = System.Drawing.Color.White;
-			this.grpExpenseList.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpExpenseList.Location = new System.Drawing.Point(25, 250);
-			this.grpExpenseList.Name = "grpExpenseList";
-			this.grpExpenseList.Size = new System.Drawing.Size(980, 330);
-			this.grpExpenseList.TabIndex = 1;
-			this.grpExpenseList.TabStop = false;
-			this.grpExpenseList.Text = "Expense Records";
-			// 
-			// dgvExpenses
-			// 
-			this.dgvExpenses.AllowUserToAddRows = false;
-			this.dgvExpenses.AllowUserToDeleteRows = false;
-			this.dgvExpenses.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-			this.dgvExpenses.BackgroundColor = System.Drawing.Color.White;
-			this.dgvExpenses.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.dgvExpenses.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dgvExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.dgvExpenses.Location = new System.Drawing.Point(3, 23);
-			this.dgvExpenses.Name = "dgvExpenses";
-			this.dgvExpenses.ReadOnly = true;
-			this.dgvExpenses.RowHeadersVisible = false;
-			this.dgvExpenses.RowHeadersWidth = 51;
-			this.dgvExpenses.RowTemplate.Height = 29;
-			this.dgvExpenses.Size = new System.Drawing.Size(974, 304);
-			this.dgvExpenses.TabIndex = 0;
-			// 
-			// grpExpenseEntry
-			// 
-			this.grpExpenseEntry.Controls.Add(this.btnClearExpense);
-			this.grpExpenseEntry.Controls.Add(this.btnAddExpense);
-			this.grpExpenseEntry.Controls.Add(this.txtNotes);
-			this.grpExpenseEntry.Controls.Add(this.txtAmount);
-			this.grpExpenseEntry.Controls.Add(this.dtpExpenseDate);
-			this.grpExpenseEntry.Controls.Add(this.cmbExpenseType);
-			this.grpExpenseEntry.Controls.Add(this.cmbCycle);
-			this.grpExpenseEntry.Controls.Add(this.lblNotes);
-			this.grpExpenseEntry.Controls.Add(this.lblAmount);
-			this.grpExpenseEntry.Controls.Add(this.lblExpenseDate);
-			this.grpExpenseEntry.Controls.Add(this.lblExpenseType);
-			this.grpExpenseEntry.Controls.Add(this.lblCycle);
-			this.grpExpenseEntry.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-			this.grpExpenseEntry.ForeColor = System.Drawing.Color.White;
-			this.grpExpenseEntry.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(60)))), ((int)(((byte)(80)))));
-			this.grpExpenseEntry.Location = new System.Drawing.Point(25, 25);
-			this.grpExpenseEntry.Name = "grpExpenseEntry";
-			this.grpExpenseEntry.Size = new System.Drawing.Size(980, 200);
-			this.grpExpenseEntry.TabIndex = 0;
-			this.grpExpenseEntry.TabStop = false;
-			this.grpExpenseEntry.Text = "Add Expense";
-			// 
-			// btnClearExpense
-			// 
-			this.btnClearExpense.BackColor = System.Drawing.Color.Gray;
-			this.btnClearExpense.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnClearExpense.FlatAppearance.BorderSize = 0;
-			this.btnClearExpense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnClearExpense.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.btnClearExpense.ForeColor = System.Drawing.Color.White;
-			this.btnClearExpense.Location = new System.Drawing.Point(800, 132);
-			this.btnClearExpense.Name = "btnClearExpense";
-			this.btnClearExpense.Size = new System.Drawing.Size(150, 38);
-			this.btnClearExpense.TabIndex = 11;
-			this.btnClearExpense.Text = "Clear";
-			this.btnClearExpense.UseVisualStyleBackColor = false;
-			// 
-			// btnAddExpense
-			// 
-			this.btnAddExpense.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-			this.btnAddExpense.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnAddExpense.FlatAppearance.BorderSize = 0;
-			this.btnAddExpense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnAddExpense.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-			this.btnAddExpense.ForeColor = System.Drawing.Color.White;
-			this.btnAddExpense.Location = new System.Drawing.Point(630, 132);
-			this.btnAddExpense.Name = "btnAddExpense";
-			this.btnAddExpense.Size = new System.Drawing.Size(150, 38);
-			this.btnAddExpense.TabIndex = 10;
-			this.btnAddExpense.Text = "Add Expense";
-			this.btnAddExpense.UseVisualStyleBackColor = false;
-			// 
-			// txtNotes
-			// 
-			this.txtNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.txtNotes.Location = new System.Drawing.Point(25, 140);
-			this.txtNotes.Name = "txtNotes";
-			this.txtNotes.Size = new System.Drawing.Size(580, 25);
-			this.txtNotes.TabIndex = 9;
-			// 
-			// txtAmount
-			// 
-			this.txtAmount.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.txtAmount.Location = new System.Drawing.Point(750, 66);
-			this.txtAmount.Name = "txtAmount";
-			this.txtAmount.Size = new System.Drawing.Size(200, 25);
-			this.txtAmount.TabIndex = 8;
-			// 
-			// dtpExpenseDate
-			// 
-			this.dtpExpenseDate.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.dtpExpenseDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-			this.dtpExpenseDate.Location = new System.Drawing.Point(515, 66);
-			this.dtpExpenseDate.Name = "dtpExpenseDate";
-			this.dtpExpenseDate.Size = new System.Drawing.Size(200, 25);
-			this.dtpExpenseDate.TabIndex = 7;
-			// 
-			// cmbExpenseType
-			// 
-			this.cmbExpenseType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			this.cmbExpenseType.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.cmbExpenseType.FormattingEnabled = true;
-			this.cmbExpenseType.Location = new System.Drawing.Point(270, 66);
-			this.cmbExpenseType.Name = "cmbExpenseType";
-			this.cmbExpenseType.Size = new System.Drawing.Size(210, 25);
-			this.cmbExpenseType.TabIndex = 6;
-			// 
-			// cmbCycle
-			// 
-			this.cmbCycle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			this.cmbCycle.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.cmbCycle.FormattingEnabled = true;
-			this.cmbCycle.Location = new System.Drawing.Point(25, 66);
-			this.cmbCycle.Name = "cmbCycle";
-			this.cmbCycle.Size = new System.Drawing.Size(210, 25);
-			this.cmbCycle.TabIndex = 5;
-			// 
-			// lblNotes
-			// 
-			this.lblNotes.AutoSize = true;
-			this.lblNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblNotes.ForeColor = System.Drawing.Color.White;
-			this.lblNotes.Location = new System.Drawing.Point(25, 112);
-			this.lblNotes.Name = "lblNotes";
-			this.lblNotes.Size = new System.Drawing.Size(45, 19);
-			this.lblNotes.TabIndex = 4;
-			this.lblNotes.Text = "Notes";
-			// 
-			// lblAmount
-			// 
-			this.lblAmount.AutoSize = true;
-			this.lblAmount.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblAmount.ForeColor = System.Drawing.Color.White;
-			this.lblAmount.Location = new System.Drawing.Point(750, 38);
-			this.lblAmount.Name = "lblAmount";
-			this.lblAmount.Size = new System.Drawing.Size(59, 19);
-			this.lblAmount.TabIndex = 3;
-			this.lblAmount.Text = "Amount";
-			// 
-			// lblExpenseDate
-			// 
-			this.lblExpenseDate.AutoSize = true;
-			this.lblExpenseDate.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblExpenseDate.ForeColor = System.Drawing.Color.White;
-			this.lblExpenseDate.Location = new System.Drawing.Point(515, 38);
-			this.lblExpenseDate.Name = "lblExpenseDate";
-			this.lblExpenseDate.Size = new System.Drawing.Size(38, 19);
-			this.lblExpenseDate.TabIndex = 2;
-			this.lblExpenseDate.Text = "Date";
-			// 
-			// lblExpenseType
-			// 
-			this.lblExpenseType.AutoSize = true;
-			this.lblExpenseType.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblExpenseType.ForeColor = System.Drawing.Color.White;
-			this.lblExpenseType.Location = new System.Drawing.Point(270, 38);
-			this.lblExpenseType.Name = "lblExpenseType";
-			this.lblExpenseType.Size = new System.Drawing.Size(90, 19);
-			this.lblExpenseType.TabIndex = 1;
-			this.lblExpenseType.Text = "Expense Type";
-			// 
-			// lblCycle
-			// 
-			this.lblCycle.AutoSize = true;
-			this.lblCycle.Font = new System.Drawing.Font("Segoe UI", 10F);
-			this.lblCycle.ForeColor = System.Drawing.Color.White;
-			this.lblCycle.Location = new System.Drawing.Point(25, 38);
-			this.lblCycle.Name = "lblCycle";
-			this.lblCycle.Size = new System.Drawing.Size(86, 19);
-			this.lblCycle.TabIndex = 0;
-			this.lblCycle.Text = "Milling Cycle";
-			// 
-			// statusStrip1
-			// 
-			this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-			this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-			this.toolStripStatusLabel,
-			this.toolStripStatusTime});
-			this.statusStrip1.Location = new System.Drawing.Point(250, 718);
-			this.statusStrip1.Name = "statusStrip1";
-			this.statusStrip1.Size = new System.Drawing.Size(1050, 22);
-			this.statusStrip1.TabIndex = 3;
-			this.statusStrip1.Text = "statusStrip1";
-			// 
-			// toolStripStatusLabel
-			// 
-			this.toolStripStatusLabel.Name = "toolStripStatusLabel";
-			this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
-			this.toolStripStatusLabel.Text = "Ready";
-			// 
-			// toolStripStatusTime
-			// 
-			this.toolStripStatusTime.Name = "toolStripStatusTime";
-			this.toolStripStatusTime.Size = new System.Drawing.Size(0, 17);
-			// 
-			// timerClock
-			// 
-			this.timerClock.Interval = 1000;
-			// 
-			// OwnerForm
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(1300, 740);
-			this.Controls.Add(this.panelMain);
-			this.Controls.Add(this.statusStrip1);
-			this.Controls.Add(this.panelHeader);
-			this.Controls.Add(this.panelSidebar);
-			this.Font = new System.Drawing.Font("Segoe UI", 9F);
-			this.MinimumSize = new System.Drawing.Size(1200, 740);
-			this.Name = "OwnerForm";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-			this.Text = "Rice Milling Management - Owner";
-			this.panelSidebar.ResumeLayout(false);
-			this.panelLogo.ResumeLayout(false);
-			this.panelLogo.PerformLayout();
-			this.panelHeader.ResumeLayout(false);
-			this.panelHeader.PerformLayout();
-			this.panelMain.ResumeLayout(false);
-			this.panelDashboard.ResumeLayout(false);
-			this.grpDashboardNotes.ResumeLayout(false);
-			this.panelCardCycles.ResumeLayout(false);
-			this.panelCardCycles.PerformLayout();
-			this.panelCardProfit.ResumeLayout(false);
-			this.panelCardProfit.PerformLayout();
-			this.panelCardExpenses.ResumeLayout(false);
-			this.panelCardExpenses.PerformLayout();
-			this.panelCardSales.ResumeLayout(false);
-			this.panelCardSales.PerformLayout();
-			this.panelReports.ResumeLayout(false);
-			this.grpCustomerSummary.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).EndInit();
-			this.grpSalesSummary.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).EndInit();
-			this.grpProfitReport.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).EndInit();
-			this.panelExpenses.ResumeLayout(false);
-			this.grpExpenseList.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).EndInit();
-			this.grpExpenseEntry.ResumeLayout(false);
-			this.grpExpenseEntry.PerformLayout();
-			this.statusStrip1.ResumeLayout(false);
-			this.statusStrip1.PerformLayout();
-			this.ResumeLayout(false);
-			this.PerformLayout();
-
-		}
-
-		#endregion
-
-		private System.Windows.Forms.Panel panelSidebar;
-		private System.Windows.Forms.Button btnLogout;
-		private System.Windows.Forms.Button btnExpenses;
-		private System.Windows.Forms.Button btnReports;
-		private System.Windows.Forms.Button btnDashboard;
-		private System.Windows.Forms.Panel panelLogo;
-		private System.Windows.Forms.Label lblOwnerPanel;
-		private System.Windows.Forms.Label lblSystemName;
-		private System.Windows.Forms.Panel panelHeader;
-		private System.Windows.Forms.Label lblDateTime;
-		private System.Windows.Forms.Label lblHeaderSubtitle;
-		private System.Windows.Forms.Label lblHeaderTitle;
-		private System.Windows.Forms.Panel panelMain;
-		private System.Windows.Forms.Panel panelDashboard;
-		private System.Windows.Forms.Panel panelReports;
-		private System.Windows.Forms.Panel panelExpenses;
-		private System.Windows.Forms.Panel panelCardSales;
-		private System.Windows.Forms.Label lblTotalSalesTitle;
-		private System.Windows.Forms.Label lblTotalSalesValue;
-		private System.Windows.Forms.Panel panelCardExpenses;
-		private System.Windows.Forms.Label lblTotalExpensesTitle;
-		private System.Windows.Forms.Label lblTotalExpensesValue;
-		private System.Windows.Forms.Panel panelCardProfit;
-		private System.Windows.Forms.Label lblNetProfitTitle;
-		private System.Windows.Forms.Label lblNetProfitValue;
-		private System.Windows.Forms.Panel panelCardCycles;
-		private System.Windows.Forms.Label lblTrackedCyclesTitle;
-		private System.Windows.Forms.Label lblTrackedCyclesValue;
-		private System.Windows.Forms.GroupBox grpDashboardNotes;
-		private System.Windows.Forms.Label lblDashboardInfo;
-		private System.Windows.Forms.GroupBox grpProfitReport;
-		private System.Windows.Forms.DataGridView dgvProfitReport;
-		private System.Windows.Forms.GroupBox grpSalesSummary;
-		private System.Windows.Forms.DataGridView dgvSalesSummary;
-		private System.Windows.Forms.GroupBox grpCustomerSummary;
-		private System.Windows.Forms.DataGridView dgvCustomerSummary;
-		private System.Windows.Forms.GroupBox grpExpenseEntry;
-		private System.Windows.Forms.Button btnClearExpense;
-		private System.Windows.Forms.Button btnAddExpense;
-		private System.Windows.Forms.TextBox txtNotes;
-		private System.Windows.Forms.TextBox txtAmount;
-		private System.Windows.Forms.DateTimePicker dtpExpenseDate;
-		private System.Windows.Forms.ComboBox cmbExpenseType;
-		private System.Windows.Forms.ComboBox cmbCycle;
-		private System.Windows.Forms.Label lblNotes;
-		private System.Windows.Forms.Label lblAmount;
-		private System.Windows.Forms.Label lblExpenseDate;
-		private System.Windows.Forms.Label lblExpenseType;
-		private System.Windows.Forms.Label lblCycle;
-		private System.Windows.Forms.GroupBox grpExpenseList;
-		private System.Windows.Forms.DataGridView dgvExpenses;
-		private System.Windows.Forms.StatusStrip statusStrip1;
-		private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel;
-		private System.Windows.Forms.ToolStripStatusLabel toolStripStatusTime;
-		private System.Windows.Forms.Timer timerClock;
-	}
+        private System.Windows.Forms.Panel pnlTitleBar;
+        private System.Windows.Forms.Label lblTitleBar;
+        private System.Windows.Forms.Button btnMinimize;
+        private System.Windows.Forms.Button btnMaximize;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Panel pnlSidebar;
+        private System.Windows.Forms.Panel pnlLogo;
+        private System.Windows.Forms.PictureBox picsideLogo;
+        private System.Windows.Forms.Label lblBrandName;
+        private System.Windows.Forms.Label lblBrandTag;
+        private System.Windows.Forms.Button btnDashboard;
+        private System.Windows.Forms.Button btnReports;
+        private System.Windows.Forms.Button btnExpenses;
+        private System.Windows.Forms.Panel pnlUserInfo;
+        private System.Windows.Forms.Label lblUsername;
+        private System.Windows.Forms.Label lblRole;
+        private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Panel pnlTopBar;
+        private System.Windows.Forms.Label lblPageTitle;
+        private System.Windows.Forms.Label lblPageSubtitle;
+        private System.Windows.Forms.Panel pnlClock;
+        private System.Windows.Forms.Label lblDateTime;
+        private System.Windows.Forms.Panel pnlLogoutConfirm;
+        private System.Windows.Forms.Label lblLogoutMsg;
+        private System.Windows.Forms.Button btnLogoutYes;
+        private System.Windows.Forms.Button btnLogoutNo;
+        private System.Windows.Forms.Panel pnlDashboard;
+        private System.Windows.Forms.Panel pnlCard1;
+        private System.Windows.Forms.Label lblCard1Label;
+        private System.Windows.Forms.Label lblCard1Value;
+        private System.Windows.Forms.Panel pnlCard2;
+        private System.Windows.Forms.Label lblCard2Label;
+        private System.Windows.Forms.Label lblCard2Value;
+        private System.Windows.Forms.Panel pnlCard3;
+        private System.Windows.Forms.Label lblCard3Label;
+        private System.Windows.Forms.Label lblCard3Value;
+        private System.Windows.Forms.Panel pnlCard4;
+        private System.Windows.Forms.Label lblCard4Label;
+        private System.Windows.Forms.Label lblCard4Value;
+        private System.Windows.Forms.Panel pnlRecentTrans;
+        private System.Windows.Forms.Label lblRecentTransTitle;
+        private System.Windows.Forms.Label lblRecentTransSub;
+        private System.Windows.Forms.DataGridView dgvRecentTrans;
+        private System.Windows.Forms.Panel pnlReports;
+        private System.Windows.Forms.Panel pnlReportsTop;
+        private System.Windows.Forms.Label lblReportsTitle;
+        private System.Windows.Forms.Panel pnlReportsGrid;
+        private System.Windows.Forms.Panel pnlProfitReport;
+        private System.Windows.Forms.Label lblProfitTitle;
+        private System.Windows.Forms.DataGridView dgvProfitReport;
+        private System.Windows.Forms.Panel pnlSalesSummary;
+        private System.Windows.Forms.Label lblSalesTitle;
+        private System.Windows.Forms.DataGridView dgvSalesSummary;
+        private System.Windows.Forms.Panel pnlCustomerSummary;
+        private System.Windows.Forms.Label lblCustomerTitle;
+        private System.Windows.Forms.DataGridView dgvCustomerSummary;
+        private System.Windows.Forms.Panel pnlExpenses;
+        private System.Windows.Forms.Panel pnlExpensesTop;
+        private System.Windows.Forms.Button btnAddExpenseOpen;
+        private System.Windows.Forms.Label lblExpenseCount;
+        private System.Windows.Forms.Panel pnlExpensesGrid;
+        private System.Windows.Forms.DataGridView dgvExpenseList;
+        private System.Windows.Forms.Panel pnlAddExpense;
+        private System.Windows.Forms.Label lblAddExpenseTitle;
+        private System.Windows.Forms.Label lblExpCycle;
+        private System.Windows.Forms.ComboBox cmbExpenseCycle;
+        private System.Windows.Forms.Label lblExpType;
+        private System.Windows.Forms.ComboBox cmbExpenseType;
+        private System.Windows.Forms.Label lblExpDate;
+        private System.Windows.Forms.DateTimePicker dtpExpenseDate;
+        private System.Windows.Forms.Label lblExpAmount;
+        private System.Windows.Forms.TextBox txtExpenseAmount;
+        private System.Windows.Forms.Label lblExpNotes;
+        private System.Windows.Forms.TextBox txtExpenseNotes;
+        private System.Windows.Forms.Button btnSaveExpense;
+        private System.Windows.Forms.Button btnCancelExpense;
+        private System.Windows.Forms.Timer clockTimer;
+    }
 }
