@@ -1,6 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RiceFlow_Management_System
@@ -35,6 +40,10 @@ namespace RiceFlow_Management_System
             pnlLogoutConfirm.Location = new Point(
                 pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlLogoutConfirm.Width) / 2,
                 (this.ClientSize.Height - pnlLogoutConfirm.Height) / 2);
+
+            pnlAddSale.Location = new Point(
+                pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlAddSale.Width) / 2,
+                pnlTitleBar.Height + pnlTopBar.Height + (this.ClientSize.Height - pnlTitleBar.Height - pnlTopBar.Height - pnlAddSale.Height) / 2);
         }
 
         private void SetActivePage(Button activeBtn, Panel activePanel, string title, string subtitle)
@@ -43,6 +52,7 @@ namespace RiceFlow_Management_System
             pnlCustomers.Visible = false;
             pnlReports.Visible = false;
             pnlCheckInventory.Visible = false;
+            pnlPOS.Visible = false;
 
             foreach (Control ctrl in pnlSidebar.Controls)
             {
@@ -85,6 +95,14 @@ namespace RiceFlow_Management_System
             dgvReports.Location = new Point(20, 10);
             dgvReports.Size = new Size(pnlReportsGrid.Width - 40, pnlReportsGrid.Height - 30);
             dgvReports.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            pnlPOSGrid.Dock = DockStyle.None;
+            pnlPOSGrid.Location = new Point(0, 60);
+            pnlPOSGrid.Size = new Size(pnlPOS.Width, pnlPOS.Height - 60);
+            dgvSalesHistory.Dock = DockStyle.None;
+            dgvSalesHistory.Location = new Point(20, 10);
+            dgvSalesHistory.Size = new Size(pnlPOSGrid.Width - 40, pnlPOSGrid.Height - 30);
+            dgvSalesHistory.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         }
 
         private void SetupColumns()
@@ -156,15 +174,30 @@ namespace RiceFlow_Management_System
             dgvCheckInventory.Columns["InvPrice"].Width = 100;
             dgvCheckInventory.Columns["InvThreshold"].Width = 120;
             dgvCheckInventory.Columns["InvStatus"].Width = 90;
+
+            dgvSalesHistory.Columns.Clear();
+            dgvSalesHistory.Columns.Add("SHDate", "Date");
+            dgvSalesHistory.Columns.Add("SHBuyer", "Buyer Name");
+            dgvSalesHistory.Columns.Add("SHProduct", "Product");
+            dgvSalesHistory.Columns.Add("SHQty", "Qty (kg)");
+            dgvSalesHistory.Columns.Add("SHPrice", "Price/kg (₱)");
+            dgvSalesHistory.Columns.Add("SHTotal", "Total (₱)");
+            dgvSalesHistory.Columns["SHDate"].Width = 100;
+            dgvSalesHistory.Columns["SHBuyer"].Width = 150;
+            dgvSalesHistory.Columns["SHProduct"].Width = 150;
+            dgvSalesHistory.Columns["SHQty"].Width = 80;
+            dgvSalesHistory.Columns["SHPrice"].Width = 90;
+            dgvSalesHistory.Columns["SHTotal"].Width = 100;
         }
 
         private void RefreshDashboard()
         {
             int totalCustomers = AppData.Schedules.Count;
-            int ordersToday = AppData.Schedules.Count(s => s.ScheduleDate.Date == DateTime.Today);
+            int ordersToday = AppData.Orders.Count(o => o.Date.Date == DateTime.Today);
             double totalStock = AppData.Products.Sum(p => p.Stock);
+            double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
 
-            lblCard1Value.Text = "₱" + AppData.Orders.Sum(o => o.TotalAmount).ToString("N0");
+            lblCard1Value.Text = "₱" + salesToday.ToString("N0");
             lblCard2Value.Text = ordersToday.ToString();
             lblCard3Value.Text = totalStock + " kg";
             lblCard4Value.Text = totalCustomers.ToString();
@@ -213,7 +246,12 @@ namespace RiceFlow_Management_System
             double totalQty = AppData.Schedules.Sum(s => s.QuantityKg);
             double totalStock = AppData.Products.Sum(p => p.Stock);
             int lowStockCount = AppData.Products.Count(p => p.Stock <= p.Threshold);
+            double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
+            double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
 
+            dgvReports.Rows.Add("Sales Today", "₱" + salesToday.ToString("N2"));
+            dgvReports.Rows.Add("Total Revenue", "₱" + totalSales.ToString("N2"));
+            dgvReports.Rows.Add("Total Orders", AppData.Orders.Count);
             dgvReports.Rows.Add("Completed Schedules", completed);
             dgvReports.Rows.Add("Pending Schedules", pending);
             dgvReports.Rows.Add("Total Milling Quantity (kg)", totalQty + " kg");
@@ -241,10 +279,137 @@ namespace RiceFlow_Management_System
             lblInventoryCount.Text = "Total Products: " + AppData.Products.Count;
         }
 
+        private void RefreshPOS()
+        {
+            cmbSaleProduct.Items.Clear();
+            foreach (var p in AppData.Products)
+                cmbSaleProduct.Items.Add(p.Name);
+
+            double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
+            lblSalesToday.Text = "Sales Today: ₱" + salesToday.ToString("N2");
+
+            dgvSalesHistory.Rows.Clear();
+            foreach (var o in AppData.Orders.OrderByDescending(o => o.Date))
+                dgvSalesHistory.Rows.Add(
+                    o.Date.ToShortDateString(),
+                    o.Customer.Name,
+                    o.Product?.Name ?? "-",
+                    o.QuantityKg + " kg",
+                    "₱" + (o.Product?.Price ?? 0).ToString("N2"),
+                    "₱" + o.TotalAmount.ToString("N2"));
+
+            lblSalesCount.Text = "Total Sales: " + AppData.Orders.Count;
+        }
+
+        private void cmbSaleProduct_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbSaleProduct.SelectedIndex >= 0)
+            {
+                var product = AppData.Products[cmbSaleProduct.SelectedIndex];
+                txtSalePrice.Text = product.Price.ToString("N2");
+                lblAvailableStock.Text = "Available: " + product.Stock + " kg";
+            }
+        }
+
+        private void txtSaleQty_TextChanged(object sender, EventArgs e)
+        {
+            if (double.TryParse(txtSaleQty.Text, out double qty) && cmbSaleProduct.SelectedIndex >= 0)
+            {
+                var product = AppData.Products[cmbSaleProduct.SelectedIndex];
+                double total = qty * product.Price;
+                lblSaleTotal.Text = "Total: ₱" + total.ToString("N2");
+            }
+            else
+            {
+                lblSaleTotal.Text = "Total: ₱0.00";
+            }
+        }
+
+        private void btnSaveSale_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSaleBuyer.Text))
+            { MessageBox.Show("Buyer name is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtSaleBuyer.Focus(); return; }
+
+            if (cmbSaleProduct.SelectedIndex == -1)
+            { MessageBox.Show("Please select a product.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); cmbSaleProduct.Focus(); return; }
+
+            if (!double.TryParse(txtSaleQty.Text, out double qty) || qty <= 0)
+            { MessageBox.Show("Enter a valid quantity.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtSaleQty.Focus(); return; }
+
+            var product = AppData.Products[cmbSaleProduct.SelectedIndex];
+
+            if (qty > product.Stock)
+            {
+                MessageBox.Show($"Insufficient stock. Available: {product.Stock} kg.", "Stock Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSaleQty.Focus();
+                return;
+            }
+
+            double total = qty * product.Price;
+
+            var cust = new Customer
+            {
+                Id = AppData.NextCustomerId++,
+                Name = txtSaleBuyer.Text.Trim(),
+                Address = "-",
+                ContactNumber = "-"
+            };
+
+            AppData.Orders.Add(new Order
+            {
+                Id = AppData.NextOrderId++,
+                Customer = cust,
+                Product = product,
+                QuantityKg = qty,
+                TotalAmount = total,
+                Date = DateTime.Now,
+                Status = "Completed"
+            });
+
+            product.Stock -= qty;
+
+            txtSaleBuyer.Clear();
+            cmbSaleProduct.SelectedIndex = -1;
+            txtSaleQty.Clear();
+            txtSalePrice.Clear();
+            lblAvailableStock.Text = "Available: -";
+            lblSaleTotal.Text = "Total: ₱0.00";
+
+            pnlAddSale.Visible = false;
+            RefreshPOS();
+            RefreshDashboard();
+
+            MessageBox.Show("Sale recorded successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnCancelSale_Click(object sender, EventArgs e)
+        {
+            pnlAddSale.Visible = false;
+        }
+
+        private void btnNewSale_Click(object sender, EventArgs e)
+        {
+            txtSaleBuyer.Clear();
+            cmbSaleProduct.SelectedIndex = -1;
+            txtSaleQty.Clear();
+            txtSalePrice.Clear();
+            lblAvailableStock.Text = "Available: -";
+            lblSaleTotal.Text = "Total: ₱0.00";
+            pnlAddSale.Visible = true;
+            pnlAddSale.BringToFront();
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
             RefreshDashboard();
+        }
+
+        private void btnPOS_Click(object sender, EventArgs e)
+        {
+            SetActivePage(btnPOS, pnlPOS, "POS / Sales", "Record rice sales and update inventory");
+            ForceGridLayout();
+            RefreshPOS();
         }
 
         private void btnCustomers_Click(object sender, EventArgs e)
