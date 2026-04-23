@@ -816,7 +816,7 @@
             this.cmbExpenseType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.cmbExpenseType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbExpenseType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.cmbExpenseType.Items.AddRange(new object[] { "Hand-fee", "Cargo", "Labor" });
+            this.cmbExpenseType.Items.AddRange(new object[] { "Salary", "Cargo/Transport Fee", "Labor Fee" });
             this.cmbExpenseType.Location = new System.Drawing.Point(20, 134);
             this.cmbExpenseType.Name = "cmbExpenseType";
             this.cmbExpenseType.Size = new System.Drawing.Size(400, 23);

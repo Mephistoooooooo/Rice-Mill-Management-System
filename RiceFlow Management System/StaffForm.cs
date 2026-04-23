@@ -254,9 +254,13 @@ namespace RiceFlow_Management_System
             if (string.IsNullOrWhiteSpace(txtMAddress.Text))
             { MessageBox.Show("Address is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtMAddress.Focus(); return; }
 
-            if (string.IsNullOrWhiteSpace(txtMContact.Text) || txtMContact.Text.Length < 7)
-            { MessageBox.Show("Enter a valid contact number.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtMContact.Focus(); return; }
-
+            if (string.IsNullOrWhiteSpace(txtMContact.Text) ||
+            !(txtMContact.Text.Length == 11 && txtMContact.Text.StartsWith("09")) &&
+            !(txtMContact.Text.Length == 13 && txtMContact.Text.StartsWith("+63")))
+            { MessageBox.Show("Enter a valid contact number (09XXXXXXXXX or +63XXXXXXXXXX).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMContact.Focus(); return; 
+            }
+            
             if (cmbMType.SelectedIndex == -1)
             { MessageBox.Show("Please select milling type.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); cmbMType.Focus(); return; }
 
@@ -339,7 +343,12 @@ namespace RiceFlow_Management_System
 
             double threshold = 50;
             if (!string.IsNullOrWhiteSpace(txtThreshold.Text))
-                double.TryParse(txtThreshold.Text, out threshold);
+            {
+                if (!double.TryParse(txtThreshold.Text, out threshold) || threshold < 0)
+                { MessageBox.Show("Low stock threshold must be a valid number.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtThreshold.Focus(); return; 
+                }
+            }
 
             AppData.Products.Add(new Product
             {
