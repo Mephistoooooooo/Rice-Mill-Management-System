@@ -260,7 +260,9 @@ namespace RiceFlow_Management_System
             { MessageBox.Show("Enter a valid contact number (09XXXXXXXXX or +63XXXXXXXXXX).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMContact.Focus(); return; 
             }
-            
+            if (dtpMDate.Value.Date < DateTime.Today)
+            { MessageBox.Show("Schedule date cannot be in the past.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+
             if (cmbMType.SelectedIndex == -1)
             { MessageBox.Show("Please select milling type.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); cmbMType.Focus(); return; }
 

@@ -630,7 +630,7 @@
             this.pnlLowStock.Controls.Add(this.dgvLowStock);
             this.pnlLowStock.Location = new System.Drawing.Point(24, 140);
             this.pnlLowStock.Name = "pnlLowStock";
-            this.pnlLowStock.Size = new System.Drawing.Size(390, 802);
+            this.pnlLowStock.Size = new System.Drawing.Size(390, 370);
             this.pnlLowStock.TabIndex = 4;
             // 
             // lblLowStockTitle
@@ -682,7 +682,7 @@
             this.dgvLowStock.Name = "dgvLowStock";
             this.dgvLowStock.RowHeadersVisible = false;
             this.dgvLowStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLowStock.Size = new System.Drawing.Size(366, 727);
+            this.dgvLowStock.Size = new System.Drawing.Size(366, 295);
             this.dgvLowStock.TabIndex = 2;
             // 
             // pnlRecentMilling
@@ -696,7 +696,7 @@
             this.pnlRecentMilling.Controls.Add(this.dgvRecentMilling);
             this.pnlRecentMilling.Location = new System.Drawing.Point(434, 140);
             this.pnlRecentMilling.Name = "pnlRecentMilling";
-            this.pnlRecentMilling.Size = new System.Drawing.Size(1074, 802);
+            this.pnlRecentMilling.Size = new System.Drawing.Size(410, 370);
             this.pnlRecentMilling.TabIndex = 5;
             // 
             // lblRecentMillingTitle
@@ -743,7 +743,7 @@
             this.dgvRecentMilling.Name = "dgvRecentMilling";
             this.dgvRecentMilling.RowHeadersVisible = false;
             this.dgvRecentMilling.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRecentMilling.Size = new System.Drawing.Size(1050, 727);
+            this.dgvRecentMilling.Size = new System.Drawing.Size(386, 295);
             this.dgvRecentMilling.TabIndex = 2;
             // 
             // pnlMillingSchedule
