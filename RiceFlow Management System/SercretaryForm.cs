@@ -37,6 +37,19 @@ namespace RiceFlow_Management_System
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
 
+            int contentWidth = pnlDashboard.Width - 48;
+            int cardWidth = (contentWidth - 30) / 4;
+
+            pnlCard1.Size = new Size(cardWidth, 100);
+            pnlCard2.Size = new Size(cardWidth, 100);
+            pnlCard3.Size = new Size(cardWidth, 100);
+            pnlCard4.Size = new Size(cardWidth, 100);
+
+            pnlCard1.Location = new Point(24, 20);
+            pnlCard2.Location = new Point(24 + cardWidth + 10, 20);
+            pnlCard3.Location = new Point(24 + (cardWidth + 10) * 2, 20);
+            pnlCard4.Location = new Point(24 + (cardWidth + 10) * 3, 20);
+
             pnlLogoutConfirm.Location = new Point(
                 pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlLogoutConfirm.Width) / 2,
                 (this.ClientSize.Height - pnlLogoutConfirm.Height) / 2);
