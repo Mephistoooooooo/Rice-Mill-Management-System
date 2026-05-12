@@ -235,7 +235,7 @@ namespace RiceFlow_Management_System
 
         private void btnMillingSchedule_Click(object sender, EventArgs e)
         {
-            SetActivePage(btnMillingSchedule, pnlMillingSchedule, "Milling Schedule", "Manage rice   milling schedules");
+            SetActivePage(btnMillingSchedule, pnlMillingSchedule, "Milling Schedule", "Manage rice milling schedules");
             ForceGridLayout();
             RefreshMillingGrid();
         }
@@ -270,9 +270,11 @@ namespace RiceFlow_Management_System
             if (string.IsNullOrWhiteSpace(txtMContact.Text) ||
             !(txtMContact.Text.Length == 11 && txtMContact.Text.StartsWith("09")) &&
             !(txtMContact.Text.Length == 13 && txtMContact.Text.StartsWith("+63")))
-            { MessageBox.Show("Enter a valid contact number (09XXXXXXXXX or +63XXXXXXXXXX).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMContact.Focus(); return; 
+            {
+                MessageBox.Show("Enter a valid contact number (09XXXXXXXXX or +63XXXXXXXXXX).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMContact.Focus(); return;
             }
+
             if (dtpMDate.Value.Date < DateTime.Today)
             { MessageBox.Show("Schedule date cannot be in the past.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
 
@@ -301,6 +303,7 @@ namespace RiceFlow_Management_System
             };
 
             AppData.Schedules.Add(sched);
+            AppData.LogActivity($"Added milling schedule for {cust.Name} ({sched.MillingType}, {qty} kg)");
             RefreshMillingGrid();
             RefreshDashboard();
             pnlAddMilling.Visible = false;
@@ -322,6 +325,7 @@ namespace RiceFlow_Management_System
                     "Update Status", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     AppData.Schedules[e.RowIndex].Status = next;
+                    AppData.LogActivity($"Updated milling schedule status of {sched.Customer.Name} to {next}");
                     RefreshMillingGrid();
                     RefreshDashboard();
                 }
@@ -360,12 +364,13 @@ namespace RiceFlow_Management_System
             if (!string.IsNullOrWhiteSpace(txtThreshold.Text))
             {
                 if (!double.TryParse(txtThreshold.Text, out threshold) || threshold < 0)
-                { MessageBox.Show("Low stock threshold must be a valid number.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtThreshold.Focus(); return; 
+                {
+                    MessageBox.Show("Low stock threshold must be a valid number.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtThreshold.Focus(); return;
                 }
             }
 
-            AppData.Products.Add(new Product
+            var product = new Product
             {
                 Id = AppData.NextProductId++,
                 Name = txtProductName.Text.Trim(),
@@ -373,8 +378,10 @@ namespace RiceFlow_Management_System
                 Stock = stock,
                 Price = price,
                 Threshold = threshold
-            });
+            };
 
+            AppData.Products.Add(product);
+            AppData.LogActivity($"Added product {product.Name} ({product.RiceType}, {stock} kg)");
             RefreshInventoryGrid();
             RefreshDashboard();
             pnlAddProduct.Visible = false;
@@ -404,7 +411,9 @@ namespace RiceFlow_Management_System
             if (!double.TryParse(txtRestockQty.Text, out double qty) || qty <= 0)
             { MessageBox.Show("Enter a valid quantity.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtRestockQty.Focus(); return; }
 
+            string productName = AppData.Products[cmbRestockProduct.SelectedIndex].Name;
             AppData.Products[cmbRestockProduct.SelectedIndex].Stock += qty;
+            AppData.LogActivity($"Restocked {productName} (+{qty} kg)");
             RefreshInventoryGrid();
             RefreshDashboard();
             pnlRestock.Visible = false;
@@ -423,7 +432,9 @@ namespace RiceFlow_Management_System
                 if (MessageBox.Show("Delete this product?", "Confirm",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
+                    string productName = AppData.Products[e.RowIndex].Name;
                     AppData.Products.RemoveAt(e.RowIndex);
+                    AppData.LogActivity($"Deleted product {productName}");
                     RefreshInventoryGrid();
                     RefreshDashboard();
                 }

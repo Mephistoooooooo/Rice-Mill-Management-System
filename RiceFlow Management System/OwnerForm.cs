@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -9,6 +8,7 @@ namespace RiceFlow_Management_System
     public partial class OwnerForm : Form
     {
         private Point dragOffset;
+        private int editingUserId = -1;
 
         public OwnerForm()
         {
@@ -19,6 +19,45 @@ namespace RiceFlow_Management_System
         {
             clockTimer.Start();
             SetupColumns();
+            dgvActivityLog.Columns.Clear();
+            dgvActivityLog.Columns.Add("ALTimestamp", "Timestamp");
+            dgvActivityLog.Columns.Add("ALUser", "User");
+            dgvActivityLog.Columns.Add("ALRole", "Role");
+            dgvActivityLog.Columns.Add("ALAction", "Action");
+            dgvActivityLog.Columns["ALTimestamp"].Width = 150;
+            dgvActivityLog.Columns["ALUser"].Width = 100;
+            dgvActivityLog.Columns["ALRole"].Width = 90;
+            dgvActivityLog.Columns["ALAction"].Width = 450;
+
+            dgvAccounts.Columns.Clear();
+            dgvAccounts.Columns.Add("AccId", "#");
+            dgvAccounts.Columns.Add("AccUsername", "Username");
+            dgvAccounts.Columns.Add("AccRole", "Role");
+
+            DataGridViewButtonColumn editBtn = new DataGridViewButtonColumn();
+            editBtn.Name = "AccEdit";
+            editBtn.HeaderText = "Edit";
+            editBtn.Text = "Edit";
+            editBtn.UseColumnTextForButtonValue = true;
+            editBtn.FlatStyle = FlatStyle.Flat;
+            editBtn.Width = 70;
+            dgvAccounts.Columns.Add(editBtn);
+
+            DataGridViewButtonColumn deleteBtn = new DataGridViewButtonColumn();
+            deleteBtn.Name = "AccDelete";
+            deleteBtn.HeaderText = "Delete";
+            deleteBtn.Text = "Delete";
+            deleteBtn.UseColumnTextForButtonValue = true;
+            deleteBtn.FlatStyle = FlatStyle.Flat;
+            deleteBtn.Width = 70;
+            dgvAccounts.Columns.Add(deleteBtn);
+
+            dgvAccounts.Columns["AccId"].Width = 40;
+            dgvAccounts.Columns["AccUsername"].Width = 200;
+            dgvAccounts.Columns["AccRole"].Width = 150;
+            dgvAccounts.ReadOnly = false;
+            dgvAccounts.CellClick += dgvAccounts_CellClick;
+
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of business performance");
             RefreshDashboard();
 
@@ -53,6 +92,10 @@ namespace RiceFlow_Management_System
             pnlAddExpense.Location = new Point(
                 pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlAddExpense.Width) / 2,
                 pnlTitleBar.Height + pnlTopBar.Height + (this.ClientSize.Height - pnlTitleBar.Height - pnlTopBar.Height - pnlAddExpense.Height) / 2);
+
+            pnlAddAccount.Location = new Point(
+                pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlAddAccount.Width) / 2,
+                pnlTitleBar.Height + pnlTopBar.Height + (this.ClientSize.Height - pnlTitleBar.Height - pnlTopBar.Height - pnlAddAccount.Height) / 2);
         }
 
         private void SetActivePage(Button activeBtn, Panel activePanel, string title, string subtitle)
@@ -60,6 +103,8 @@ namespace RiceFlow_Management_System
             pnlDashboard.Visible = false;
             pnlReports.Visible = false;
             pnlExpenses.Visible = false;
+            pnlActivityLog.Visible = false;
+            pnlAccountManagement.Visible = false;
 
             foreach (Control ctrl in pnlSidebar.Controls)
             {
@@ -195,6 +240,128 @@ namespace RiceFlow_Management_System
             lblExpenseCount.Text = "Total Expenses: ₱" + AppData.Expenses.Sum(e => e.Amount).ToString("N2");
         }
 
+        private void RefreshActivityLog()
+        {
+            dgvActivityLog.Rows.Clear();
+            foreach (var log in AppData.ActivityLogs.OrderByDescending(l => l.Timestamp))
+                dgvActivityLog.Rows.Add(log.Timestamp.ToString("MM/dd/yyyy hh:mm:ss tt"), log.Username, log.Role, log.Action);
+            lblActivityLogCount.Text = "Total Activities: " + AppData.ActivityLogs.Count;
+        }
+
+        private void RefreshAccountsGrid()
+        {
+            dgvAccounts.Rows.Clear();
+            foreach (var u in AppData.Users)
+                dgvAccounts.Rows.Add(u.Id, u.Username, u.Role);
+            lblAccountCount.Text = "Total Accounts: " + AppData.Users.Count;
+        }
+
+        private void dgvAccounts_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            var user = AppData.Users[e.RowIndex];
+
+            if (e.ColumnIndex == dgvAccounts.Columns["AccEdit"].Index)
+            {
+                editingUserId = user.Id;
+                lblAddAccountTitle.Text = "✏ Edit Account";
+                txtAccUsername.Text = user.Username;
+                txtAccPassword.Text = user.Password;
+                cmbAccRole.SelectedItem = user.Role;
+                if (user.Role == "Owner") cmbAccRole.Enabled = false;
+                else cmbAccRole.Enabled = true;
+                pnlAddAccount.Visible = true;
+                pnlAddAccount.BringToFront();
+            }
+            else if (e.ColumnIndex == dgvAccounts.Columns["AccDelete"].Index)
+            {
+                if (user.Role == "Owner")
+                { MessageBox.Show("Owner account cannot be deleted.", "Restricted", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+
+                if (MessageBox.Show($"Delete account '{user.Username}'?", "Confirm",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                {
+                    AppData.Users.Remove(user);
+                    RefreshAccountsGrid();
+                }
+            }
+        }
+
+        private void btnAddAccount_Click(object sender, EventArgs e)
+        {
+            editingUserId = -1;
+            lblAddAccountTitle.Text = "+ Add Account";
+            txtAccUsername.Clear();
+            txtAccPassword.Clear();
+            cmbAccRole.SelectedIndex = -1;
+            cmbAccRole.Enabled = true;
+            pnlAddAccount.Visible = true;
+            pnlAddAccount.BringToFront();
+        }
+
+        private void btnSaveAccount_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtAccUsername.Text))
+            { MessageBox.Show("Username is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+
+            if (txtAccUsername.Text.Trim().Length < 3)
+            { MessageBox.Show("Username must be at least 3 characters.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+
+            if (string.IsNullOrWhiteSpace(txtAccPassword.Text))
+            { MessageBox.Show("Password is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccPassword.Focus(); return; }
+
+            if (txtAccPassword.Text.Trim().Length < 6)
+            { MessageBox.Show("Password must be at least 6 characters.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccPassword.Focus(); return; }
+
+            if (cmbAccRole.SelectedIndex == -1)
+            { MessageBox.Show("Please select a role.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+
+            string username = txtAccUsername.Text.Trim();
+            string password = txtAccPassword.Text.Trim();
+            string role = cmbAccRole.SelectedItem.ToString();
+
+            if (editingUserId == -1)
+            {
+                if (AppData.Users.Any(u => u.Username.ToLower() == username.ToLower()))
+                { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+
+                AppData.Users.Add(new User
+                {
+                    Id = AppData.NextUserId++,
+                    Username = username,
+                    Password = password,
+                    Role = role
+                });
+                MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                var existing = AppData.Users.FirstOrDefault(u => u.Username.ToLower() == username.ToLower() && u.Id != editingUserId);
+                if (existing != null)
+                { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+
+                var user = AppData.Users.FirstOrDefault(u => u.Id == editingUserId);
+                if (user != null)
+                {
+                    user.Username = username;
+                    user.Password = password;
+                    if (user.Role != "Owner") user.Role = role;
+                }
+                MessageBox.Show("Account updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            RefreshAccountsGrid();
+            pnlAddAccount.Visible = false;
+            editingUserId = -1;
+        }
+
+        private void btnCancelAccount_Click(object sender, EventArgs e)
+        {
+            pnlAddAccount.Visible = false;
+            editingUserId = -1;
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of business performance");
@@ -213,6 +380,18 @@ namespace RiceFlow_Management_System
             SetActivePage(btnExpenses, pnlExpenses, "Expenses", "Record hand-fees, cargo, and labor costs");
             ForceGridLayout();
             RefreshExpensesGrid();
+        }
+
+        private void btnActivityLog_Click(object sender, EventArgs e)
+        {
+            SetActivePage(btnActivityLog, pnlActivityLog, "Activity Log", "All system activities by staff and secretary");
+            RefreshActivityLog();
+        }
+
+        private void btnAccountManagement_Click(object sender, EventArgs e)
+        {
+            SetActivePage(btnAccountManagement, pnlAccountManagement, "Account Management", "Manage system user accounts");
+            RefreshAccountsGrid();
         }
 
         private void btnAddExpenseOpen_Click(object sender, EventArgs e)
@@ -290,6 +469,84 @@ namespace RiceFlow_Management_System
         private void clockTimer_Tick(object sender, EventArgs e)
         {
             lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
+        }
+        private void btnPrintReport_Click(object sender, EventArgs e)
+        {
+            PrintReport();
+        }
+        private void PrintReport()
+        {
+            double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
+            double totalExpenses = AppData.Expenses.Sum(ex => ex.Amount);
+            double netProfit = totalSales - totalExpenses;
+            int completed = AppData.Schedules.Count(s => s.Status == "Completed");
+            int pending = AppData.Schedules.Count(s => s.Status == "Pending");
+            double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
+
+            string html = $@"
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset='utf-8'>
+    <title>RiceFlow Report</title>
+    <style>
+     body {{ font-family: Segoe UI, Arial, sans-serif; background: #fff; color: #222; padding: 30px; }}
+        h1 {{ color: #b8860b; }}
+        h2 {{ color: #444; border-bottom: 2px solid #b8860b; padding-bottom: 5px; margin-top: 30px; }}
+        table {{ width: 100%; border-collapse: collapse; margin-bottom: 20px; }}
+        th {{ background: #f5c842; color: #000; padding: 8px; text-align: left; }}
+        td {{ padding: 7px 8px; border-bottom: 1px solid #ddd; }}
+        tr:nth-child(even) {{ background: #f9f9f9; }}
+        .generated {{ color: #888; font-size: 12px; margin-bottom: 20px; }}
+    </style>
+    </head>
+    <body>
+    <h1>🌾 RiceFlow - Owner Report</h1>
+    <p class='generated'>Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}</p>
+
+    <h2>Profit Report</h2>
+    <table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Total Sales</td><td>₱{totalSales:N2}</td></tr>
+    <tr><td>Total Expenses</td><td>₱{totalExpenses:N2}</td></tr>
+    <tr><td>Net Profit</td><td>₱{netProfit:N2}</td></tr>
+    <tr><td>Completed Schedules</td><td>{completed}</td></tr>
+    <tr><td>Pending Schedules</td><td>{pending}</td></tr>
+    <tr><td>Total Milling Qty (kg)</td><td>{AppData.Schedules.Sum(s => s.QuantityKg)} kg</td></tr>
+    </table>
+
+    <h2>Sales Summary</h2>
+    <table>
+    <tr><th>Description</th><th>Value</th></tr>
+    <tr><td>Total Orders</td><td>{AppData.Orders.Count}</td></tr>
+    <tr><td>Total Revenue</td><td>₱{totalSales:N2}</td></tr>
+    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
+    </table>
+
+    <h2>Recent Sales (Last 10)</h2>
+    <table>
+    <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
+    {string.Join("", AppData.Orders.OrderByDescending(o => o.Date).Take(10).Select(o => $"<tr><td>{o.Customer.Name}</td><td>{o.Date.ToShortDateString()}</td><td>₱{o.TotalAmount:N2}</td></tr>"))}
+    </table>
+
+    <h2>Customer Summary</h2>
+    <table>
+    <tr><th>Customer</th><th>Milling Type</th><th>Quantity (kg)</th><th>Date</th><th>Status</th></tr>
+    {string.Join("", AppData.Schedules.OrderByDescending(s => s.ScheduleDate).Select(s => $"<tr><td>{s.Customer.Name}</td><td>{s.MillingType}</td><td>{s.QuantityKg} kg</td><td>{s.ScheduleDate.ToShortDateString()}</td><td>{s.Status}</td></tr>"))}
+    </table>
+
+    <h2>Expenses</h2>
+    <table>
+    <tr><th>Date</th><th>Milling Cycle</th><th>Type</th><th>Amount</th><th>Notes</th></tr>
+    {string.Join("", AppData.Expenses.OrderByDescending(ex => ex.Date).Select(ex => $"<tr><td>{ex.Date.ToShortDateString()}</td><td>Cycle #{ex.MillingScheduleId}</td><td>{ex.Type}</td><td>₱{ex.Amount:N2}</td><td>{ex.Notes}</td></tr>"))}
+    </table>
+
+    </body>
+    </html>";
+
+            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RiceFlow_OwnerReport.html");
+            System.IO.File.WriteAllText(path, html);
+            System.Diagnostics.Process.Start(path);
         }
     }
 }

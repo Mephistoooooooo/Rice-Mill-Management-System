@@ -42,12 +42,20 @@ namespace RiceFlow_Management_System
             if (password.Length < 6)
             { ShowError("Password must be at least 6 characters."); txtPassword.Focus(); return; }
 
-            if (username == "secretary" && password == "secretary123")
-            { new SecretaryForm().Show(); this.Hide(); }
-            else if (username == "owner" && password == "owner123")
-            { new OwnerForm().Show(); this.Hide(); }
-            else if (username == "staff" && password == "staff123")
-            { new StaffForm().Show(); this.Hide(); }
+            var user = AppData.Users.FirstOrDefault(u => u.Username == username && u.Password == password);
+
+            if (user != null)
+            {
+                AppData.CurrentUsername = user.Username;
+                AppData.CurrentRole = user.Role;
+
+                if (user.Role == "Secretary")
+                { new SecretaryForm().Show(); this.Hide(); }
+                else if (user.Role == "Owner")
+                { new OwnerForm().Show(); this.Hide(); }
+                else if (user.Role == "Staff")
+                { new StaffForm().Show(); this.Hide(); }
+            }
             else
             { ShowError("Invalid username or password."); txtPassword.Clear(); txtPassword.Focus(); }
         }
@@ -83,7 +91,6 @@ namespace RiceFlow_Management_System
 
         private void lnkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         { MessageBox.Show("This feature is not done yet.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information); }
-
         private void OpenEyeButtonLogin_Click(object sender, EventArgs e)
         {
             isPasswordVisible = true;

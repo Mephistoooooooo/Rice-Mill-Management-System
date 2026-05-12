@@ -66,6 +66,7 @@ namespace RiceFlow_Management_System
             pnlReports.Visible = false;
             pnlCheckInventory.Visible = false;
             pnlPOS.Visible = false;
+            pnlTransactionLogs.Visible = false;
 
             foreach (Control ctrl in pnlSidebar.Controls)
             {
@@ -201,6 +202,24 @@ namespace RiceFlow_Management_System
             dgvSalesHistory.Columns["SHQty"].Width = 80;
             dgvSalesHistory.Columns["SHPrice"].Width = 90;
             dgvSalesHistory.Columns["SHTotal"].Width = 100;
+
+            dgvTransactionLogs.Columns.Clear();
+            dgvTransactionLogs.Columns.Add("TLId", "#");
+            dgvTransactionLogs.Columns.Add("TLDate", "Date");
+            dgvTransactionLogs.Columns.Add("TLBuyer", "Buyer Name");
+            dgvTransactionLogs.Columns.Add("TLProduct", "Product");
+            dgvTransactionLogs.Columns.Add("TLQty", "Qty (kg)");
+            dgvTransactionLogs.Columns.Add("TLPrice", "Price/kg (₱)");
+            dgvTransactionLogs.Columns.Add("TLTotal", "Total (₱)");
+            dgvTransactionLogs.Columns.Add("TLStatus", "Status");
+            dgvTransactionLogs.Columns["TLId"].Width = 40;
+            dgvTransactionLogs.Columns["TLDate"].Width = 120;
+            dgvTransactionLogs.Columns["TLBuyer"].Width = 150;
+            dgvTransactionLogs.Columns["TLProduct"].Width = 150;
+            dgvTransactionLogs.Columns["TLQty"].Width = 80;
+            dgvTransactionLogs.Columns["TLPrice"].Width = 90;
+            dgvTransactionLogs.Columns["TLTotal"].Width = 100;
+            dgvTransactionLogs.Columns["TLStatus"].Width = 90;
         }
 
         private void RefreshDashboard()
@@ -244,6 +263,7 @@ namespace RiceFlow_Management_System
                     "Update Status", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     AppData.Schedules[e.RowIndex].Status = next;
+                    AppData.LogActivity($"Updated customer {sched.Customer.Name} status to {next}");
                     RefreshCustomersGrid();
                     RefreshDashboard();
                 }
@@ -314,6 +334,22 @@ namespace RiceFlow_Management_System
             lblSalesCount.Text = "Total Sales: " + AppData.Orders.Count;
         }
 
+        private void RefreshTransactionLogs()
+        {
+            dgvTransactionLogs.Rows.Clear();
+            foreach (var o in AppData.Orders.OrderByDescending(o => o.Date))
+                dgvTransactionLogs.Rows.Add(
+                    o.Id,
+                    o.Date.ToString("MM/dd/yyyy hh:mm:ss tt"),
+                    o.Customer.Name,
+                    o.Product?.Name ?? "-",
+                    o.QuantityKg + " kg",
+                    "₱" + (o.Product?.Price ?? 0).ToString("N2"),
+                    "₱" + o.TotalAmount.ToString("N2"),
+                    o.Status);
+            lblTransactionCount.Text = "Total Transactions: " + AppData.Orders.Count;
+        }
+
         private void cmbSaleProduct_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbSaleProduct.SelectedIndex >= 0)
@@ -352,11 +388,7 @@ namespace RiceFlow_Management_System
             var product = AppData.Products[cmbSaleProduct.SelectedIndex];
 
             if (qty > product.Stock)
-            {
-                MessageBox.Show($"Insufficient stock. Available: {product.Stock} kg.", "Stock Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtSaleQty.Focus();
-                return;
-            }
+            { MessageBox.Show($"Insufficient stock. Available: {product.Stock} kg.", "Stock Error", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtSaleQty.Focus(); return; }
 
             double total = qty * product.Price;
 
@@ -380,6 +412,7 @@ namespace RiceFlow_Management_System
             });
 
             product.Stock -= qty;
+            AppData.LogActivity($"Recorded sale: {product.Name} {qty}kg to {cust.Name}");
 
             txtSaleBuyer.Clear();
             cmbSaleProduct.SelectedIndex = -1;
@@ -444,6 +477,12 @@ namespace RiceFlow_Management_System
             SetActivePage(btnCheckInventory, pnlCheckInventory, "Check Inventory", "View current stock levels");
             ForceGridLayout();
             RefreshCheckInventory();
+        }
+
+        private void btnTransactionLogs_Click(object sender, EventArgs e)
+        {
+            SetActivePage(btnTransactionLogs, pnlTransactionLogs, "Transaction Logs", "Complete record of all sales transactions");
+            RefreshTransactionLogs();
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
