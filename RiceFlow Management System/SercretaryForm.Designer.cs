@@ -14,6 +14,7 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
+            this.btnPrintReport = new System.Windows.Forms.Button();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SecretaryForm));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -1120,6 +1121,20 @@
             // pnlReportsTop
             // 
             this.pnlReportsTop.Controls.Add(this.lblReportsTitle);
+            this.btnPrintReport.BackColor = System.Drawing.Color.FromArgb(245, 200, 66);
+            this.btnPrintReport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPrintReport.FlatAppearance.BorderSize = 0;
+            this.btnPrintReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrintReport.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnPrintReport.ForeColor = System.Drawing.Color.Black;
+            this.btnPrintReport.Location = new System.Drawing.Point(700, 12);
+            this.btnPrintReport.Name = "btnPrintReport";
+            this.btnPrintReport.Size = new System.Drawing.Size(140, 36);
+            this.btnPrintReport.TabIndex = 1;
+            this.btnPrintReport.Text = "🖨 Print Report";
+            this.btnPrintReport.UseVisualStyleBackColor = false;
+            this.btnPrintReport.Click += new System.EventHandler(this.btnPrintReport_Click);
+            this.pnlReportsTop.Controls.Add(this.btnPrintReport);
             this.pnlReportsTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlReportsTop.Location = new System.Drawing.Point(0, 0);
             this.pnlReportsTop.Name = "pnlReportsTop";
@@ -1456,6 +1471,7 @@
         private System.Windows.Forms.Label lblTransactionLogsTitle;
         private System.Windows.Forms.Label lblTransactionCount;
         private System.Windows.Forms.DataGridView dgvTransactionLogs;
+        private System.Windows.Forms.Button btnPrintReport;
         private System.Windows.Forms.Timer clockTimer;
     }
 }

@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace RiceFlow_Management_System
 {
@@ -134,12 +135,6 @@ namespace RiceFlow_Management_System
             dgvRecentTrans.Columns["RTDate"].Width = 90;
             dgvRecentTrans.Columns["RTStatus"].Width = 80;
 
-            dgvSalesSummary.Columns.Clear();
-            dgvSalesSummary.Columns.Add("SSDesc", "Description");
-            dgvSalesSummary.Columns.Add("SSValue", "Value");
-            dgvSalesSummary.Columns["SSDesc"].Width = 300;
-            dgvSalesSummary.Columns["SSValue"].Width = 200;
-
             dgvExpenseList.Columns.Clear();
             dgvExpenseList.Columns.Add("EDate", "Date");
             dgvExpenseList.Columns.Add("ECycle", "Milling Cycle");
@@ -151,12 +146,6 @@ namespace RiceFlow_Management_System
             dgvExpenseList.Columns["EType"].Width = 110;
             dgvExpenseList.Columns["EAmount"].Width = 100;
             dgvExpenseList.Columns["ENotes"].Width = 200;
-
-            dgvProfitReport.Columns.Clear();
-            dgvProfitReport.Columns.Add("PRDesc", "Metric");
-            dgvProfitReport.Columns.Add("PRValue", "Value");
-            dgvProfitReport.Columns["PRDesc"].Width = 300;
-            dgvProfitReport.Columns["PRValue"].Width = 200;
 
             dgvCustomerSummary.Columns.Clear();
             dgvCustomerSummary.Columns.Add("CSCust", "Customer");
@@ -202,34 +191,77 @@ namespace RiceFlow_Management_System
 
         private void RefreshReports()
         {
-            double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
-            double totalExpenses = AppData.Expenses.Sum(ex => ex.Amount);
-            double netProfit = totalSales - totalExpenses;
-            int completed = AppData.Schedules.Count(s => s.Status == "Completed");
-            int pending = AppData.Schedules.Count(s => s.Status == "Pending");
-
-            dgvProfitReport.Rows.Clear();
-            dgvProfitReport.Rows.Add("Total Sales", "₱" + totalSales.ToString("N2"));
-            dgvProfitReport.Rows.Add("Total Expenses", "₱" + totalExpenses.ToString("N2"));
-            dgvProfitReport.Rows.Add("Net Profit", "₱" + netProfit.ToString("N2"));
-            dgvProfitReport.Rows.Add("Completed Schedules", completed);
-            dgvProfitReport.Rows.Add("Pending Schedules", pending);
-            dgvProfitReport.Rows.Add("Total Milling Qty (kg)", AppData.Schedules.Sum(s => s.QuantityKg) + " kg");
-
-            var types = AppData.Schedules.GroupBy(s => s.MillingType);
-            foreach (var t in types)
-                dgvProfitReport.Rows.Add($"  {t.Key} - Schedule Count", t.Count());
-
-            dgvSalesSummary.Rows.Clear();
-            dgvSalesSummary.Rows.Add("Total Orders", AppData.Orders.Count);
-            dgvSalesSummary.Rows.Add("Total Revenue", "₱" + totalSales.ToString("N2"));
-            dgvSalesSummary.Rows.Add("Sales Today", "₱" + AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount).ToString("N2"));
-            foreach (var o in AppData.Orders.OrderByDescending(o => o.Date).Take(10))
-                dgvSalesSummary.Rows.Add($"  {o.Customer.Name} ({o.Date.ToShortDateString()})", "₱" + o.TotalAmount.ToString("N2"));
-
             dgvCustomerSummary.Rows.Clear();
             foreach (var s in AppData.Schedules.OrderByDescending(s => s.ScheduleDate))
                 dgvCustomerSummary.Rows.Add(s.Customer.Name, s.MillingType, s.QuantityKg + " kg", s.ScheduleDate.ToShortDateString(), s.Status);
+
+            PopulateSalesBarChart();
+            PopulateExpensePieChart();
+        }
+
+        private void PopulateSalesBarChart()
+        {
+            chartSalesPerProduct.Series.Clear();
+            chartSalesPerProduct.ChartAreas[0].BackColor = Color.FromArgb(26, 29, 39);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
+            chartSalesPerProduct.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisY.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
+
+            var series = new Series("Sales per Product");
+            series.ChartType = SeriesChartType.Bar;
+            series.Color = Color.FromArgb(245, 200, 66);
+            series.IsValueShownAsLabel = true;
+            series.LabelForeColor = Color.FromArgb(232, 234, 240);
+
+            foreach (var p in AppData.Products)
+            {
+                double total = AppData.Orders.Where(o => o.Product?.Id == p.Id).Sum(o => o.TotalAmount);
+                series.Points.AddXY(p.Name, total);
+            }
+
+            if (series.Points.Count == 0)
+                series.Points.AddXY("No Data", 0);
+
+            chartSalesPerProduct.Series.Add(series);
+        }
+
+        private void PopulateExpensePieChart()
+        {
+            chartExpenseBreakdown.Series.Clear();
+            chartExpenseBreakdown.ChartAreas[0].BackColor = Color.FromArgb(26, 29, 39);
+
+            var series = new Series("Expense Breakdown");
+            series.ChartType = SeriesChartType.Pie;
+            series.IsValueShownAsLabel = true;
+            series.LabelForeColor = Color.FromArgb(232, 234, 240);
+            series["PieLabelStyle"] = "Outside";
+
+            double handFee = AppData.Expenses.Where(e => e.Type == "Hand Fee").Sum(e => e.Amount);
+            double cargoFee = AppData.Expenses.Where(e => e.Type == "Cargo Fee").Sum(e => e.Amount);
+
+            if (handFee == 0 && cargoFee == 0)
+            {
+                series.Points.AddXY("No Data", 1);
+                series.Points[0].Color = Color.FromArgb(46, 51, 71);
+            }
+            else
+            {
+                if (handFee > 0)
+                {
+                    series.Points.AddXY("Hand Fee", handFee);
+                    series.Points[series.Points.Count - 1].Color = Color.FromArgb(245, 200, 66);
+                }
+                if (cargoFee > 0)
+                {
+                    series.Points.AddXY("Cargo Fee", cargoFee);
+                    series.Points[series.Points.Count - 1].Color = Color.FromArgb(100, 180, 255);
+                }
+            }
+
+            chartExpenseBreakdown.Series.Add(series);
         }
 
         private void RefreshExpensesGrid()
@@ -470,10 +502,12 @@ namespace RiceFlow_Management_System
         {
             lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
         }
+
         private void btnPrintReport_Click(object sender, EventArgs e)
         {
             PrintReport();
         }
+
         private void PrintReport()
         {
             double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
@@ -504,29 +538,29 @@ namespace RiceFlow_Management_System
     <h1>🌾 RiceFlow - Owner Report</h1>
     <p class='generated'>Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}</p>
 
-    <h2>Profit Report</h2>
+    <h2>Summary</h2>
     <table>
     <tr><th>Metric</th><th>Value</th></tr>
     <tr><td>Total Sales</td><td>₱{totalSales:N2}</td></tr>
     <tr><td>Total Expenses</td><td>₱{totalExpenses:N2}</td></tr>
     <tr><td>Net Profit</td><td>₱{netProfit:N2}</td></tr>
+    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
     <tr><td>Completed Schedules</td><td>{completed}</td></tr>
     <tr><td>Pending Schedules</td><td>{pending}</td></tr>
     <tr><td>Total Milling Qty (kg)</td><td>{AppData.Schedules.Sum(s => s.QuantityKg)} kg</td></tr>
     </table>
 
-    <h2>Sales Summary</h2>
+    <h2>Sales per Product</h2>
     <table>
-    <tr><th>Description</th><th>Value</th></tr>
-    <tr><td>Total Orders</td><td>{AppData.Orders.Count}</td></tr>
-    <tr><td>Total Revenue</td><td>₱{totalSales:N2}</td></tr>
-    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
+    <tr><th>Product</th><th>Total Sales (₱)</th></tr>
+    {string.Join("", AppData.Products.Select(p => $"<tr><td>{p.Name}</td><td>₱{AppData.Orders.Where(o => o.Product?.Id == p.Id).Sum(o => o.TotalAmount):N2}</td></tr>"))}
     </table>
 
-    <h2>Recent Sales (Last 10)</h2>
+    <h2>Expense Breakdown</h2>
     <table>
-    <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
-    {string.Join("", AppData.Orders.OrderByDescending(o => o.Date).Take(10).Select(o => $"<tr><td>{o.Customer.Name}</td><td>{o.Date.ToShortDateString()}</td><td>₱{o.TotalAmount:N2}</td></tr>"))}
+    <tr><th>Type</th><th>Amount (₱)</th></tr>
+    <tr><td>Hand Fee</td><td>₱{AppData.Expenses.Where(e => e.Type == "Hand Fee").Sum(e => e.Amount):N2}</td></tr>
+    <tr><td>Cargo Fee</td><td>₱{AppData.Expenses.Where(e => e.Type == "Cargo Fee").Sum(e => e.Amount):N2}</td></tr>
     </table>
 
     <h2>Customer Summary</h2>

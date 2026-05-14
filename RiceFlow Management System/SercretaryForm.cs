@@ -509,6 +509,79 @@ namespace RiceFlow_Management_System
                 ? FormWindowState.Normal : FormWindowState.Maximized;
         }
 
+        private void PrintReport()
+        {
+            int completed = AppData.Schedules.Count(s => s.Status == "Completed");
+            int pending = AppData.Schedules.Count(s => s.Status == "Pending");
+            double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
+            double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
+            double totalStock = AppData.Products.Sum(p => p.Stock);
+
+            string html = $@"
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset='utf-8'>
+    <title>RiceFlow Secretary Report</title>
+    <style>
+        body {{ font-family: Segoe UI, Arial, sans-serif; background: #fff; color: #222; padding: 30px; }}
+        h1 {{ color: #b8860b; }}
+        h2 {{ color: #444; border-bottom: 2px solid #b8860b; padding-bottom: 5px; margin-top: 30px; }}
+        table {{ width: 100%; border-collapse: collapse; margin-bottom: 20px; }}
+        th {{ background: #f5c842; color: #000; padding: 8px; text-align: left; }}
+        td {{ padding: 7px 8px; border-bottom: 1px solid #ddd; }}
+        tr:nth-child(even) {{ background: #f9f9f9; }}
+        .generated {{ color: #888; font-size: 12px; margin-bottom: 20px; }}
+    </style>
+    </head>
+    <body>
+    <h1>🌾 RiceFlow - Secretary Report</h1>
+    <p class='generated'>Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}</p>
+
+    <h2>Sales Summary</h2>
+    <table>
+    <tr><th>Description</th><th>Value</th></tr>
+    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
+    <tr><td>Total Revenue</td><td>₱{totalSales:N2}</td></tr>
+    <tr><td>Total Orders</td><td>{AppData.Orders.Count}</td></tr>
+    <tr><td>Completed Schedules</td><td>{completed}</td></tr>
+    <tr><td>Pending Schedules</td><td>{pending}</td></tr>
+    <tr><td>Total Milling Quantity (kg)</td><td>{AppData.Schedules.Sum(s => s.QuantityKg)} kg</td></tr>
+    <tr><td>Total Stock (kg)</td><td>{totalStock} kg</td></tr>
+    <tr><td>Low Stock Items</td><td>{AppData.Products.Count(p => p.Stock <= p.Threshold)}</td></tr>
+    </table>
+
+    <h2>Inventory</h2>
+    <table>
+    <tr><th>Product Name</th><th>Rice Type</th><th>Stock (kg)</th><th>Price/kg</th><th>Status</th></tr>
+    {string.Join("", AppData.Products.Select(p => $"<tr><td>{p.Name}</td><td>{p.RiceType}</td><td>{p.Stock} kg</td><td>₱{p.Price:N2}</td><td>{(p.Stock <= p.Threshold ? "⚠ Low" : "✓ OK")}</td></tr>"))}
+    </table>
+
+    <h2>Milling Schedule Customers</h2>
+    <table>
+    <tr><th>Customer</th><th>Address</th><th>Contact</th><th>Date</th><th>Type</th><th>Qty (kg)</th><th>Status</th></tr>
+    {string.Join("", AppData.Schedules.OrderByDescending(s => s.ScheduleDate).Select(s => $"<tr><td>{s.Customer.Name}</td><td>{s.Customer.Address}</td><td>{s.Customer.ContactNumber}</td><td>{s.ScheduleDate.ToShortDateString()}</td><td>{s.MillingType}</td><td>{s.QuantityKg} kg</td><td>{s.Status}</td></tr>"))}
+    </table>
+
+    <h2>Sales Transactions</h2>
+    <table>
+    <tr><th>#</th><th>Date</th><th>Buyer</th><th>Product</th><th>Qty (kg)</th><th>Price/kg</th><th>Total</th></tr>
+    {string.Join("", AppData.Orders.OrderByDescending(o => o.Date).Select(o => $"<tr><td>{o.Id}</td><td>{o.Date.ToString("MM/dd/yyyy hh:mm tt")}</td><td>{o.Customer.Name}</td><td>{o.Product?.Name ?? "-"}</td><td>{o.QuantityKg} kg</td><td>₱{(o.Product?.Price ?? 0):N2}</td><td>₱{o.TotalAmount:N2}</td></tr>"))}
+    </table>
+
+    </body>
+    </html>";
+
+            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RiceFlow_SecretaryReport.html");
+            System.IO.File.WriteAllText(path, html);
+            System.Diagnostics.Process.Start(path);
+        }
+
+        private void btnPrintReport_Click(object sender, EventArgs e)
+        {
+            PrintReport();
+        }
+
         private void clockTimer_Tick(object sender, EventArgs e)
         {
             lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");

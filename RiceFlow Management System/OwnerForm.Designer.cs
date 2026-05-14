@@ -1,4 +1,6 @@
-﻿namespace RiceFlow_Management_System
+﻿using System.Windows.Forms.DataVisualization.Charting;
+
+namespace RiceFlow_Management_System
 {
     partial class OwnerForm
     {
@@ -69,12 +71,13 @@
             this.lblReportsTitle = new System.Windows.Forms.Label();
             this.btnPrintReport = new System.Windows.Forms.Button();
             this.pnlReportsGrid = new System.Windows.Forms.Panel();
-            this.pnlProfitReport = new System.Windows.Forms.Panel();
-            this.lblProfitTitle = new System.Windows.Forms.Label();
-            this.dgvProfitReport = new System.Windows.Forms.DataGridView();
-            this.pnlSalesSummary = new System.Windows.Forms.Panel();
-            this.lblSalesTitle = new System.Windows.Forms.Label();
-            this.dgvSalesSummary = new System.Windows.Forms.DataGridView();
+            this.pnlChartsRow = new System.Windows.Forms.Panel();
+            this.pnlBarChartContainer = new System.Windows.Forms.Panel();
+            this.lblBarChartTitle = new System.Windows.Forms.Label();
+            this.chartSalesPerProduct = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.pnlPieChartContainer = new System.Windows.Forms.Panel();
+            this.lblPieChartTitle = new System.Windows.Forms.Label();
+            this.chartExpenseBreakdown = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pnlCustomerSummary = new System.Windows.Forms.Panel();
             this.lblCustomerTitle = new System.Windows.Forms.Label();
             this.dgvCustomerSummary = new System.Windows.Forms.DataGridView();
@@ -137,10 +140,11 @@
             this.pnlReports.SuspendLayout();
             this.pnlReportsTop.SuspendLayout();
             this.pnlReportsGrid.SuspendLayout();
-            this.pnlProfitReport.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).BeginInit();
-            this.pnlSalesSummary.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).BeginInit();
+            this.pnlChartsRow.SuspendLayout();
+            this.pnlBarChartContainer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartSalesPerProduct)).BeginInit();
+            this.pnlPieChartContainer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartExpenseBreakdown)).BeginInit();
             this.pnlCustomerSummary.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).BeginInit();
             this.pnlExpenses.SuspendLayout();
@@ -654,8 +658,8 @@
             this.btnPrintReport.UseVisualStyleBackColor = false;
             this.btnPrintReport.Click += new System.EventHandler(this.btnPrintReport_Click);
 
-            this.pnlReportsGrid.Controls.Add(this.pnlProfitReport);
-            this.pnlReportsGrid.Controls.Add(this.pnlSalesSummary);
+            this.pnlReportsGrid.AutoScroll = true;
+            this.pnlReportsGrid.Controls.Add(this.pnlChartsRow);
             this.pnlReportsGrid.Controls.Add(this.pnlCustomerSummary);
             this.pnlReportsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlReportsGrid.Location = new System.Drawing.Point(0, 0);
@@ -664,76 +668,82 @@
             this.pnlReportsGrid.Size = new System.Drawing.Size(864, 532);
             this.pnlReportsGrid.TabIndex = 1;
 
-            this.pnlProfitReport.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
-            this.pnlProfitReport.Controls.Add(this.lblProfitTitle);
-            this.pnlProfitReport.Controls.Add(this.dgvProfitReport);
-            this.pnlProfitReport.Location = new System.Drawing.Point(20, 10);
-            this.pnlProfitReport.Name = "pnlProfitReport";
-            this.pnlProfitReport.Size = new System.Drawing.Size(390, 220);
-            this.pnlProfitReport.TabIndex = 0;
+            this.pnlChartsRow.BackColor = System.Drawing.Color.FromArgb(15, 17, 23);
+            this.pnlChartsRow.Controls.Add(this.pnlBarChartContainer);
+            this.pnlChartsRow.Controls.Add(this.pnlPieChartContainer);
+            this.pnlChartsRow.Location = new System.Drawing.Point(20, 10);
+            this.pnlChartsRow.Name = "pnlChartsRow";
+            this.pnlChartsRow.Size = new System.Drawing.Size(810, 270);
+            this.pnlChartsRow.TabIndex = 0;
 
-            this.lblProfitTitle.AutoSize = true;
-            this.lblProfitTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
-            this.lblProfitTitle.ForeColor = System.Drawing.Color.FromArgb(245, 200, 66);
-            this.lblProfitTitle.Location = new System.Drawing.Point(12, 10);
-            this.lblProfitTitle.Name = "lblProfitTitle";
-            this.lblProfitTitle.TabIndex = 0;
-            this.lblProfitTitle.Text = "PROFIT REPORT";
+            this.pnlBarChartContainer.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.pnlBarChartContainer.Controls.Add(this.lblBarChartTitle);
+            this.pnlBarChartContainer.Controls.Add(this.chartSalesPerProduct);
+            this.pnlBarChartContainer.Location = new System.Drawing.Point(0, 0);
+            this.pnlBarChartContainer.Name = "pnlBarChartContainer";
+            this.pnlBarChartContainer.Size = new System.Drawing.Size(395, 270);
+            this.pnlBarChartContainer.TabIndex = 0;
 
-            this.dgvProfitReport.AllowUserToAddRows = false;
-            this.dgvProfitReport.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvProfitReport.BackgroundColor = System.Drawing.Color.FromArgb(26, 29, 39);
-            this.dgvProfitReport.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvProfitReport.ColumnHeadersDefaultCellStyle = dgvHeaderStyle;
-            this.dgvProfitReport.DefaultCellStyle = dgvCellStyle;
-            this.dgvProfitReport.GridColor = System.Drawing.Color.FromArgb(46, 51, 71);
-            this.dgvProfitReport.Location = new System.Drawing.Point(12, 32);
-            this.dgvProfitReport.Name = "dgvProfitReport";
-            this.dgvProfitReport.ReadOnly = true;
-            this.dgvProfitReport.RowHeadersVisible = false;
-            this.dgvProfitReport.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProfitReport.Size = new System.Drawing.Size(366, 175);
-            this.dgvProfitReport.TabIndex = 1;
+            this.lblBarChartTitle.AutoSize = true;
+            this.lblBarChartTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblBarChartTitle.ForeColor = System.Drawing.Color.FromArgb(245, 200, 66);
+            this.lblBarChartTitle.Location = new System.Drawing.Point(12, 10);
+            this.lblBarChartTitle.Name = "lblBarChartTitle";
+            this.lblBarChartTitle.TabIndex = 0;
+            this.lblBarChartTitle.Text = "SALES PER PRODUCT";
 
-            this.pnlSalesSummary.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
-            this.pnlSalesSummary.Controls.Add(this.lblSalesTitle);
-            this.pnlSalesSummary.Controls.Add(this.dgvSalesSummary);
-            this.pnlSalesSummary.Location = new System.Drawing.Point(430, 10);
-            this.pnlSalesSummary.Name = "pnlSalesSummary";
-            this.pnlSalesSummary.Size = new System.Drawing.Size(390, 220);
-            this.pnlSalesSummary.TabIndex = 1;
+            this.chartSalesPerProduct.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.chartSalesPerProduct.Location = new System.Drawing.Point(5, 30);
+            this.chartSalesPerProduct.Name = "chartSalesPerProduct";
+            this.chartSalesPerProduct.Size = new System.Drawing.Size(385, 232);
+            this.chartSalesPerProduct.TabIndex = 1;
+            System.Windows.Forms.DataVisualization.Charting.ChartArea barChartArea = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            barChartArea.Name = "ChartArea1";
+            barChartArea.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.chartSalesPerProduct.ChartAreas.Add(barChartArea);
+            System.Windows.Forms.DataVisualization.Charting.Legend barLegend = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            barLegend.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            barLegend.ForeColor = System.Drawing.Color.FromArgb(232, 234, 240);
+            barLegend.Enabled = false;
+            this.chartSalesPerProduct.Legends.Add(barLegend);
 
-            this.lblSalesTitle.AutoSize = true;
-            this.lblSalesTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
-            this.lblSalesTitle.ForeColor = System.Drawing.Color.FromArgb(245, 200, 66);
-            this.lblSalesTitle.Location = new System.Drawing.Point(12, 10);
-            this.lblSalesTitle.Name = "lblSalesTitle";
-            this.lblSalesTitle.TabIndex = 0;
-            this.lblSalesTitle.Text = "SALES SUMMARY";
+            this.pnlPieChartContainer.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.pnlPieChartContainer.Controls.Add(this.lblPieChartTitle);
+            this.pnlPieChartContainer.Controls.Add(this.chartExpenseBreakdown);
+            this.pnlPieChartContainer.Location = new System.Drawing.Point(415, 0);
+            this.pnlPieChartContainer.Name = "pnlPieChartContainer";
+            this.pnlPieChartContainer.Size = new System.Drawing.Size(395, 270);
+            this.pnlPieChartContainer.TabIndex = 1;
 
-            this.dgvSalesSummary.AllowUserToAddRows = false;
-            this.dgvSalesSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvSalesSummary.BackgroundColor = System.Drawing.Color.FromArgb(26, 29, 39);
-            this.dgvSalesSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvSalesSummary.ColumnHeadersDefaultCellStyle = dgvHeaderStyle;
-            this.dgvSalesSummary.DefaultCellStyle = dgvCellStyle;
-            this.dgvSalesSummary.GridColor = System.Drawing.Color.FromArgb(46, 51, 71);
-            this.dgvSalesSummary.Location = new System.Drawing.Point(12, 32);
-            this.dgvSalesSummary.Name = "dgvSalesSummary";
-            this.dgvSalesSummary.ReadOnly = true;
-            this.dgvSalesSummary.RowHeadersVisible = false;
-            this.dgvSalesSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvSalesSummary.Size = new System.Drawing.Size(366, 175);
-            this.dgvSalesSummary.TabIndex = 1;
+            this.lblPieChartTitle.AutoSize = true;
+            this.lblPieChartTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblPieChartTitle.ForeColor = System.Drawing.Color.FromArgb(245, 200, 66);
+            this.lblPieChartTitle.Location = new System.Drawing.Point(12, 10);
+            this.lblPieChartTitle.Name = "lblPieChartTitle";
+            this.lblPieChartTitle.TabIndex = 0;
+            this.lblPieChartTitle.Text = "EXPENSE BREAKDOWN";
 
-            this.pnlCustomerSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.chartExpenseBreakdown.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.chartExpenseBreakdown.Location = new System.Drawing.Point(5, 30);
+            this.chartExpenseBreakdown.Name = "chartExpenseBreakdown";
+            this.chartExpenseBreakdown.Size = new System.Drawing.Size(385, 232);
+            this.chartExpenseBreakdown.TabIndex = 1;
+            System.Windows.Forms.DataVisualization.Charting.ChartArea pieChartArea = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            pieChartArea.Name = "ChartArea1";
+            pieChartArea.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            this.chartExpenseBreakdown.ChartAreas.Add(pieChartArea);
+            System.Windows.Forms.DataVisualization.Charting.Legend pieLegend = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            pieLegend.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
+            pieLegend.ForeColor = System.Drawing.Color.FromArgb(232, 234, 240);
+            this.chartExpenseBreakdown.Legends.Add(pieLegend);
+
             this.pnlCustomerSummary.BackColor = System.Drawing.Color.FromArgb(26, 29, 39);
             this.pnlCustomerSummary.Controls.Add(this.lblCustomerTitle);
             this.pnlCustomerSummary.Controls.Add(this.dgvCustomerSummary);
-            this.pnlCustomerSummary.Location = new System.Drawing.Point(20, 250);
+            this.pnlCustomerSummary.Location = new System.Drawing.Point(20, 295);
             this.pnlCustomerSummary.Name = "pnlCustomerSummary";
-            this.pnlCustomerSummary.Size = new System.Drawing.Size(800, 250);
-            this.pnlCustomerSummary.TabIndex = 2;
+            this.pnlCustomerSummary.Size = new System.Drawing.Size(810, 195);
+            this.pnlCustomerSummary.TabIndex = 1;
 
             this.lblCustomerTitle.AutoSize = true;
             this.lblCustomerTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
@@ -755,7 +765,7 @@
             this.dgvCustomerSummary.ReadOnly = true;
             this.dgvCustomerSummary.RowHeadersVisible = false;
             this.dgvCustomerSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomerSummary.Size = new System.Drawing.Size(776, 205);
+            this.dgvCustomerSummary.Size = new System.Drawing.Size(786, 150);
             this.dgvCustomerSummary.TabIndex = 1;
 
             this.pnlExpenses.BackColor = System.Drawing.Color.FromArgb(15, 17, 23);
@@ -1213,12 +1223,13 @@
             this.pnlReportsTop.ResumeLayout(false);
             this.pnlReportsTop.PerformLayout();
             this.pnlReportsGrid.ResumeLayout(false);
-            this.pnlProfitReport.ResumeLayout(false);
-            this.pnlProfitReport.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProfitReport)).EndInit();
-            this.pnlSalesSummary.ResumeLayout(false);
-            this.pnlSalesSummary.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSalesSummary)).EndInit();
+            this.pnlChartsRow.ResumeLayout(false);
+            this.pnlBarChartContainer.ResumeLayout(false);
+            this.pnlBarChartContainer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartSalesPerProduct)).EndInit();
+            this.pnlPieChartContainer.ResumeLayout(false);
+            this.pnlPieChartContainer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartExpenseBreakdown)).EndInit();
             this.pnlCustomerSummary.ResumeLayout(false);
             this.pnlCustomerSummary.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerSummary)).EndInit();
@@ -1291,12 +1302,13 @@
         private System.Windows.Forms.Label lblReportsTitle;
         private System.Windows.Forms.Button btnPrintReport;
         private System.Windows.Forms.Panel pnlReportsGrid;
-        private System.Windows.Forms.Panel pnlProfitReport;
-        private System.Windows.Forms.Label lblProfitTitle;
-        private System.Windows.Forms.DataGridView dgvProfitReport;
-        private System.Windows.Forms.Panel pnlSalesSummary;
-        private System.Windows.Forms.Label lblSalesTitle;
-        private System.Windows.Forms.DataGridView dgvSalesSummary;
+        private System.Windows.Forms.Panel pnlChartsRow;
+        private System.Windows.Forms.Panel pnlBarChartContainer;
+        private System.Windows.Forms.Label lblBarChartTitle;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartSalesPerProduct;
+        private System.Windows.Forms.Panel pnlPieChartContainer;
+        private System.Windows.Forms.Label lblPieChartTitle;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartExpenseBreakdown;
         private System.Windows.Forms.Panel pnlCustomerSummary;
         private System.Windows.Forms.Label lblCustomerTitle;
         private System.Windows.Forms.DataGridView dgvCustomerSummary;
