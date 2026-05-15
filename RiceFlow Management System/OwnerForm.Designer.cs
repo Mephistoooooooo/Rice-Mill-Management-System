@@ -683,6 +683,7 @@ namespace RiceFlow_Management_System
             this.pnlBarChartContainer.Name = "pnlBarChartContainer";
             this.pnlBarChartContainer.Size = new System.Drawing.Size(395, 270);
             this.pnlBarChartContainer.TabIndex = 0;
+            this.pnlBarChartContainer.AutoScroll = true;
 
             this.lblBarChartTitle.AutoSize = true;
             this.lblBarChartTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);

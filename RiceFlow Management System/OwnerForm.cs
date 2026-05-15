@@ -97,6 +97,32 @@ namespace RiceFlow_Management_System
             pnlAddAccount.Location = new Point(
                 pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlAddAccount.Width) / 2,
                 pnlTitleBar.Height + pnlTopBar.Height + (this.ClientSize.Height - pnlTitleBar.Height - pnlTopBar.Height - pnlAddAccount.Height) / 2);
+
+            ResizeChartContainers();
+        }
+
+        private void ResizeChartContainers()
+        {
+            if (pnlChartsRow == null || pnlBarChartContainer == null || pnlPieChartContainer == null) return;
+
+            int totalWidth = pnlReportsGrid.Width - 40;
+            int halfWidth = (totalWidth - 10) / 2;
+            int chartHeight = 270;
+
+            pnlChartsRow.Size = new Size(totalWidth, chartHeight);
+
+            pnlBarChartContainer.Size = new Size(halfWidth, chartHeight);
+            pnlBarChartContainer.Location = new Point(0, 0);
+
+            pnlPieChartContainer.Size = new Size(halfWidth, chartHeight);
+            pnlPieChartContainer.Location = new Point(halfWidth + 10, 0);
+
+            chartExpenseBreakdown.Size = new Size(pnlPieChartContainer.Width - 10, chartHeight - 30);
+
+            int productCount = AppData.Products.Count;
+            int minChartWidth = pnlBarChartContainer.Width - 10;
+            int dynamicWidth = Math.Max(minChartWidth, productCount * 80);
+            chartSalesPerProduct.Size = new Size(dynamicWidth, chartHeight - 30);
         }
 
         private void SetActivePage(Button activeBtn, Panel activePanel, string title, string subtitle)
@@ -195,6 +221,7 @@ namespace RiceFlow_Management_System
             foreach (var s in AppData.Schedules.OrderByDescending(s => s.ScheduleDate))
                 dgvCustomerSummary.Rows.Add(s.Customer.Name, s.MillingType, s.QuantityKg + " kg", s.ScheduleDate.ToShortDateString(), s.Status);
 
+            ResizeChartContainers();
             PopulateSalesBarChart();
             PopulateExpensePieChart();
         }
@@ -202,6 +229,7 @@ namespace RiceFlow_Management_System
         private void PopulateSalesBarChart()
         {
             chartSalesPerProduct.Series.Clear();
+
             chartSalesPerProduct.ChartAreas[0].BackColor = Color.FromArgb(26, 29, 39);
             chartSalesPerProduct.ChartAreas[0].AxisX.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
             chartSalesPerProduct.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
@@ -209,12 +237,15 @@ namespace RiceFlow_Management_System
             chartSalesPerProduct.ChartAreas[0].AxisY.LineColor = Color.FromArgb(46, 51, 71);
             chartSalesPerProduct.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
             chartSalesPerProduct.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LabelStyle.Angle = -35;
+            chartSalesPerProduct.ChartAreas[0].AxisX.Interval = 1;
 
             var series = new Series("Sales per Product");
-            series.ChartType = SeriesChartType.Bar;
+            series.ChartType = SeriesChartType.Column;
             series.Color = Color.FromArgb(245, 200, 66);
             series.IsValueShownAsLabel = true;
             series.LabelForeColor = Color.FromArgb(232, 234, 240);
+            series["PointWidth"] = "0.6";
 
             foreach (var p in AppData.Products)
             {
@@ -226,6 +257,11 @@ namespace RiceFlow_Management_System
                 series.Points.AddXY("No Data", 0);
 
             chartSalesPerProduct.Series.Add(series);
+
+            int productCount = Math.Max(1, AppData.Products.Count);
+            int minWidth = pnlBarChartContainer.Width - 10;
+            int dynamicWidth = Math.Max(minWidth, productCount * 80);
+            chartSalesPerProduct.Size = new Size(dynamicWidth, chartSalesPerProduct.Height);
         }
 
         private void PopulateExpensePieChart()
