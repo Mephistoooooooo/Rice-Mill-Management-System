@@ -1,12 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace RiceFlow_Management_System
 {
@@ -57,6 +53,28 @@ namespace RiceFlow_Management_System
             pnlAddSale.Location = new Point(
                 pnlSidebar.Width + (this.ClientSize.Width - pnlSidebar.Width - pnlAddSale.Width) / 2,
                 pnlTitleBar.Height + pnlTopBar.Height + (this.ClientSize.Height - pnlTitleBar.Height - pnlTopBar.Height - pnlAddSale.Height) / 2);
+
+            ResizeReportsLayout();
+        }
+
+        private void ResizeReportsLayout()
+        {
+            if (pnlReportsGrid == null || dgvReports == null || pnlSalesBarChart == null) return;
+
+            int availableWidth = pnlReportsGrid.Width - 40;
+
+            dgvReports.Size = new Size(availableWidth, 220);
+            dgvReports.Location = new Point(20, 10);
+
+            pnlSalesBarChart.Size = new Size(availableWidth, 270);
+            pnlSalesBarChart.Location = new Point(20, 245);
+
+            pnlSalesBarChartScroll.Size = new Size(availableWidth - 10, 232);
+
+            int productCount = Math.Max(1, AppData.Products.Count);
+            int minWidth = pnlSalesBarChartScroll.Width - 5;
+            int dynamicWidth = Math.Max(minWidth, productCount * 80);
+            chartSalesPerProduct.Size = new Size(dynamicWidth, 228);
         }
 
         private void SetActivePage(Button activeBtn, Panel activePanel, string title, string subtitle)
@@ -105,10 +123,6 @@ namespace RiceFlow_Management_System
             pnlReportsGrid.Dock = DockStyle.None;
             pnlReportsGrid.Location = new Point(0, 60);
             pnlReportsGrid.Size = new Size(pnlReports.Width, pnlReports.Height - 60);
-            dgvReports.Dock = DockStyle.None;
-            dgvReports.Location = new Point(20, 10);
-            dgvReports.Size = new Size(pnlReportsGrid.Width - 40, pnlReportsGrid.Height - 30);
-            dgvReports.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 
             pnlPOSGrid.Dock = DockStyle.None;
             pnlPOSGrid.Location = new Point(0, 60);
@@ -299,6 +313,47 @@ namespace RiceFlow_Management_System
             var types = AppData.Schedules.GroupBy(s => s.MillingType);
             foreach (var t in types)
                 dgvReports.Rows.Add($"  {t.Key} - Schedule Count", t.Count());
+
+            ResizeReportsLayout();
+            PopulateSalesBarChart();
+        }
+
+        private void PopulateSalesBarChart()
+        {
+            chartSalesPerProduct.Series.Clear();
+
+            chartSalesPerProduct.ChartAreas[0].BackColor = Color.FromArgb(26, 29, 39);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
+            chartSalesPerProduct.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.FromArgb(138, 143, 168);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisY.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(46, 51, 71);
+            chartSalesPerProduct.ChartAreas[0].AxisX.LabelStyle.Angle = -35;
+            chartSalesPerProduct.ChartAreas[0].AxisX.Interval = 1;
+
+            var series = new Series("Sales per Product");
+            series.ChartType = SeriesChartType.Column;
+            series.Color = Color.FromArgb(245, 200, 66);
+            series.IsValueShownAsLabel = true;
+            series.LabelForeColor = Color.FromArgb(232, 234, 240);
+            series["PointWidth"] = "0.6";
+
+            foreach (var p in AppData.Products)
+            {
+                double total = AppData.Orders.Where(o => o.Product?.Id == p.Id).Sum(o => o.TotalAmount);
+                series.Points.AddXY(p.Name, total);
+            }
+
+            if (series.Points.Count == 0)
+                series.Points.AddXY("No Data", 0);
+
+            chartSalesPerProduct.Series.Add(series);
+
+            int productCount = Math.Max(1, AppData.Products.Count);
+            int minWidth = pnlSalesBarChartScroll.Width - 5;
+            int dynamicWidth = Math.Max(minWidth, productCount * 80);
+            chartSalesPerProduct.Size = new Size(dynamicWidth, chartSalesPerProduct.Height);
         }
 
         private void RefreshCheckInventory()
