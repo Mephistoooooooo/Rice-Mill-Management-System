@@ -121,7 +121,7 @@
   <data name="picLogo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DwAACw8BkvkDpQAAF5BJREFUeF7tnAlUVEe6x5k3W2bemzci2tDdt/v2ZkSNxi2ajElM3I0b4A6yCIKs
+        DgAACw4BQL7hQQAAF5BJREFUeF7tnAlUVEe6x5k3W2bemzci2tDdt/v2ZkSNxi2ajElM3I0b4A6yCIKs
         CoLsirjLDirK0jTQ7LIoyqJx4pZoNMZolF7ZBRRF1IxZjNLfO1XY2JQkbujMC/d3znf03Ftd5an/ra+q
         vq9KIyMGBgYGBgYGBoY+hCqZL1TlvO1xJYXrcqVg6J8U6WK72oMzcurLLa5oCsbVqVPoIeRvGF4CCDP6
         LwCj311O4/Bq9k/Z33RyZUfjUWtQyiSXag/OVF7/KhBuXt4OzadcQSU3v0f+nuEF+UZG96su/jBSu++9
@@ -228,7 +228,7 @@
   <data name="OpenEyeButtonLogin.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DwAACw8BkvkDpQAAAXdJREFUSEvtlLtKQ0EURVOkMxhNayRgQPEnJPgrauUXWES/JWWCYCMKgiDGxkIL
+        DgAACw4BQL7hQQAAAXdJREFUSEvtlLtKQ0EURVOkMxhNayRgQPEnJPgrauUXWES/JWWCYCMKgiDGxkIL
         CxsVC1sVH6jlkh32jecOCbGJWGTBwHD2PmfeUyhM+NcAFWAT2AcegC839RWTVknzRgIUgS3gndHII28x
         rTMQoAqchwJHwBqwBEy5qa+YtAzlVNN6OYAacOeEW2Al9aTIA9w4R7m11NMDKAHXNp4CM0GbB3aBN7c9
         rSLoZeDEuapR6hcOppYNl9Hg4k/WIs/Sgk8TVK5o9QtbbFj4BOqJppkL3Zo5n9GBY53EW3cN0YhC18Ht
@@ -240,7 +240,7 @@
   <data name="CloseEyeButtonLogin.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DwAACw8BkvkDpQAAActJREFUSEvd1E2LzmEUBvBZKCbvCzQWUygvSxZTFJbiUyClmS8gonwM2RgrxUYW
+        DgAACw4BQL7hQQAAActJREFUSEvd1E2LzmEUBvBZKCbvCzQWUygvSxZTFJbiUyClmS8gonwM2RgrxUYW
         ioWZhY0hC69JSRY2Qnld8dOZOaP7f57nmSweC676b8513ef6n5f7Hhn5r4BJbKzxoQBTFvD4r5hE0kze
         McFKXMUbfMNnPMMNHMP6mmsgsAGP0uQ5xjJ+CN8zXvEF57Gi5usL7MbPPNxWsimriW8HjuNWYzSHzTVf
         B9iCV3ngRzXpB+zHy9RGG8erZh4YbdpzDzsHzGQC020irMVsamM+qzvJU3SxSTYvWGLwR/C2mETrHqZ2

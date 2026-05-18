@@ -17,7 +17,6 @@ namespace RiceFlow_Management_System
         public LoginForm()
         {
             InitializeComponent();
-            lnkForgotPassword.Enabled = true;
             lblError.Visible = false;
             OpenEyeButtonLogin.Visible = true;
             CloseEyeButtonLogin.Visible = false;
@@ -89,8 +88,6 @@ namespace RiceFlow_Management_System
         private void txtPassword_KeyDown(object sender, KeyEventArgs e)
         { if (e.KeyCode == Keys.Enter) btnLogin_Click(sender, e); }
 
-        private void lnkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        { MessageBox.Show("This feature is not done yet.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information); }
         private void OpenEyeButtonLogin_Click(object sender, EventArgs e)
         {
             isPasswordVisible = true;

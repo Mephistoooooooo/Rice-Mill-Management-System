@@ -39,7 +39,6 @@
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.lblError = new System.Windows.Forms.Label();
             this.btnLogin = new System.Windows.Forms.Button();
-            this.lnkForgotPassword = new System.Windows.Forms.LinkLabel();
             this.OpenEyeButtonLogin = new System.Windows.Forms.Button();
             this.CloseEyeButtonLogin = new System.Windows.Forms.Button();
             this.pnlLogo.SuspendLayout();
@@ -182,22 +181,6 @@
             this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
-            // lnkForgotPassword
-            // 
-            this.lnkForgotPassword.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
-            this.lnkForgotPassword.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lnkForgotPassword.AutoSize = true;
-            this.lnkForgotPassword.Enabled = false;
-            this.lnkForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lnkForgotPassword.Location = new System.Drawing.Point(51, 385);
-            this.lnkForgotPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lnkForgotPassword.Name = "lnkForgotPassword";
-            this.lnkForgotPassword.Size = new System.Drawing.Size(100, 15);
-            this.lnkForgotPassword.TabIndex = 8;
-            this.lnkForgotPassword.TabStop = true;
-            this.lnkForgotPassword.Text = "Forgot Password?";
-            this.lnkForgotPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkForgotPassword_LinkClicked);
-            // 
             // OpenEyeButtonLogin
             // 
             this.OpenEyeButtonLogin.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -238,7 +221,6 @@
             this.ClientSize = new System.Drawing.Size(404, 481);
             this.Controls.Add(this.CloseEyeButtonLogin);
             this.Controls.Add(this.OpenEyeButtonLogin);
-            this.Controls.Add(this.lnkForgotPassword);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.lblError);
             this.Controls.Add(this.txtPassword);
@@ -275,7 +257,6 @@
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnLogin;
-        private System.Windows.Forms.LinkLabel lnkForgotPassword;
         private System.Windows.Forms.Button OpenEyeButtonLogin;
         private System.Windows.Forms.Button CloseEyeButtonLogin;
     }

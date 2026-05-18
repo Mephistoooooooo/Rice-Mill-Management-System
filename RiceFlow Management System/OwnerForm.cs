@@ -319,8 +319,11 @@ namespace RiceFlow_Management_System
         private void RefreshAccountsGrid()
         {
             dgvAccounts.Rows.Clear();
+            int rowNum = 1;
             foreach (var u in AppData.Users)
-                dgvAccounts.Rows.Add(u.Id, u.Username, u.Role);
+            {
+                dgvAccounts.Rows.Add(rowNum++, u.Username, u.Role);
+            }
             lblAccountCount.Text = "Total Accounts: " + AppData.Users.Count;
         }
 
