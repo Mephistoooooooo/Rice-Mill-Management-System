@@ -426,9 +426,10 @@ namespace RiceFlow_Management_System
             {
                 var logs = DataBaseHelper.GetTransactionLogs();
                 dgvTransactionLogs.Rows.Clear();
+                int rowNum = 1;
                 foreach (var tl in logs)
                     dgvTransactionLogs.Rows.Add(
-                        tl.TransactionId,
+                        rowNum++,
                         tl.Date.ToString("MM/dd/yyyy hh:mm:ss tt"),
                         tl.CustomerName,
                         tl.ProductName,
