@@ -59,12 +59,31 @@ namespace RiceFlow_Management_System
             dgvAccounts.ReadOnly = false;
             dgvAccounts.CellClick += dgvAccounts_CellClick;
 
+            LoadAllDataFromDb();
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of business performance");
             RefreshDashboard();
 
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+        }
+
+        private void LoadAllDataFromDb()
+        {
+            try
+            {
+                AppData.Products = DataBaseHelper.GetProducts();
+                AppData.Schedules = DataBaseHelper.GetMillingSchedules();
+                AppData.Orders = DataBaseHelper.GetOrders();
+                AppData.Expenses = DataBaseHelper.GetExpenses();
+                AppData.Users = DataBaseHelper.GetUsers();
+                AppData.ActivityLogs = DataBaseHelper.GetActivityLogs();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load data from database: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void OwnerForm_Resize(object sender, EventArgs e)
@@ -353,8 +372,18 @@ namespace RiceFlow_Management_System
                 if (MessageBox.Show($"Delete account '{user.Username}'?", "Confirm",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
-                    AppData.Users.Remove(user);
-                    RefreshAccountsGrid();
+                    try
+                    {
+                        DataBaseHelper.DeleteUser(user.Id); 
+
+                        LoadAllDataFromDb();
+                        RefreshAccountsGrid();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Failed to delete account: " + ex.Message,
+                            "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
@@ -392,39 +421,46 @@ namespace RiceFlow_Management_System
             string password = txtAccPassword.Text.Trim();
             string role = cmbAccRole.SelectedItem.ToString();
 
-            if (editingUserId == -1)
+            try
             {
-                if (AppData.Users.Any(u => u.Username.ToLower() == username.ToLower()))
-                { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
-
-                AppData.Users.Add(new User
+                if (editingUserId == -1)
                 {
-                    Id = AppData.NextUserId++,
-                    Username = username,
-                    Password = password,
-                    Role = role
-                });
-                MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                var existing = AppData.Users.FirstOrDefault(u => u.Username.ToLower() == username.ToLower() && u.Id != editingUserId);
-                if (existing != null)
-                { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+                    if (AppData.Users.Any(u => u.Username.ToLower() == username.ToLower()))
+                    { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
 
-                var user = AppData.Users.FirstOrDefault(u => u.Id == editingUserId);
-                if (user != null)
-                {
-                    user.Username = username;
-                    user.Password = password;
-                    if (user.Role != "Owner") user.Role = role;
+                    var newUser = new User { Username = username, Password = password, Role = role };
+
+                    DataBaseHelper.AddUser(newUser);
+
+                    MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-                MessageBox.Show("Account updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+                else
+                {
+                    if (AppData.Users.Any(u => u.Username.ToLower() == username.ToLower() && u.Id != editingUserId))
+                    { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
 
-            RefreshAccountsGrid();
-            pnlAddAccount.Visible = false;
-            editingUserId = -1;
+                    var user = AppData.Users.FirstOrDefault(u => u.Id == editingUserId);
+                    if (user != null)
+                    {
+                        user.Username = username;
+                        user.Password = password;
+                        if (user.Role != "Owner") user.Role = role;
+
+                        DataBaseHelper.UpdateUser(user);
+                    }
+                    MessageBox.Show("Account updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                LoadAllDataFromDb();
+                RefreshAccountsGrid();
+                pnlAddAccount.Visible = false;
+                editingUserId = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save account: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelAccount_Click(object sender, EventArgs e)
@@ -436,6 +472,7 @@ namespace RiceFlow_Management_System
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of business performance");
+            LoadAllDataFromDb();
             RefreshDashboard();
         }
 
@@ -443,6 +480,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnReports, pnlReports, "Reports", "Sales, profit, and customer summary");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshReports();
         }
 
@@ -450,18 +488,21 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnExpenses, pnlExpenses, "Expenses", "Record hand-fees, cargo, and labor costs");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshExpensesGrid();
         }
 
         private void btnActivityLog_Click(object sender, EventArgs e)
         {
             SetActivePage(btnActivityLog, pnlActivityLog, "Activity Log", "All system activities by staff and secretary");
+            LoadAllDataFromDb();
             RefreshActivityLog();
         }
 
         private void btnAccountManagement_Click(object sender, EventArgs e)
         {
             SetActivePage(btnAccountManagement, pnlAccountManagement, "Account Management", "Manage system user accounts");
+            LoadAllDataFromDb();
             RefreshAccountsGrid();
         }
 
@@ -490,22 +531,32 @@ namespace RiceFlow_Management_System
             if (!double.TryParse(txtExpenseAmount.Text, out double amount) || amount <= 0)
             { MessageBox.Show("Enter a valid amount.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtExpenseAmount.Focus(); return; }
 
-            int cycleId = AppData.Schedules[cmbExpenseCycle.SelectedIndex].Id;
-
-            AppData.Expenses.Add(new Expense
+            try
             {
-                Id = AppData.NextExpenseId++,
-                Type = cmbExpenseType.SelectedItem.ToString(),
-                Amount = amount,
-                Date = dtpExpenseDate.Value,
-                Notes = txtExpenseNotes.Text.Trim(),
-                MillingScheduleId = cycleId
-            });
+                int cycleId = AppData.Schedules[cmbExpenseCycle.SelectedIndex].Id;
 
-            RefreshExpensesGrid();
-            RefreshDashboard();
-            pnlAddExpense.Visible = false;
-            MessageBox.Show("Expense added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                var expense = new Expense
+                {
+                    Type = cmbExpenseType.SelectedItem.ToString(),
+                    Amount = amount,
+                    Date = dtpExpenseDate.Value,
+                    Notes = txtExpenseNotes.Text.Trim(),
+                    MillingScheduleId = cycleId
+                };
+
+                DataBaseHelper.AddExpense(expense);
+
+                LoadAllDataFromDb();
+                RefreshExpensesGrid();
+                RefreshDashboard();
+                pnlAddExpense.Visible = false;
+                MessageBox.Show("Expense added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save expense: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelExpense_Click(object sender, EventArgs e)

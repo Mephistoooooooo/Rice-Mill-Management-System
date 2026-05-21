@@ -20,11 +20,27 @@ namespace RiceFlow_Management_System
             clockTimer.Start();
             SetupColumns();
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
+            LoadAllDataFromDb();
             RefreshDashboard();
 
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+        }
+
+        private void LoadAllDataFromDb()
+        {
+            try
+            {
+                AppData.Products = DataBaseHelper.GetProducts();
+                AppData.Schedules = DataBaseHelper.GetMillingSchedules();
+                AppData.Orders = DataBaseHelper.GetOrders();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load data from database: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void SecretaryForm_Resize(object sender, EventArgs e)
@@ -276,10 +292,25 @@ namespace RiceFlow_Management_System
                 if (MessageBox.Show($"Change status of {sched.Customer.Name} to '{next}'?",
                     "Update Status", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    AppData.Schedules[e.RowIndex].Status = next;
-                    AppData.LogActivity($"Updated customer {sched.Customer.Name} status to {next}");
-                    RefreshCustomersGrid();
-                    RefreshDashboard();
+                    try
+                    {
+                        sched.Status = next;
+                        DataBaseHelper.UpdateMillingSchedule(sched);
+
+                        DataBaseHelper.LogActivity(
+                            AppData.CurrentUserId,
+                            $"Updated customer {sched.Customer.Name} status to {next}",
+                            "Update Schedule");
+
+                        LoadAllDataFromDb();
+                        RefreshCustomersGrid();
+                        RefreshDashboard();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Failed to update status: " + ex.Message,
+                            "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
@@ -391,18 +422,27 @@ namespace RiceFlow_Management_System
 
         private void RefreshTransactionLogs()
         {
-            dgvTransactionLogs.Rows.Clear();
-            foreach (var o in AppData.Orders.OrderByDescending(o => o.Date))
-                dgvTransactionLogs.Rows.Add(
-                    o.Id,
-                    o.Date.ToString("MM/dd/yyyy hh:mm:ss tt"),
-                    o.Customer.Name,
-                    o.Product?.Name ?? "-",
-                    o.QuantityKg + " kg",
-                    "₱" + (o.Product?.Price ?? 0).ToString("N2"),
-                    "₱" + o.TotalAmount.ToString("N2"),
-                    o.Status);
-            lblTransactionCount.Text = "Total Transactions: " + AppData.Orders.Count;
+            try
+            {
+                var logs = DataBaseHelper.GetTransactionLogs();
+                dgvTransactionLogs.Rows.Clear();
+                foreach (var tl in logs)
+                    dgvTransactionLogs.Rows.Add(
+                        tl.TransactionId,
+                        tl.Date.ToString("MM/dd/yyyy hh:mm:ss tt"),
+                        tl.CustomerName,
+                        tl.ProductName,
+                        tl.QuantityKg + " kg",
+                        "₱" + tl.PricePerKg.ToString("N2"),
+                        "₱" + tl.TotalAmount.ToString("N2"),
+                        tl.Status);
+                lblTransactionCount.Text = "Total Transactions: " + logs.Count;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load transaction logs: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void cmbSaleProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -447,40 +487,66 @@ namespace RiceFlow_Management_System
 
             double total = qty * product.Price;
 
-            var cust = new Customer
+            try
             {
-                Id = AppData.NextCustomerId++,
-                Name = txtSaleBuyer.Text.Trim(),
-                Address = "-",
-                ContactNumber = "-"
-            };
+                var cust = new Customer
+                {
+                    Name = txtSaleBuyer.Text.Trim(),
+                    Address = "-",
+                    ContactNumber = "-"
+                };
+                DataBaseHelper.AddCustomer(cust);
 
-            AppData.Orders.Add(new Order
+                var order = new Order
+                {
+                    Customer = cust,
+                    Product = product,
+                    QuantityKg = qty,
+                    TotalAmount = total,
+                    Date = DateTime.Now,
+                    Status = "Completed"
+                };
+                DataBaseHelper.AddOrder(order);
+
+                product.Stock -= qty;
+                DataBaseHelper.UpdateProduct(product);
+
+                DataBaseHelper.LogTransaction(
+                    order.Id,
+                    cust.Id,
+                    product.Id,
+                    AppData.CurrentUserId,
+                    "Sale",
+                    qty,
+                    product.Price,
+                    total,
+                    "Completed");
+
+                DataBaseHelper.LogActivity(
+                    AppData.CurrentUserId,
+                    $"Recorded sale: {product.Name} {qty}kg to {cust.Name}",
+                    "Sale");
+
+                txtSaleBuyer.Clear();
+                cmbSaleProduct.SelectedIndex = -1;
+                txtSaleQty.Clear();
+                txtSalePrice.Clear();
+                lblAvailableStock.Text = "Available: -";
+                lblSaleTotal.Text = "Total: ₱0.00";
+
+                pnlAddSale.Visible = false;
+
+                LoadAllDataFromDb();
+                RefreshPOS();
+                RefreshDashboard();
+
+                MessageBox.Show("Sale recorded successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
             {
-                Id = AppData.NextOrderId++,
-                Customer = cust,
-                Product = product,
-                QuantityKg = qty,
-                TotalAmount = total,
-                Date = DateTime.Now,
-                Status = "Completed"
-            });
-
-            product.Stock -= qty;
-            AppData.LogActivity($"Recorded sale: {product.Name} {qty}kg to {cust.Name}");
-
-            txtSaleBuyer.Clear();
-            cmbSaleProduct.SelectedIndex = -1;
-            txtSaleQty.Clear();
-            txtSalePrice.Clear();
-            lblAvailableStock.Text = "Available: -";
-            lblSaleTotal.Text = "Total: ₱0.00";
-
-            pnlAddSale.Visible = false;
-            RefreshPOS();
-            RefreshDashboard();
-
-            MessageBox.Show("Sale recorded successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Failed to save sale: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelSale_Click(object sender, EventArgs e)
@@ -503,6 +569,7 @@ namespace RiceFlow_Management_System
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
+            LoadAllDataFromDb();
             RefreshDashboard();
         }
 
@@ -510,6 +577,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnPOS, pnlPOS, "POS / Sales", "Record rice sales and update inventory");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshPOS();
         }
 
@@ -517,6 +585,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnCustomers, pnlCustomers, "Customers", "View and manage milling schedule customers");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshCustomersGrid();
         }
 
@@ -524,6 +593,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnReports, pnlReports, "Reports", "Sales and customer summary reports");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshReports();
         }
 
@@ -531,6 +601,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnCheckInventory, pnlCheckInventory, "Check Inventory", "View current stock levels");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshCheckInventory();
         }
 

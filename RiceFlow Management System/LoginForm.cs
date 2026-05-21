@@ -41,22 +41,34 @@ namespace RiceFlow_Management_System
             if (password.Length < 6)
             { ShowError("Password must be at least 6 characters."); txtPassword.Focus(); return; }
 
-            var user = AppData.Users.FirstOrDefault(u => u.Username == username && u.Password == password);
-
-            if (user != null)
+            try
             {
-                AppData.CurrentUsername = user.Username;
-                AppData.CurrentRole = user.Role;
+                string role = DataBaseHelper.ValidateLogin(username, password);
 
-                if (user.Role == "Secretary")
-                { new SecretaryForm().Show(); this.Hide(); }
-                else if (user.Role == "Owner")
-                { new OwnerForm().Show(); this.Hide(); }
-                else if (user.Role == "Staff")
-                { new StaffForm().Show(); this.Hide(); }
+                if (role != null)
+                {
+                    AppData.CurrentUsername = username;
+                    AppData.CurrentRole = role;
+                    AppData.CurrentUserId = DataBaseHelper.GetUserId(username);
+
+                    if (role == "Secretary")
+                    { new SecretaryForm().Show(); this.Hide(); }
+                    else if (role == "Owner")
+                    { new OwnerForm().Show(); this.Hide(); }
+                    else if (role == "Staff")
+                    { new StaffForm().Show(); this.Hide(); }
+                }
+                else
+                {
+                    ShowError("Invalid username or password.");
+                    txtPassword.Clear();
+                    txtPassword.Focus();
+                }
             }
-            else
-            { ShowError("Invalid username or password."); txtPassword.Clear(); txtPassword.Focus(); }
+            catch (Exception ex)
+            {
+                ShowError("Database error: " + ex.Message);
+            }
         }
 
         private void ShowError(string message)

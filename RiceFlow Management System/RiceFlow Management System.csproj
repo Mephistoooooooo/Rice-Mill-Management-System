@@ -49,6 +49,8 @@
   <ItemGroup>
     <Compile Include="AppData.cs" />
     <Compile Include="ActivityLog.cs" />
+    <Compile Include="DataBaseHelper.cs" />
+    <Compile Include="TransactionLog.cs" />
     <Compile Include="User.cs" />
     <Compile Include="SercretaryForm.cs">
       <SubType>Form</SubType>

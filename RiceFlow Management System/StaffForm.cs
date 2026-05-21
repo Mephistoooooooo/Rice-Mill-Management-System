@@ -19,11 +19,26 @@ namespace RiceFlow_Management_System
             clockTimer.Start();
             SetupColumns();
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
+            LoadAllDataFromDb();
             RefreshDashboard();
 
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+        }
+
+        private void LoadAllDataFromDb()
+        {
+            try
+            {
+                AppData.Products = DataBaseHelper.GetProducts();
+                AppData.Schedules = DataBaseHelper.GetMillingSchedules();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load data from database: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void StaffForm_Resize(object sender, EventArgs e)
@@ -230,6 +245,7 @@ namespace RiceFlow_Management_System
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             SetActivePage(btnDashboard, pnlDashboard, "Dashboard", "Overview of today's operations");
+            LoadAllDataFromDb();
             RefreshDashboard();
         }
 
@@ -237,6 +253,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnMillingSchedule, pnlMillingSchedule, "Milling Schedule", "Manage rice milling schedules");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshMillingGrid();
         }
 
@@ -244,6 +261,7 @@ namespace RiceFlow_Management_System
         {
             SetActivePage(btnInventory, pnlInventory, "Inventory", "Track and manage rice stock levels");
             ForceGridLayout();
+            LoadAllDataFromDb();
             RefreshInventoryGrid();
         }
 
@@ -284,29 +302,41 @@ namespace RiceFlow_Management_System
             if (!double.TryParse(txtMQty.Text, out double qty) || qty <= 0)
             { MessageBox.Show("Enter a valid quantity.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtMQty.Focus(); return; }
 
-            var cust = new Customer
+            try
             {
-                Id = AppData.NextCustomerId++,
-                Name = txtMCustName.Text.Trim(),
-                Address = txtMAddress.Text.Trim(),
-                ContactNumber = txtMContact.Text.Trim()
-            };
+                var cust = new Customer
+                {
+                    Name = txtMCustName.Text.Trim(),
+                    Address = txtMAddress.Text.Trim(),
+                    ContactNumber = txtMContact.Text.Trim()
+                };
+                DataBaseHelper.AddCustomer(cust);
 
-            var sched = new MillingSchedule
+                var sched = new MillingSchedule
+                {
+                    Customer = cust,
+                    ScheduleDate = dtpMDate.Value,
+                    MillingType = cmbMType.SelectedItem.ToString(),
+                    QuantityKg = qty,
+                    Status = "Pending"
+                };
+                DataBaseHelper.AddMillingSchedule(sched);
+
+                DataBaseHelper.LogActivity(
+                    AppData.CurrentUserId,
+                    $"Added milling schedule for {cust.Name} ({sched.MillingType}, {qty} kg)",
+                    "Add Schedule");
+
+                LoadAllDataFromDb();
+                RefreshMillingGrid();
+                RefreshDashboard();
+                pnlAddMilling.Visible = false;
+            }
+            catch (Exception ex)
             {
-                Id = AppData.NextScheduleId++,
-                Customer = cust,
-                ScheduleDate = dtpMDate.Value,
-                MillingType = cmbMType.SelectedItem.ToString(),
-                QuantityKg = qty,
-                Status = "Pending"
-            };
-
-            AppData.Schedules.Add(sched);
-            AppData.LogActivity($"Added milling schedule for {cust.Name} ({sched.MillingType}, {qty} kg)");
-            RefreshMillingGrid();
-            RefreshDashboard();
-            pnlAddMilling.Visible = false;
+                MessageBox.Show("Failed to save milling schedule: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelMilling_Click(object sender, EventArgs e)
@@ -324,10 +354,25 @@ namespace RiceFlow_Management_System
                 if (MessageBox.Show($"Change status of {sched.Customer.Name}'s schedule to '{next}'?",
                     "Update Status", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    AppData.Schedules[e.RowIndex].Status = next;
-                    AppData.LogActivity($"Updated milling schedule status of {sched.Customer.Name} to {next}");
-                    RefreshMillingGrid();
-                    RefreshDashboard();
+                    try
+                    {
+                        sched.Status = next;
+                        DataBaseHelper.UpdateMillingSchedule(sched);
+
+                        DataBaseHelper.LogActivity(
+                            AppData.CurrentUserId,
+                            $"Updated milling schedule status of {sched.Customer.Name} to {next}",
+                            "Update Schedule");
+
+                        LoadAllDataFromDb();
+                        RefreshMillingGrid();
+                        RefreshDashboard();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Failed to update schedule: " + ex.Message,
+                            "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
@@ -370,21 +415,34 @@ namespace RiceFlow_Management_System
                 }
             }
 
-            var product = new Product
+            try
             {
-                Id = AppData.NextProductId++,
-                Name = txtProductName.Text.Trim(),
-                RiceType = cmbRiceType.SelectedItem.ToString(),
-                Stock = stock,
-                Price = price,
-                Threshold = threshold
-            };
+                var product = new Product
+                {
+                    Name = txtProductName.Text.Trim(),
+                    RiceType = cmbRiceType.SelectedItem.ToString(),
+                    Stock = stock,
+                    Price = price,
+                    Threshold = threshold
+                };
 
-            AppData.Products.Add(product);
-            AppData.LogActivity($"Added product {product.Name} ({product.RiceType}, {stock} kg)");
-            RefreshInventoryGrid();
-            RefreshDashboard();
-            pnlAddProduct.Visible = false;
+                DataBaseHelper.AddProduct(product);
+
+                DataBaseHelper.LogActivity(
+                    AppData.CurrentUserId,
+                    $"Added product {product.Name} ({product.RiceType}, {stock} kg)",
+                    "Add Product");
+
+                LoadAllDataFromDb();
+                RefreshInventoryGrid();
+                RefreshDashboard();
+                pnlAddProduct.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save product: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelProduct_Click(object sender, EventArgs e)
@@ -411,13 +469,29 @@ namespace RiceFlow_Management_System
             if (!double.TryParse(txtRestockQty.Text, out double qty) || qty <= 0)
             { MessageBox.Show("Enter a valid quantity.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtRestockQty.Focus(); return; }
 
-            string productName = AppData.Products[cmbRestockProduct.SelectedIndex].Name;
-            AppData.Products[cmbRestockProduct.SelectedIndex].Stock += qty;
-            AppData.LogActivity($"Restocked {productName} (+{qty} kg)");
-            RefreshInventoryGrid();
-            RefreshDashboard();
-            pnlRestock.Visible = false;
-            MessageBox.Show("Restocked successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                var product = AppData.Products[cmbRestockProduct.SelectedIndex];
+                product.Stock += qty;
+
+                DataBaseHelper.UpdateProduct(product);
+
+                DataBaseHelper.LogActivity(
+                    AppData.CurrentUserId,
+                    $"Restocked {product.Name} (+{qty} kg)",
+                    "Restock");
+
+                LoadAllDataFromDb();
+                RefreshInventoryGrid();
+                RefreshDashboard();
+                pnlRestock.Visible = false;
+                MessageBox.Show("Restocked successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to restock: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancelRestock_Click(object sender, EventArgs e)
@@ -432,11 +506,26 @@ namespace RiceFlow_Management_System
                 if (MessageBox.Show("Delete this product?", "Confirm",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
-                    string productName = AppData.Products[e.RowIndex].Name;
-                    AppData.Products.RemoveAt(e.RowIndex);
-                    AppData.LogActivity($"Deleted product {productName}");
-                    RefreshInventoryGrid();
-                    RefreshDashboard();
+                    try
+                    {
+                        var product = AppData.Products[e.RowIndex];
+
+                        DataBaseHelper.DeleteProduct(product.Id);
+
+                        DataBaseHelper.LogActivity(
+                            AppData.CurrentUserId,
+                            $"Deleted product {product.Name}",
+                            "Delete Product");
+
+                        LoadAllDataFromDb();
+                        RefreshInventoryGrid();
+                        RefreshDashboard();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Failed to delete product: " + ex.Message,
+                            "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
