@@ -116,7 +116,7 @@ namespace RiceFlow_Management_System
             OpenEyeButtonLogin.Visible = true;
         }
 
-        private void LoginForm_Load(object sender, EventArgs e) { }
+    
         private void panel1_Paint(object sender, PaintEventArgs e) { }
     }
 }

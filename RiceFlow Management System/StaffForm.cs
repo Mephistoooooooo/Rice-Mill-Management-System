@@ -568,7 +568,7 @@ namespace RiceFlow_Management_System
 
         private void clockTimer_Tick(object sender, EventArgs e)
         {
-            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
+            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm tt");
         }
     }
 }

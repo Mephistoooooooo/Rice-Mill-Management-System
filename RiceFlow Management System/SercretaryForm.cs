@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -9,6 +11,8 @@ namespace RiceFlow_Management_System
     public partial class SecretaryForm : Form
     {
         private Point dragOffset;
+        private PrintDocument _printDoc;
+        private List<string> _printLines;
 
         public SecretaryForm()
         {
@@ -209,7 +213,7 @@ namespace RiceFlow_Management_System
             dgvCheckInventory.Columns.Add("InvName", "Product Name");
             dgvCheckInventory.Columns.Add("InvType", "Rice Type");
             dgvCheckInventory.Columns.Add("InvStock", "Stock (kg)");
-            dgvCheckInventory.Columns.Add("InvPrice", "Price/kg (₱)");
+            dgvCheckInventory.Columns.Add("InvPrice", "Price/kg (P)");
             dgvCheckInventory.Columns.Add("InvThreshold", "Low Stock (kg)");
             dgvCheckInventory.Columns.Add("InvStatus", "Status");
             dgvCheckInventory.Columns["InvName"].Width = 180;
@@ -224,8 +228,8 @@ namespace RiceFlow_Management_System
             dgvSalesHistory.Columns.Add("SHBuyer", "Buyer Name");
             dgvSalesHistory.Columns.Add("SHProduct", "Product");
             dgvSalesHistory.Columns.Add("SHQty", "Qty (kg)");
-            dgvSalesHistory.Columns.Add("SHPrice", "Price/kg (₱)");
-            dgvSalesHistory.Columns.Add("SHTotal", "Total (₱)");
+            dgvSalesHistory.Columns.Add("SHPrice", "Price/kg (P)");
+            dgvSalesHistory.Columns.Add("SHTotal", "Total (P)");
             dgvSalesHistory.Columns["SHDate"].Width = 100;
             dgvSalesHistory.Columns["SHBuyer"].Width = 150;
             dgvSalesHistory.Columns["SHProduct"].Width = 150;
@@ -239,8 +243,8 @@ namespace RiceFlow_Management_System
             dgvTransactionLogs.Columns.Add("TLBuyer", "Buyer Name");
             dgvTransactionLogs.Columns.Add("TLProduct", "Product");
             dgvTransactionLogs.Columns.Add("TLQty", "Qty (kg)");
-            dgvTransactionLogs.Columns.Add("TLPrice", "Price/kg (₱)");
-            dgvTransactionLogs.Columns.Add("TLTotal", "Total (₱)");
+            dgvTransactionLogs.Columns.Add("TLPrice", "Price/kg (P)");
+            dgvTransactionLogs.Columns.Add("TLTotal", "Total (P)");
             dgvTransactionLogs.Columns.Add("TLStatus", "Status");
             dgvTransactionLogs.Columns["TLId"].Width = 40;
             dgvTransactionLogs.Columns["TLDate"].Width = 120;
@@ -259,14 +263,14 @@ namespace RiceFlow_Management_System
             double totalStock = AppData.Products.Sum(p => p.Stock);
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
 
-            lblCard1Value.Text = "₱" + salesToday.ToString("N0");
+            lblCard1Value.Text = "P" + salesToday.ToString("N0");
             lblCard2Value.Text = ordersToday.ToString();
             lblCard3Value.Text = totalStock + " kg";
             lblCard4Value.Text = totalCustomers.ToString();
 
             dgvLowStock.Rows.Clear();
             foreach (var p in AppData.Products.Where(p => p.Stock <= p.Threshold))
-                dgvLowStock.Rows.Add(p.Name, p.Stock + " kg", "⚠ Low");
+                dgvLowStock.Rows.Add(p.Name, p.Stock + " kg", "Low");
 
             dgvRecentTrans.Rows.Clear();
             foreach (var s in AppData.Schedules.OrderByDescending(s => s.ScheduleDate).Take(5))
@@ -327,8 +331,8 @@ namespace RiceFlow_Management_System
             double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
 
-            dgvReports.Rows.Add("Sales Today", "₱" + salesToday.ToString("N2"));
-            dgvReports.Rows.Add("Total Revenue", "₱" + totalSales.ToString("N2"));
+            dgvReports.Rows.Add("Sales Today", "P" + salesToday.ToString("N2"));
+            dgvReports.Rows.Add("Total Revenue", "P" + totalSales.ToString("N2"));
             dgvReports.Rows.Add("Total Orders", AppData.Orders.Count);
             dgvReports.Rows.Add("Completed Schedules", completed);
             dgvReports.Rows.Add("Pending Schedules", pending);
@@ -336,7 +340,7 @@ namespace RiceFlow_Management_System
             dgvReports.Rows.Add("Total Products in Inventory", AppData.Products.Count);
 
             foreach (var p in AppData.Products)
-                dgvReports.Rows.Add($"  {p.Name} - Current Stock", p.Stock + " kg (" + (p.Stock <= p.Threshold ? "⚠ Low" : "✓ OK") + ")");
+                dgvReports.Rows.Add($"  {p.Name} - Current Stock", p.Stock + " kg (" + (p.Stock <= p.Threshold ? "Low" : "OK") + ")");
 
             dgvReports.Rows.Add("Total Stock (kg)", totalStock + " kg");
             dgvReports.Rows.Add("Low Stock Items", lowStockCount);
@@ -392,8 +396,8 @@ namespace RiceFlow_Management_System
             dgvCheckInventory.Rows.Clear();
             foreach (var p in AppData.Products)
             {
-                string status = p.Stock <= p.Threshold ? "⚠ Low" : "✓ OK";
-                dgvCheckInventory.Rows.Add(p.Name, p.RiceType, p.Stock + " kg", "₱" + p.Price, p.Threshold + " kg", status);
+                string status = p.Stock <= p.Threshold ? "Low" : "OK";
+                dgvCheckInventory.Rows.Add(p.Name, p.RiceType, p.Stock + " kg", "P" + p.Price, p.Threshold + " kg", status);
             }
             lblInventoryCount.Text = "Total Products: " + AppData.Products.Count;
         }
@@ -405,7 +409,7 @@ namespace RiceFlow_Management_System
                 cmbSaleProduct.Items.Add(p.Name);
 
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
-            lblSalesToday.Text = "Sales Today: ₱" + salesToday.ToString("N2");
+            lblSalesToday.Text = "Sales Today: P" + salesToday.ToString("N2");
 
             dgvSalesHistory.Rows.Clear();
             foreach (var o in AppData.Orders.OrderByDescending(o => o.Date))
@@ -414,8 +418,8 @@ namespace RiceFlow_Management_System
                     o.Customer.Name,
                     o.Product?.Name ?? "-",
                     o.QuantityKg + " kg",
-                    "₱" + (o.Product?.Price ?? 0).ToString("N2"),
-                    "₱" + o.TotalAmount.ToString("N2"));
+                    "P" + (o.Product?.Price ?? 0).ToString("N2"),
+                    "P" + o.TotalAmount.ToString("N2"));
 
             lblSalesCount.Text = "Total Sales: " + AppData.Orders.Count;
         }
@@ -430,12 +434,12 @@ namespace RiceFlow_Management_System
                 foreach (var tl in logs)
                     dgvTransactionLogs.Rows.Add(
                         rowNum++,
-                        tl.Date.ToString("MM/dd/yyyy hh:mm:ss tt"),
+                        tl.Date.ToString("MM/dd/yyyy hh:mm tt"),
                         tl.CustomerName,
                         tl.ProductName,
                         tl.QuantityKg + " kg",
-                        "₱" + tl.PricePerKg.ToString("N2"),
-                        "₱" + tl.TotalAmount.ToString("N2"),
+                        "P" + tl.PricePerKg.ToString("N2"),
+                        "P" + tl.TotalAmount.ToString("N2"),
                         tl.Status);
                 lblTransactionCount.Text = "Total Transactions: " + logs.Count;
             }
@@ -462,11 +466,11 @@ namespace RiceFlow_Management_System
             {
                 var product = AppData.Products[cmbSaleProduct.SelectedIndex];
                 double total = qty * product.Price;
-                lblSaleTotal.Text = "Total: ₱" + total.ToString("N2");
+                lblSaleTotal.Text = "Total: P" + total.ToString("N2");
             }
             else
             {
-                lblSaleTotal.Text = "Total: ₱0.00";
+                lblSaleTotal.Text = "Total: P0.00";
             }
         }
 
@@ -533,7 +537,7 @@ namespace RiceFlow_Management_System
                 txtSaleQty.Clear();
                 txtSalePrice.Clear();
                 lblAvailableStock.Text = "Available: -";
-                lblSaleTotal.Text = "Total: ₱0.00";
+                lblSaleTotal.Text = "Total: P0.00";
 
                 pnlAddSale.Visible = false;
 
@@ -562,7 +566,7 @@ namespace RiceFlow_Management_System
             txtSaleQty.Clear();
             txtSalePrice.Clear();
             lblAvailableStock.Text = "Available: -";
-            lblSaleTotal.Text = "Total: ₱0.00";
+            lblSaleTotal.Text = "Total: P0.00";
             pnlAddSale.Visible = true;
             pnlAddSale.BringToFront();
         }
@@ -644,64 +648,151 @@ namespace RiceFlow_Management_System
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
             double totalStock = AppData.Products.Sum(p => p.Stock);
 
-            string html = $@"
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset='utf-8'>
-    <title>RiceFlow Secretary Report</title>
-    <style>
-        body {{ font-family: Segoe UI, Arial, sans-serif; background: #fff; color: #222; padding: 30px; }}
-        h1 {{ color: #b8860b; }}
-        h2 {{ color: #444; border-bottom: 2px solid #b8860b; padding-bottom: 5px; margin-top: 30px; }}
-        table {{ width: 100%; border-collapse: collapse; margin-bottom: 20px; }}
-        th {{ background: #f5c842; color: #000; padding: 8px; text-align: left; }}
-        td {{ padding: 7px 8px; border-bottom: 1px solid #ddd; }}
-        tr:nth-child(even) {{ background: #f9f9f9; }}
-        .generated {{ color: #888; font-size: 12px; margin-bottom: 20px; }}
-    </style>
-    </head>
-    <body>
-    <h1>🌾 RiceFlow - Secretary Report</h1>
-    <p class='generated'>Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}</p>
+            _printLines = new List<string>();
+            _printLines.Add("TITLE:FIDELIS RICE MILL");
+            _printLines.Add("SUBTITLE:Secretary Report");
+            _printLines.Add("DATE:Generated: " + DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt"));
+            _printLines.Add("DIVIDER");
+            _printLines.Add("HEADER:SALES SUMMARY");
+            _printLines.Add("ROW:Sales Today|P" + salesToday.ToString("N2"));
+            _printLines.Add("ROW:Total Revenue|P" + totalSales.ToString("N2"));
+            _printLines.Add("ROW:Total Orders|" + AppData.Orders.Count);
+            _printLines.Add("ROW:Completed Schedules|" + completed);
+            _printLines.Add("ROW:Pending Schedules|" + pending);
+            _printLines.Add("ROW:Total Milling Qty (kg)|" + AppData.Schedules.Sum(s => s.QuantityKg) + " kg");
+            _printLines.Add("ROW:Total Stock (kg)|" + totalStock + " kg");
+            _printLines.Add("ROW:Low Stock Items|" + AppData.Products.Count(p => p.Stock <= p.Threshold));
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:INVENTORY");
+            _printLines.Add("COLHEADER:Product Name|Rice Type|Stock (kg)|Price/kg|Status");
+            foreach (var p in AppData.Products)
+                _printLines.Add("TABLEROW:" + p.Name + "|" + p.RiceType + "|" + p.Stock + " kg|P" + p.Price.ToString("N2") + "|" + (p.Stock <= p.Threshold ? "Low" : "OK"));
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:MILLING SCHEDULE CUSTOMERS");
+            _printLines.Add("COLHEADER:Customer|Date|Type|Qty (kg)|Status");
+            foreach (var s in AppData.Schedules.OrderByDescending(x => x.ScheduleDate))
+                _printLines.Add("TABLEROW:" + s.Customer.Name + "|" + s.ScheduleDate.ToShortDateString() + "|" + s.MillingType + "|" + s.QuantityKg + " kg|" + s.Status);
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:SALES TRANSACTIONS");
+            _printLines.Add("COLHEADER:Date|Buyer|Product|Qty (kg)|Total");
+            foreach (var o in AppData.Orders.OrderByDescending(x => x.Date))
+                _printLines.Add("TABLEROW:" + o.Date.ToShortDateString() + "|" + o.Customer.Name + "|" + (o.Product?.Name ?? "-") + "|" + o.QuantityKg + " kg|P" + o.TotalAmount.ToString("N2"));
 
-    <h2>Sales Summary</h2>
-    <table>
-    <tr><th>Description</th><th>Value</th></tr>
-    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
-    <tr><td>Total Revenue</td><td>₱{totalSales:N2}</td></tr>
-    <tr><td>Total Orders</td><td>{AppData.Orders.Count}</td></tr>
-    <tr><td>Completed Schedules</td><td>{completed}</td></tr>
-    <tr><td>Pending Schedules</td><td>{pending}</td></tr>
-    <tr><td>Total Milling Quantity (kg)</td><td>{AppData.Schedules.Sum(s => s.QuantityKg)} kg</td></tr>
-    <tr><td>Total Stock (kg)</td><td>{totalStock} kg</td></tr>
-    <tr><td>Low Stock Items</td><td>{AppData.Products.Count(p => p.Stock <= p.Threshold)}</td></tr>
-    </table>
+            _printDoc = new PrintDocument();
+            _printDoc.PrintPage += PrintDoc_PrintPage;
+            _printDoc.DocumentName = "RiceFlow Secretary Report";
 
-    <h2>Inventory</h2>
-    <table>
-    <tr><th>Product Name</th><th>Rice Type</th><th>Stock (kg)</th><th>Price/kg</th><th>Status</th></tr>
-    {string.Join("", AppData.Products.Select(p => $"<tr><td>{p.Name}</td><td>{p.RiceType}</td><td>{p.Stock} kg</td><td>₱{p.Price:N2}</td><td>{(p.Stock <= p.Threshold ? "⚠ Low" : "✓ OK")}</td></tr>"))}
-    </table>
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = _printDoc;
+            preview.Width = 850;
+            preview.Height = 700;
+            preview.ShowDialog();
+        }
 
-    <h2>Milling Schedule Customers</h2>
-    <table>
-    <tr><th>Customer</th><th>Address</th><th>Contact</th><th>Date</th><th>Type</th><th>Qty (kg)</th><th>Status</th></tr>
-    {string.Join("", AppData.Schedules.OrderByDescending(s => s.ScheduleDate).Select(s => $"<tr><td>{s.Customer.Name}</td><td>{s.Customer.Address}</td><td>{s.Customer.ContactNumber}</td><td>{s.ScheduleDate.ToShortDateString()}</td><td>{s.MillingType}</td><td>{s.QuantityKg} kg</td><td>{s.Status}</td></tr>"))}
-    </table>
+        private void PrintDoc_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            float margin = 60f;
+            float y = margin;
+            float pageWidth = e.PageBounds.Width - margin * 2;
+            float lineH = 18f;
 
-    <h2>Sales Transactions</h2>
-    <table>
-    <tr><th>#</th><th>Date</th><th>Buyer</th><th>Product</th><th>Qty (kg)</th><th>Price/kg</th><th>Total</th></tr>
-    {string.Join("", AppData.Orders.OrderByDescending(o => o.Date).Select(o => $"<tr><td>{o.Id}</td><td>{o.Date.ToString("MM/dd/yyyy hh:mm tt")}</td><td>{o.Customer.Name}</td><td>{o.Product?.Name ?? "-"}</td><td>{o.QuantityKg} kg</td><td>₱{(o.Product?.Price ?? 0):N2}</td><td>₱{o.TotalAmount:N2}</td></tr>"))}
-    </table>
+            Font fontTitle = new Font("Segoe UI", 16f, FontStyle.Bold);
+            Font fontSubtitle = new Font("Segoe UI", 10f, FontStyle.Regular);
+            Font fontHeader = new Font("Segoe UI", 9f, FontStyle.Bold);
+            Font fontNormal = new Font("Segoe UI", 8.5f, FontStyle.Regular);
+            Font fontDate = new Font("Segoe UI", 8f, FontStyle.Italic);
 
-    </body>
-    </html>";
+            Brush black = Brushes.Black;
+            Brush gray = Brushes.Gray;
+            Pen pen = new Pen(Color.Black, 0.5f);
+            Pen thinpen = new Pen(Color.LightGray, 0.5f);
+            SolidBrush headerBg = new SolidBrush(Color.FromArgb(220, 220, 220));
+            SolidBrush colHeaderBg = new SolidBrush(Color.FromArgb(180, 180, 180));
 
-            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RiceFlow_SecretaryReport.html");
-            System.IO.File.WriteAllText(path, html);
-            System.Diagnostics.Process.Start(path);
+            foreach (string line in _printLines)
+            {
+                if (y > e.PageBounds.Height - margin) break;
+
+                if (line.StartsWith("TITLE:"))
+                {
+                    string text = line.Substring(6);
+                    SizeF sz = g.MeasureString(text, fontTitle);
+                    g.DrawString(text, fontTitle, black, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 2;
+                }
+                else if (line.StartsWith("SUBTITLE:"))
+                {
+                    string text = line.Substring(9);
+                    SizeF sz = g.MeasureString(text, fontSubtitle);
+                    g.DrawString(text, fontSubtitle, gray, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 2;
+                }
+                else if (line.StartsWith("DATE:"))
+                {
+                    string text = line.Substring(5);
+                    SizeF sz = g.MeasureString(text, fontDate);
+                    g.DrawString(text, fontDate, gray, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 4;
+                }
+                else if (line == "DIVIDER")
+                {
+                    g.DrawLine(pen, margin, y, margin + pageWidth, y);
+                    y += 8;
+                }
+                else if (line == "SPACE")
+                {
+                    y += 10;
+                }
+                else if (line.StartsWith("HEADER:"))
+                {
+                    string text = line.Substring(7);
+                    y += 4;
+                    g.FillRectangle(headerBg, margin, y, pageWidth, lineH + 4);
+                    g.DrawString(text, fontHeader, black, margin + 4, y + 2);
+                    y += lineH + 6;
+                }
+                else if (line.StartsWith("ROW:"))
+                {
+                    string[] parts = line.Substring(4).Split('|');
+                    if (parts.Length >= 2)
+                    {
+                        g.DrawString(parts[0], fontNormal, black, margin + 4, y);
+                        SizeF valSz = g.MeasureString(parts[1], fontNormal);
+                        g.DrawString(parts[1], fontNormal, black, margin + pageWidth - valSz.Width, y);
+                        g.DrawLine(thinpen, margin, y + lineH - 2, margin + pageWidth, y + lineH - 2);
+                    }
+                    y += lineH;
+                }
+                else if (line.StartsWith("COLHEADER:"))
+                {
+                    string[] cols = line.Substring(10).Split('|');
+                    float colW = pageWidth / cols.Length;
+                    g.FillRectangle(colHeaderBg, margin, y, pageWidth, lineH + 2);
+                    for (int i = 0; i < cols.Length; i++)
+                        g.DrawString(cols[i], fontHeader, black, margin + colW * i + 2, y + 1);
+                    y += lineH + 4;
+                }
+                else if (line.StartsWith("TABLEROW:"))
+                {
+                    string[] cols = line.Substring(9).Split('|');
+                    float colW = pageWidth / cols.Length;
+                    for (int i = 0; i < cols.Length; i++)
+                        g.DrawString(cols[i], fontNormal, black, margin + colW * i + 2, y);
+                    g.DrawLine(thinpen, margin, y + lineH - 2, margin + pageWidth, y + lineH - 2);
+                    y += lineH;
+                }
+            }
+
+            fontTitle.Dispose();
+            fontSubtitle.Dispose();
+            fontHeader.Dispose();
+            fontNormal.Dispose();
+            fontDate.Dispose();
+            headerBg.Dispose();
+            colHeaderBg.Dispose();
+            pen.Dispose();
+            thinpen.Dispose();
         }
 
         private void btnPrintReport_Click(object sender, EventArgs e)
@@ -711,7 +802,7 @@ namespace RiceFlow_Management_System
 
         private void clockTimer_Tick(object sender, EventArgs e)
         {
-            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
+            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm tt");
         }
     }
 }

@@ -176,7 +176,7 @@
             // 
             // picsideLogo
             // 
-            this.picsideLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(200)))), ((int)(((byte)(66)))));
+            this.picsideLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.picsideLogo.Image = ((System.Drawing.Image)(resources.GetObject("picsideLogo.Image")));
             this.picsideLogo.Location = new System.Drawing.Point(12, 16);
             this.picsideLogo.Name = "picsideLogo";

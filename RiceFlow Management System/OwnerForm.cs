@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -10,6 +12,8 @@ namespace RiceFlow_Management_System
     {
         private Point dragOffset;
         private int editingUserId = -1;
+        private PrintDocument _printDoc;
+        private List<string> _printLines;
 
         public OwnerForm()
         {
@@ -184,7 +188,7 @@ namespace RiceFlow_Management_System
             dgvExpenseList.Columns.Add("EDate", "Date");
             dgvExpenseList.Columns.Add("ECycle", "Milling Cycle");
             dgvExpenseList.Columns.Add("EType", "Expense Type");
-            dgvExpenseList.Columns.Add("EAmount", "Amount (₱)");
+            dgvExpenseList.Columns.Add("EAmount", "Amount (P)");
             dgvExpenseList.Columns.Add("ENotes", "Notes");
             dgvExpenseList.Columns["EDate"].Width = 100;
             dgvExpenseList.Columns["ECycle"].Width = 110;
@@ -224,9 +228,9 @@ namespace RiceFlow_Management_System
             double netProfit = totalSales - totalExpenses;
             int trackedCycles = AppData.Schedules.Count;
 
-            lblCard1Value.Text = "₱" + salesToday.ToString("N0");
-            lblCard2Value.Text = "₱" + totalExpenses.ToString("N0");
-            lblCard3Value.Text = "₱" + netProfit.ToString("N0");
+            lblCard1Value.Text = "P" + salesToday.ToString("N0");
+            lblCard2Value.Text = "P" + totalExpenses.ToString("N0");
+            lblCard3Value.Text = "P" + netProfit.ToString("N0");
             lblCard4Value.Text = trackedCycles.ToString();
 
             dgvRecentTrans.Rows.Clear();
@@ -323,15 +327,15 @@ namespace RiceFlow_Management_System
         {
             dgvExpenseList.Rows.Clear();
             foreach (var ex in AppData.Expenses.OrderByDescending(e => e.Date))
-                dgvExpenseList.Rows.Add(ex.Date.ToShortDateString(), "Cycle #" + ex.MillingScheduleId, ex.Type, "₱" + ex.Amount.ToString("N2"), ex.Notes);
-            lblExpenseCount.Text = "Total Expenses: ₱" + AppData.Expenses.Sum(e => e.Amount).ToString("N2");
+                dgvExpenseList.Rows.Add(ex.Date.ToShortDateString(), "Cycle #" + ex.MillingScheduleId, ex.Type, "P" + ex.Amount.ToString("N2"), ex.Notes);
+            lblExpenseCount.Text = "Total Expenses: P" + AppData.Expenses.Sum(e => e.Amount).ToString("N2");
         }
 
         private void RefreshActivityLog()
         {
             dgvActivityLog.Rows.Clear();
             foreach (var log in AppData.ActivityLogs.OrderByDescending(l => l.Timestamp))
-                dgvActivityLog.Rows.Add(log.Timestamp.ToString("MM/dd/yyyy hh:mm:ss tt"), log.Username, log.Role, log.Action);
+                dgvActivityLog.Rows.Add(log.Timestamp.ToString("MM/dd/yyyy hh:mm tt"), log.Username, log.Role, log.Action);
             lblActivityLogCount.Text = "Total Activities: " + AppData.ActivityLogs.Count;
         }
 
@@ -340,9 +344,7 @@ namespace RiceFlow_Management_System
             dgvAccounts.Rows.Clear();
             int rowNum = 1;
             foreach (var u in AppData.Users)
-            {
                 dgvAccounts.Rows.Add(rowNum++, u.Username, u.Role);
-            }
             lblAccountCount.Text = "Total Accounts: " + AppData.Users.Count;
         }
 
@@ -355,7 +357,7 @@ namespace RiceFlow_Management_System
             if (e.ColumnIndex == dgvAccounts.Columns["AccEdit"].Index)
             {
                 editingUserId = user.Id;
-                lblAddAccountTitle.Text = "✏ Edit Account";
+                lblAddAccountTitle.Text = "Edit Account";
                 txtAccUsername.Text = user.Username;
                 txtAccPassword.Text = user.Password;
                 cmbAccRole.SelectedItem = user.Role;
@@ -374,8 +376,7 @@ namespace RiceFlow_Management_System
                 {
                     try
                     {
-                        DataBaseHelper.DeleteUser(user.Id); 
-
+                        DataBaseHelper.DeleteUser(user.Id);
                         LoadAllDataFromDb();
                         RefreshAccountsGrid();
                     }
@@ -429,9 +430,7 @@ namespace RiceFlow_Management_System
                     { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
 
                     var newUser = new User { Username = username, Password = password, Role = role };
-
                     DataBaseHelper.AddUser(newUser);
-
                     MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -445,7 +444,6 @@ namespace RiceFlow_Management_System
                         user.Username = username;
                         user.Password = password;
                         if (user.Role != "Owner") user.Role = role;
-
                         DataBaseHelper.UpdateUser(user);
                     }
                     MessageBox.Show("Account updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -590,7 +588,7 @@ namespace RiceFlow_Management_System
 
         private void clockTimer_Tick(object sender, EventArgs e)
         {
-            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm:ss tt");
+            lblDateTime.Text = DateTime.Now.ToString("ddd, MMM dd yyyy  |  hh:mm tt");
         }
 
         private void btnPrintReport_Click(object sender, EventArgs e)
@@ -607,70 +605,155 @@ namespace RiceFlow_Management_System
             int pending = AppData.Schedules.Count(s => s.Status == "Pending");
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
 
-            string html = $@"
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset='utf-8'>
-    <title>RiceFlow Report</title>
-    <style>
-     body {{ font-family: Segoe UI, Arial, sans-serif; background: #fff; color: #222; padding: 30px; }}
-        h1 {{ color: #b8860b; }}
-        h2 {{ color: #444; border-bottom: 2px solid #b8860b; padding-bottom: 5px; margin-top: 30px; }}
-        table {{ width: 100%; border-collapse: collapse; margin-bottom: 20px; }}
-        th {{ background: #f5c842; color: #000; padding: 8px; text-align: left; }}
-        td {{ padding: 7px 8px; border-bottom: 1px solid #ddd; }}
-        tr:nth-child(even) {{ background: #f9f9f9; }}
-        .generated {{ color: #888; font-size: 12px; margin-bottom: 20px; }}
-    </style>
-    </head>
-    <body>
-    <h1>🌾 RiceFlow - Owner Report</h1>
-    <p class='generated'>Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}</p>
+            _printLines = new List<string>();
+            _printLines.Add("TITLE:FIDELIS RICE MILL");
+            _printLines.Add("SUBTITLE:Owner Report");
+            _printLines.Add("DATE:Generated: " + DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt"));
+            _printLines.Add("DIVIDER");
+            _printLines.Add("HEADER:SUMMARY");
+            _printLines.Add("ROW:Total Sales|P" + totalSales.ToString("N2"));
+            _printLines.Add("ROW:Total Expenses|P" + totalExpenses.ToString("N2"));
+            _printLines.Add("ROW:Net Profit|P" + netProfit.ToString("N2"));
+            _printLines.Add("ROW:Sales Today|P" + salesToday.ToString("N2"));
+            _printLines.Add("ROW:Completed Schedules|" + completed);
+            _printLines.Add("ROW:Pending Schedules|" + pending);
+            _printLines.Add("ROW:Total Milling Qty (kg)|" + AppData.Schedules.Sum(s => s.QuantityKg) + " kg");
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:SALES PER PRODUCT");
+            _printLines.Add("COLHEADER:Product|Total Sales (P)");
+            foreach (var p in AppData.Products)
+                _printLines.Add("TABLEROW:" + p.Name + "|P" + AppData.Orders.Where(o => o.Product?.Id == p.Id).Sum(o => o.TotalAmount).ToString("N2"));
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:EXPENSE BREAKDOWN");
+            _printLines.Add("COLHEADER:Type|Amount (P)");
+            _printLines.Add("TABLEROW:Hand Fee|P" + AppData.Expenses.Where(e => e.Type == "Hand Fee").Sum(e => e.Amount).ToString("N2"));
+            _printLines.Add("TABLEROW:Cargo Fee|P" + AppData.Expenses.Where(e => e.Type == "Cargo Fee").Sum(e => e.Amount).ToString("N2"));
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:CUSTOMER SUMMARY");
+            _printLines.Add("COLHEADER:Customer|Milling Type|Qty (kg)|Date|Status");
+            foreach (var s in AppData.Schedules.OrderByDescending(x => x.ScheduleDate))
+                _printLines.Add("TABLEROW:" + s.Customer.Name + "|" + s.MillingType + "|" + s.QuantityKg + " kg|" + s.ScheduleDate.ToShortDateString() + "|" + s.Status);
+            _printLines.Add("SPACE");
+            _printLines.Add("HEADER:EXPENSES");
+            _printLines.Add("COLHEADER:Date|Cycle|Type|Amount|Notes");
+            foreach (var ex in AppData.Expenses.OrderByDescending(x => x.Date))
+                _printLines.Add("TABLEROW:" + ex.Date.ToShortDateString() + "|Cycle #" + ex.MillingScheduleId + "|" + ex.Type + "|P" + ex.Amount.ToString("N2") + "|" + ex.Notes);
 
-    <h2>Summary</h2>
-    <table>
-    <tr><th>Metric</th><th>Value</th></tr>
-    <tr><td>Total Sales</td><td>₱{totalSales:N2}</td></tr>
-    <tr><td>Total Expenses</td><td>₱{totalExpenses:N2}</td></tr>
-    <tr><td>Net Profit</td><td>₱{netProfit:N2}</td></tr>
-    <tr><td>Sales Today</td><td>₱{salesToday:N2}</td></tr>
-    <tr><td>Completed Schedules</td><td>{completed}</td></tr>
-    <tr><td>Pending Schedules</td><td>{pending}</td></tr>
-    <tr><td>Total Milling Qty (kg)</td><td>{AppData.Schedules.Sum(s => s.QuantityKg)} kg</td></tr>
-    </table>
+            _printDoc = new PrintDocument();
+            _printDoc.PrintPage += PrintDoc_PrintPage;
+            _printDoc.DocumentName = "RiceFlow Owner Report";
 
-    <h2>Sales per Product</h2>
-    <table>
-    <tr><th>Product</th><th>Total Sales (₱)</th></tr>
-    {string.Join("", AppData.Products.Select(p => $"<tr><td>{p.Name}</td><td>₱{AppData.Orders.Where(o => o.Product?.Id == p.Id).Sum(o => o.TotalAmount):N2}</td></tr>"))}
-    </table>
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = _printDoc;
+            preview.Width = 850;
+            preview.Height = 700;
+            preview.ShowDialog();
+        }
 
-    <h2>Expense Breakdown</h2>
-    <table>
-    <tr><th>Type</th><th>Amount (₱)</th></tr>
-    <tr><td>Hand Fee</td><td>₱{AppData.Expenses.Where(e => e.Type == "Hand Fee").Sum(e => e.Amount):N2}</td></tr>
-    <tr><td>Cargo Fee</td><td>₱{AppData.Expenses.Where(e => e.Type == "Cargo Fee").Sum(e => e.Amount):N2}</td></tr>
-    </table>
+        private void PrintDoc_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            float margin = 60f;
+            float y = margin;
+            float pageWidth = e.PageBounds.Width - margin * 2;
+            float lineH = 18f;
 
-    <h2>Customer Summary</h2>
-    <table>
-    <tr><th>Customer</th><th>Milling Type</th><th>Quantity (kg)</th><th>Date</th><th>Status</th></tr>
-    {string.Join("", AppData.Schedules.OrderByDescending(s => s.ScheduleDate).Select(s => $"<tr><td>{s.Customer.Name}</td><td>{s.MillingType}</td><td>{s.QuantityKg} kg</td><td>{s.ScheduleDate.ToShortDateString()}</td><td>{s.Status}</td></tr>"))}
-    </table>
+            Font fontTitle = new Font("Segoe UI", 16f, FontStyle.Bold);
+            Font fontSubtitle = new Font("Segoe UI", 10f, FontStyle.Regular);
+            Font fontHeader = new Font("Segoe UI", 9f, FontStyle.Bold);
+            Font fontNormal = new Font("Segoe UI", 8.5f, FontStyle.Regular);
+            Font fontDate = new Font("Segoe UI", 8f, FontStyle.Italic);
 
-    <h2>Expenses</h2>
-    <table>
-    <tr><th>Date</th><th>Milling Cycle</th><th>Type</th><th>Amount</th><th>Notes</th></tr>
-    {string.Join("", AppData.Expenses.OrderByDescending(ex => ex.Date).Select(ex => $"<tr><td>{ex.Date.ToShortDateString()}</td><td>Cycle #{ex.MillingScheduleId}</td><td>{ex.Type}</td><td>₱{ex.Amount:N2}</td><td>{ex.Notes}</td></tr>"))}
-    </table>
+            Brush black = Brushes.Black;
+            Brush gray = Brushes.Gray;
+            Pen pen = new Pen(Color.Black, 0.5f);
+            Pen thinpen = new Pen(Color.LightGray, 0.5f);
+            SolidBrush headerBg = new SolidBrush(Color.FromArgb(220, 220, 220));
+            SolidBrush colHeaderBg = new SolidBrush(Color.FromArgb(180, 180, 180));
 
-    </body>
-    </html>";
+            foreach (string line in _printLines)
+            {
+                if (y > e.PageBounds.Height - margin) break;
 
-            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RiceFlow_OwnerReport.html");
-            System.IO.File.WriteAllText(path, html);
-            System.Diagnostics.Process.Start(path);
+                if (line.StartsWith("TITLE:"))
+                {
+                    string text = line.Substring(6);
+                    SizeF sz = g.MeasureString(text, fontTitle);
+                    g.DrawString(text, fontTitle, black, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 2;
+                }
+                else if (line.StartsWith("SUBTITLE:"))
+                {
+                    string text = line.Substring(9);
+                    SizeF sz = g.MeasureString(text, fontSubtitle);
+                    g.DrawString(text, fontSubtitle, gray, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 2;
+                }
+                else if (line.StartsWith("DATE:"))
+                {
+                    string text = line.Substring(5);
+                    SizeF sz = g.MeasureString(text, fontDate);
+                    g.DrawString(text, fontDate, gray, margin + (pageWidth - sz.Width) / 2, y);
+                    y += sz.Height + 4;
+                }
+                else if (line == "DIVIDER")
+                {
+                    g.DrawLine(pen, margin, y, margin + pageWidth, y);
+                    y += 8;
+                }
+                else if (line == "SPACE")
+                {
+                    y += 10;
+                }
+                else if (line.StartsWith("HEADER:"))
+                {
+                    string text = line.Substring(7);
+                    y += 4;
+                    g.FillRectangle(headerBg, margin, y, pageWidth, lineH + 4);
+                    g.DrawString(text, fontHeader, black, margin + 4, y + 2);
+                    y += lineH + 6;
+                }
+                else if (line.StartsWith("ROW:"))
+                {
+                    string[] parts = line.Substring(4).Split('|');
+                    if (parts.Length >= 2)
+                    {
+                        g.DrawString(parts[0], fontNormal, black, margin + 4, y);
+                        SizeF valSz = g.MeasureString(parts[1], fontNormal);
+                        g.DrawString(parts[1], fontNormal, black, margin + pageWidth - valSz.Width, y);
+                        g.DrawLine(thinpen, margin, y + lineH - 2, margin + pageWidth, y + lineH - 2);
+                    }
+                    y += lineH;
+                }
+                else if (line.StartsWith("COLHEADER:"))
+                {
+                    string[] cols = line.Substring(10).Split('|');
+                    float colW = pageWidth / cols.Length;
+                    g.FillRectangle(colHeaderBg, margin, y, pageWidth, lineH + 2);
+                    for (int i = 0; i < cols.Length; i++)
+                        g.DrawString(cols[i], fontHeader, black, margin + colW * i + 2, y + 1);
+                    y += lineH + 4;
+                }
+                else if (line.StartsWith("TABLEROW:"))
+                {
+                    string[] cols = line.Substring(9).Split('|');
+                    float colW = pageWidth / cols.Length;
+                    for (int i = 0; i < cols.Length; i++)
+                        g.DrawString(cols[i], fontNormal, black, margin + colW * i + 2, y);
+                    g.DrawLine(thinpen, margin, y + lineH - 2, margin + pageWidth, y + lineH - 2);
+                    y += lineH;
+                }
+            }
+
+            fontTitle.Dispose();
+            fontSubtitle.Dispose();
+            fontHeader.Dispose();
+            fontNormal.Dispose();
+            fontDate.Dispose();
+            headerBg.Dispose();
+            colHeaderBg.Dispose();
+            pen.Dispose();
+            thinpen.Dispose();
         }
     }
 }
