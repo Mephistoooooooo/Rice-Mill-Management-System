@@ -349,45 +349,49 @@ namespace RiceFlow_Management_System
         }
 
         private void dgvAccounts_CellClick(object sender, DataGridViewCellEventArgs e)
+{
+    if (e.RowIndex < 0) return;
+
+    var user = AppData.Users[e.RowIndex];
+
+    if (e.ColumnIndex == dgvAccounts.Columns["AccEdit"].Index)
+    {
+        editingUserId = user.Id;
+        lblAddAccountTitle.Text = "Edit Account";
+        txtAccUsername.Text = user.Username;
+        txtAccPassword.Text = user.Password;
+
+        cmbAccRole.Enabled = true;
+        if (!cmbAccRole.Items.Contains("Owner"))
+            cmbAccRole.Items.Add("Owner");
+
+        cmbAccRole.SelectedItem = user.Role;
+        pnlAddAccount.Visible = true;
+        pnlAddAccount.BringToFront();
+    }
+    else if (e.ColumnIndex == dgvAccounts.Columns["AccDelete"].Index)
+    {
+        if (user.Role == "Owner")
+        { MessageBox.Show("Owner account cannot be deleted.", "Restricted", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+
+        if (MessageBox.Show($"Delete account '{user.Username}'?", "Confirm",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
         {
-            if (e.RowIndex < 0) return;
-
-            var user = AppData.Users[e.RowIndex];
-
-            if (e.ColumnIndex == dgvAccounts.Columns["AccEdit"].Index)
+            try
             {
-                editingUserId = user.Id;
-                lblAddAccountTitle.Text = "Edit Account";
-                txtAccUsername.Text = user.Username;
-                txtAccPassword.Text = user.Password;
-                cmbAccRole.SelectedItem = user.Role;
-                if (user.Role == "Owner") cmbAccRole.Enabled = false;
-                else cmbAccRole.Enabled = true;
-                pnlAddAccount.Visible = true;
-                pnlAddAccount.BringToFront();
+                DataBaseHelper.DeleteUser(user.Id);
+                LoadAllDataFromDb();
+                RefreshAccountsGrid();
             }
-            else if (e.ColumnIndex == dgvAccounts.Columns["AccDelete"].Index)
+            catch (Exception ex)
             {
-                if (user.Role == "Owner")
-                { MessageBox.Show("Owner account cannot be deleted.", "Restricted", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-
-                if (MessageBox.Show($"Delete account '{user.Username}'?", "Confirm",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                {
-                    try
-                    {
-                        DataBaseHelper.DeleteUser(user.Id);
-                        LoadAllDataFromDb();
-                        RefreshAccountsGrid();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Failed to delete account: " + ex.Message,
-                            "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
+                MessageBox.Show("Failed to delete account: " + ex.Message,
+                    "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+    }
+}
+        
 
         private void btnAddAccount_Click(object sender, EventArgs e)
         {

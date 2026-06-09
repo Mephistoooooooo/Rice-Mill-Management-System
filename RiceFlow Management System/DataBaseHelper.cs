@@ -10,7 +10,7 @@ namespace RiceFlow_Management_System
     public static class DataBaseHelper
     {
         private static string ConnectionString =>
-            "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=RiceFlowDB;Integrated Security=True;";
+          "Data Source=DESKTOP-8SDV07R\\SQLEXPRESS;Initial Catalog=RiceFlowDB;Integrated Security=True;";
 
         private static SqlConnection GetConnection() =>
             new SqlConnection(ConnectionString);
