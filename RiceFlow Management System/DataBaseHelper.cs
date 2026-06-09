@@ -10,7 +10,7 @@ namespace RiceFlow_Management_System
     public static class DataBaseHelper
     {
         private static string ConnectionString =>
-          "Data Source=DESKTOP-8SDV07R\\SQLEXPRESS;Initial Catalog=RiceFlowDB;Integrated Security=True;";
+          "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=RiceFlowDB;Integrated Security=True;";
 
         private static SqlConnection GetConnection() =>
             new SqlConnection(ConnectionString);
@@ -130,7 +130,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("SELECT * FROM Products ORDER BY Name", conn))
+                using (var cmd = new SqlCommand("SELECT * FROM Products WHERE IsActive = 1 ORDER BY Name", conn))
                 using (var r = cmd.ExecuteReader())
                     while (r.Read())
                         list.Add(MapProduct(r));
@@ -184,7 +184,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("DELETE FROM Products WHERE Id=@id", conn))
+                using (var cmd = new SqlCommand("UPDATE Products SET IsActive = 0 WHERE Id = @id", conn))
                 {
                     cmd.Parameters.AddWithValue("@id", id);
                     cmd.ExecuteNonQuery();
