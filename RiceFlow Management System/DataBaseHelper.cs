@@ -9,8 +9,8 @@ namespace RiceFlow_Management_System
 {
     public static class DataBaseHelper
     {
-        private static string ConnectionString => 
-            "Data Source=DESKTOP-8SDV07R\\SQLEXPRESS;Initial Catalog=RiceFlowDB;Integrated Security=True;";
+        private static string ConnectionString =>
+            "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=RiceFlowDB;Integrated Security=True;";
 
         private static SqlConnection GetConnection() =>
             new SqlConnection(ConnectionString);
@@ -20,7 +20,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                string sql = "SELECT Role FROM Users WHERE Username=@u AND Password=@p";
+                string sql = "SELECT Role FROM Users WHERE Username=@u AND Password=@p AND IsActive=1";
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@u", username);
@@ -35,7 +35,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                string sql = "SELECT Id FROM Users WHERE Username=@u";
+                string sql = "SELECT Id FROM Users WHERE Username=@u AND IsActive=1";
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@u", username);
@@ -51,7 +51,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("SELECT * FROM Users ORDER BY Username", conn))
+                using (var cmd = new SqlCommand("SELECT * FROM Users WHERE IsActive = 1 ORDER BY Username", conn))
                 using (var r = cmd.ExecuteReader())
                     while (r.Read())
                         list.Add(new User
@@ -106,17 +106,7 @@ namespace RiceFlow_Management_System
             using (var conn = GetConnection())
             {
                 conn.Open();
-                using (var cmd = new SqlCommand("DELETE FROM ACTIVITY_LOG WHERE User_Id=@id", conn))
-                {
-                    cmd.Parameters.AddWithValue("@id", id);
-                    cmd.ExecuteNonQuery();
-                }
-                using (var cmd = new SqlCommand("DELETE FROM TRANSACTION_LOG WHERE User_Id=@id", conn))
-                {
-                    cmd.Parameters.AddWithValue("@id", id);
-                    cmd.ExecuteNonQuery();
-                }
-                using (var cmd = new SqlCommand("DELETE FROM Users WHERE Id=@id", conn))
+                using (var cmd = new SqlCommand("UPDATE Users SET IsActive = 0 WHERE Id = @id", conn))
                 {
                     cmd.Parameters.AddWithValue("@id", id);
                     cmd.ExecuteNonQuery();
