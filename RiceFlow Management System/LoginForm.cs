@@ -101,6 +101,8 @@ namespace RiceFlow_Management_System
         private void txtPassword_KeyDown(object sender, KeyEventArgs e)
         { if (e.KeyCode == Keys.Enter) btnLogin_Click(sender, e); }
 
+    
+
         private void OpenEyeButtonLogin_Click(object sender, EventArgs e)
         {
             isPasswordVisible = true;
