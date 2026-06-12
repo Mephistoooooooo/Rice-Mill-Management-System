@@ -11,8 +11,9 @@ namespace RiceFlow_Management_System
         public int Id { get; set; }
         public Customer Customer { get; set; }
         public DateTime ScheduleDate { get; set; }
-        public string MillingType { get; set; } 
+        public DateTime DeliveryDate { get; set; }
+        public string MillingType { get; set; }
         public double QuantityKg { get; set; }
-        public string Status { get; set; } 
+        public string Status { get; set; }
     }
 }

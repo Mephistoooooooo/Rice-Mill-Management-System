@@ -37,6 +37,8 @@ namespace RiceFlow_Management_System
             dgvAccounts.Columns.Clear();
             dgvAccounts.Columns.Add("AccId", "#");
             dgvAccounts.Columns.Add("AccUsername", "Username");
+            dgvAccounts.Columns.Add("AccFullName", "Full Name");
+            dgvAccounts.Columns["AccFullName"].Width = 160;
             dgvAccounts.Columns.Add("AccRole", "Role");
 
             DataGridViewButtonColumn editBtn = new DataGridViewButtonColumn();
@@ -70,6 +72,9 @@ namespace RiceFlow_Management_System
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+
+            lblUsername.Text = AppData.CurrentFullName;
+            lblRole.Text = AppData.CurrentRole;
         }
 
         private void LoadAllDataFromDb()
@@ -224,7 +229,9 @@ namespace RiceFlow_Management_System
         {
             double totalSales = AppData.Orders.Sum(o => o.TotalAmount);
             double salesToday = AppData.Orders.Where(o => o.Date.Date == DateTime.Today).Sum(o => o.TotalAmount);
-            double totalExpenses = AppData.Expenses.Sum(ex => ex.Amount);
+            double totalExpenses = AppData.Expenses
+            .Where(ex => ex.Date.Date == DateTime.Today)
+            .Sum(ex => ex.Amount);
             double netProfit = totalSales - totalExpenses;
             int trackedCycles = AppData.Schedules.Count;
 
@@ -344,7 +351,7 @@ namespace RiceFlow_Management_System
             dgvAccounts.Rows.Clear();
             int rowNum = 1;
             foreach (var u in AppData.Users)
-                dgvAccounts.Rows.Add(rowNum++, u.Username, u.Role);
+                dgvAccounts.Rows.Add(rowNum++, u.Username, u.FullName, u.Role);
             lblAccountCount.Text = "Total Accounts: " + AppData.Users.Count;
         }
 
@@ -356,12 +363,13 @@ namespace RiceFlow_Management_System
 
     if (e.ColumnIndex == dgvAccounts.Columns["AccEdit"].Index)
     {
-        editingUserId = user.Id;
-        lblAddAccountTitle.Text = "Edit Account";
-        txtAccUsername.Text = user.Username;
-        txtAccPassword.Text = user.Password;
+         editingUserId = user.Id;
+         lblAddAccountTitle.Text = "Edit Account";
+         txtAccUsername.Text = user.Username;
+         txtAccFullName.Text = user.FullName; 
+         txtAccPassword.Text = user.Password;
 
-        cmbAccRole.Enabled = true;
+                cmbAccRole.Enabled = true;
         if (!cmbAccRole.Items.Contains("Owner"))
             cmbAccRole.Items.Add("Owner");
 
@@ -398,6 +406,7 @@ namespace RiceFlow_Management_System
             editingUserId = -1;
             lblAddAccountTitle.Text = "+ Add Account";
             txtAccUsername.Clear();
+            txtAccFullName.Clear();
             txtAccPassword.Clear();
             cmbAccRole.SelectedIndex = -1;
             cmbAccRole.Enabled = true;
@@ -409,6 +418,9 @@ namespace RiceFlow_Management_System
         {
             if (string.IsNullOrWhiteSpace(txtAccUsername.Text))
             { MessageBox.Show("Username is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
+
+            if (string.IsNullOrWhiteSpace(txtAccFullName.Text))
+            { MessageBox.Show("Full name is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccFullName.Focus(); return; }
 
             if (txtAccUsername.Text.Trim().Length < 3)
             { MessageBox.Show("Username must be at least 3 characters.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
@@ -432,8 +444,7 @@ namespace RiceFlow_Management_System
                 {
                     if (AppData.Users.Any(u => u.Username.ToLower() == username.ToLower()))
                     { MessageBox.Show("Username already exists.", "Duplicate", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtAccUsername.Focus(); return; }
-
-                    var newUser = new User { Username = username, Password = password, Role = role };
+                    var newUser = new User { Username = username, FullName = txtAccFullName.Text.Trim(), Password = password, Role = role };
                     DataBaseHelper.AddUser(newUser);
                     MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -446,6 +457,7 @@ namespace RiceFlow_Management_System
                     if (user != null)
                     {
                         user.Username = username;
+                        user.FullName = txtAccFullName.Text.Trim();
                         user.Password = password;
                         if (user.Role != "Owner") user.Role = role;
                         DataBaseHelper.UpdateUser(user);

@@ -84,6 +84,8 @@
             this.txtMContact = new System.Windows.Forms.TextBox();
             this.lblMDate = new System.Windows.Forms.Label();
             this.dtpMDate = new System.Windows.Forms.DateTimePicker();
+            this.lblDeliveryDate = new System.Windows.Forms.Label();
+            this.dtpDeliveryDate = new System.Windows.Forms.DateTimePicker();
             this.lblMType = new System.Windows.Forms.Label();
             this.cmbMType = new System.Windows.Forms.ComboBox();
             this.lblMQty = new System.Windows.Forms.Label();
@@ -622,7 +624,7 @@
             // 
             // pnlLowStock
             // 
-            this.pnlLowStock.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.pnlLowStock.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlLowStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.pnlLowStock.Controls.Add(this.lblLowStockTitle);
@@ -658,8 +660,8 @@
             // dgvLowStock
             // 
             this.dgvLowStock.AllowUserToAddRows = false;
-            this.dgvLowStock.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvLowStock.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvLowStock.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvLowStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -687,8 +689,8 @@
             // 
             // pnlRecentMilling
             // 
-            this.pnlRecentMilling.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlRecentMilling.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlRecentMilling.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.pnlRecentMilling.Controls.Add(this.lblRecentMillingTitle);
@@ -724,8 +726,8 @@
             // dgvRecentMilling
             // 
             this.dgvRecentMilling.AllowUserToAddRows = false;
-            this.dgvRecentMilling.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvRecentMilling.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvRecentMilling.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvRecentMilling.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -796,8 +798,8 @@
             // 
             // pnlMillingGrid
             // 
-            this.pnlMillingGrid.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlMillingGrid.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlMillingGrid.Controls.Add(this.dgvMillingSchedule);
             this.pnlMillingGrid.Location = new System.Drawing.Point(0, 0);
@@ -842,6 +844,8 @@
             this.pnlAddMilling.Controls.Add(this.txtMContact);
             this.pnlAddMilling.Controls.Add(this.lblMDate);
             this.pnlAddMilling.Controls.Add(this.dtpMDate);
+            this.pnlAddMilling.Controls.Add(this.lblDeliveryDate);
+            this.pnlAddMilling.Controls.Add(this.dtpDeliveryDate);
             this.pnlAddMilling.Controls.Add(this.lblMType);
             this.pnlAddMilling.Controls.Add(this.cmbMType);
             this.pnlAddMilling.Controls.Add(this.lblMQty);
@@ -850,7 +854,7 @@
             this.pnlAddMilling.Controls.Add(this.btnCancelMilling);
             this.pnlAddMilling.Location = new System.Drawing.Point(322, 89);
             this.pnlAddMilling.Name = "pnlAddMilling";
-            this.pnlAddMilling.Size = new System.Drawing.Size(440, 460);
+            this.pnlAddMilling.Size = new System.Drawing.Size(440, 500);
             this.pnlAddMilling.TabIndex = 8;
             this.pnlAddMilling.Visible = false;
             // 
@@ -938,9 +942,9 @@
             this.lblMDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
             this.lblMDate.Location = new System.Drawing.Point(20, 216);
             this.lblMDate.Name = "lblMDate";
-            this.lblMDate.Size = new System.Drawing.Size(92, 13);
+            this.lblMDate.Size = new System.Drawing.Size(82, 13);
             this.lblMDate.TabIndex = 7;
-            this.lblMDate.Text = "SCHEDULE DATE";
+            this.lblMDate.Text = "MILLING DATE";
             // 
             // dtpMDate
             // 
@@ -950,15 +954,34 @@
             this.dtpMDate.Size = new System.Drawing.Size(190, 23);
             this.dtpMDate.TabIndex = 8;
             // 
+            // lblDeliveryDate
+            // 
+            this.lblDeliveryDate.AutoSize = true;
+            this.lblDeliveryDate.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblDeliveryDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblDeliveryDate.Location = new System.Drawing.Point(230, 216);
+            this.lblDeliveryDate.Name = "lblDeliveryDate";
+            this.lblDeliveryDate.Size = new System.Drawing.Size(92, 13);
+            this.lblDeliveryDate.TabIndex = 15;
+            this.lblDeliveryDate.Text = "DELIVERY DATE";
+            // 
+            // dtpDeliveryDate
+            // 
+            this.dtpDeliveryDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDeliveryDate.Location = new System.Drawing.Point(230, 234);
+            this.dtpDeliveryDate.Name = "dtpDeliveryDate";
+            this.dtpDeliveryDate.Size = new System.Drawing.Size(190, 23);
+            this.dtpDeliveryDate.TabIndex = 9;
+            // 
             // lblMType
             // 
             this.lblMType.AutoSize = true;
             this.lblMType.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblMType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblMType.Location = new System.Drawing.Point(230, 216);
+            this.lblMType.Location = new System.Drawing.Point(20, 272);
             this.lblMType.Name = "lblMType";
             this.lblMType.Size = new System.Drawing.Size(82, 13);
-            this.lblMType.TabIndex = 9;
+            this.lblMType.TabIndex = 10;
             this.lblMType.Text = "MILLING TYPE";
             // 
             // cmbMType
@@ -972,20 +995,20 @@
             "Regular",
             "Premium",
             "Aromatic"});
-            this.cmbMType.Location = new System.Drawing.Point(230, 234);
+            this.cmbMType.Location = new System.Drawing.Point(20, 290);
             this.cmbMType.Name = "cmbMType";
-            this.cmbMType.Size = new System.Drawing.Size(190, 23);
-            this.cmbMType.TabIndex = 10;
+            this.cmbMType.Size = new System.Drawing.Size(400, 23);
+            this.cmbMType.TabIndex = 11;
             // 
             // lblMQty
             // 
             this.lblMQty.AutoSize = true;
             this.lblMQty.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblMQty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblMQty.Location = new System.Drawing.Point(20, 272);
+            this.lblMQty.Location = new System.Drawing.Point(20, 328);
             this.lblMQty.Name = "lblMQty";
             this.lblMQty.Size = new System.Drawing.Size(137, 13);
-            this.lblMQty.TabIndex = 11;
+            this.lblMQty.TabIndex = 12;
             this.lblMQty.Text = "MILLING QUANTITY (KG)";
             // 
             // txtMQty
@@ -994,10 +1017,10 @@
             this.txtMQty.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtMQty.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtMQty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.txtMQty.Location = new System.Drawing.Point(20, 290);
+            this.txtMQty.Location = new System.Drawing.Point(20, 346);
             this.txtMQty.Name = "txtMQty";
             this.txtMQty.Size = new System.Drawing.Size(400, 18);
-            this.txtMQty.TabIndex = 12;
+            this.txtMQty.TabIndex = 13;
             // 
             // btnSaveMilling
             // 
@@ -1007,10 +1030,10 @@
             this.btnSaveMilling.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveMilling.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSaveMilling.ForeColor = System.Drawing.Color.Black;
-            this.btnSaveMilling.Location = new System.Drawing.Point(20, 390);
+            this.btnSaveMilling.Location = new System.Drawing.Point(20, 440);
             this.btnSaveMilling.Name = "btnSaveMilling";
             this.btnSaveMilling.Size = new System.Drawing.Size(180, 36);
-            this.btnSaveMilling.TabIndex = 13;
+            this.btnSaveMilling.TabIndex = 14;
             this.btnSaveMilling.Text = "Save Schedule";
             this.btnSaveMilling.UseVisualStyleBackColor = false;
             this.btnSaveMilling.Click += new System.EventHandler(this.btnSaveMilling_Click);
@@ -1022,10 +1045,10 @@
             this.btnCancelMilling.FlatAppearance.BorderSize = 0;
             this.btnCancelMilling.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelMilling.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.btnCancelMilling.Location = new System.Drawing.Point(220, 390);
+            this.btnCancelMilling.Location = new System.Drawing.Point(220, 440);
             this.btnCancelMilling.Name = "btnCancelMilling";
             this.btnCancelMilling.Size = new System.Drawing.Size(180, 36);
-            this.btnCancelMilling.TabIndex = 14;
+            this.btnCancelMilling.TabIndex = 15;
             this.btnCancelMilling.Text = "Cancel";
             this.btnCancelMilling.UseVisualStyleBackColor = false;
             this.btnCancelMilling.Click += new System.EventHandler(this.btnCancelMilling_Click);
@@ -1097,8 +1120,8 @@
             // 
             // pnlInventoryGrid
             // 
-            this.pnlInventoryGrid.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlInventoryGrid.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlInventoryGrid.Controls.Add(this.dgvInventory);
             this.pnlInventoryGrid.Location = new System.Drawing.Point(0, 0);
@@ -1487,7 +1510,6 @@
             this.pnlRestock.ResumeLayout(false);
             this.pnlRestock.PerformLayout();
             this.ResumeLayout(false);
-
         }
         #endregion
 
@@ -1554,6 +1576,8 @@
         private System.Windows.Forms.TextBox txtMContact;
         private System.Windows.Forms.Label lblMDate;
         private System.Windows.Forms.DateTimePicker dtpMDate;
+        private System.Windows.Forms.Label lblDeliveryDate;
+        private System.Windows.Forms.DateTimePicker dtpDeliveryDate;
         private System.Windows.Forms.Label lblMType;
         private System.Windows.Forms.ComboBox cmbMType;
         private System.Windows.Forms.Label lblMQty;

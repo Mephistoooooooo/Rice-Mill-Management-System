@@ -25,6 +25,9 @@ namespace RiceFlow_Management_System
             btnClose.Location = new Point(pnlTitleBar.Width - 32, 0);
             btnMaximize.Location = new Point(pnlTitleBar.Width - 64, 0);
             btnMinimize.Location = new Point(pnlTitleBar.Width - 96, 0);
+
+            lblUsername.Text = AppData.CurrentFullName;
+            lblRole.Text = AppData.CurrentRole;
         }
 
         private void LoadAllDataFromDb()
@@ -109,7 +112,8 @@ namespace RiceFlow_Management_System
             dgvMillingSchedule.Columns.Add("CustName", "Customer Name");
             dgvMillingSchedule.Columns.Add("Address", "Address");
             dgvMillingSchedule.Columns.Add("Contact", "Contact");
-            dgvMillingSchedule.Columns.Add("Date", "Schedule Date");
+            dgvMillingSchedule.Columns.Add("Date", "Milling Date");
+            dgvMillingSchedule.Columns.Add("Delivery", "Delivery Date");
             dgvMillingSchedule.Columns.Add("Type", "Milling Type");
             dgvMillingSchedule.Columns.Add("Qty", "Qty (kg)");
             dgvMillingSchedule.Columns.Add("Status", "Status");
@@ -124,12 +128,13 @@ namespace RiceFlow_Management_System
             dgvMillingSchedule.Columns.Add(editBtn);
 
             dgvMillingSchedule.Columns["SchedId"].Width = 40;
-            dgvMillingSchedule.Columns["CustName"].Width = 140;
-            dgvMillingSchedule.Columns["Address"].Width = 130;
-            dgvMillingSchedule.Columns["Contact"].Width = 110;
-            dgvMillingSchedule.Columns["Date"].Width = 100;
+            dgvMillingSchedule.Columns["CustName"].Width = 130;
+            dgvMillingSchedule.Columns["Address"].Width = 120;
+            dgvMillingSchedule.Columns["Contact"].Width = 100;
+            dgvMillingSchedule.Columns["Date"].Width = 90;
+            dgvMillingSchedule.Columns["Delivery"].Width = 90;
             dgvMillingSchedule.Columns["Type"].Width = 90;
-            dgvMillingSchedule.Columns["Qty"].Width = 90;
+            dgvMillingSchedule.Columns["Qty"].Width = 80;
             dgvMillingSchedule.Columns["Status"].Width = 80;
             dgvMillingSchedule.ReadOnly = false;
             dgvMillingSchedule.CellClick += dgvMillingSchedule_CellClick;
@@ -222,8 +227,11 @@ namespace RiceFlow_Management_System
         {
             dgvMillingSchedule.Rows.Clear();
             foreach (var s in AppData.Schedules)
-                dgvMillingSchedule.Rows.Add(s.Id, s.Customer.Name, s.Customer.Address, s.Customer.ContactNumber,
-                    s.ScheduleDate.ToShortDateString(), s.MillingType, s.QuantityKg + " kg", s.Status);
+                dgvMillingSchedule.Rows.Add(
+                    s.Id, s.Customer.Name, s.Customer.Address, s.Customer.ContactNumber,
+                    s.ScheduleDate.ToShortDateString(),
+                    s.DeliveryDate.ToShortDateString(),
+                    s.MillingType, s.QuantityKg + " kg", s.Status);
             lblMillingCount.Text = "Total Schedules: " + AppData.Schedules.Count;
         }
 
@@ -270,7 +278,7 @@ namespace RiceFlow_Management_System
             txtMCustName.Clear();
             txtMAddress.Clear();
             txtMContact.Clear();
-            dtpMDate.Value = DateTime.Now;
+            dtpDeliveryDate.Value = DateTime.Now;
             cmbMType.SelectedIndex = -1;
             txtMQty.Clear();
             pnlAddMilling.Visible = true;
@@ -285,8 +293,13 @@ namespace RiceFlow_Management_System
             if (string.IsNullOrWhiteSpace(txtMAddress.Text))
             { MessageBox.Show("Address is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtMAddress.Focus(); return; }
 
-            if (string.IsNullOrWhiteSpace(txtMContact.Text) ||
-            !(txtMContact.Text.Length == 11 && txtMContact.Text.StartsWith("09")) &&
+            if (string.IsNullOrWhiteSpace(txtMContact.Text))
+            {
+                MessageBox.Show("Contact number cannot be empty.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMContact.Focus(); return;
+            }
+
+            if (!(txtMContact.Text.Length == 11 && txtMContact.Text.StartsWith("09")) &&
             !(txtMContact.Text.Length == 13 && txtMContact.Text.StartsWith("+63")))
             {
                 MessageBox.Show("Enter a valid contact number (09XXXXXXXXX or +63XXXXXXXXXX).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -316,6 +329,7 @@ namespace RiceFlow_Management_System
                 {
                     Customer = cust,
                     ScheduleDate = dtpMDate.Value,
+                    DeliveryDate = dtpDeliveryDate.Value,
                     MillingType = cmbMType.SelectedItem.ToString(),
                     QuantityKg = qty,
                     Status = "Pending"
@@ -349,7 +363,9 @@ namespace RiceFlow_Management_System
             if (e.ColumnIndex == dgvMillingSchedule.Columns["Edit"].Index && e.RowIndex >= 0)
             {
                 var sched = AppData.Schedules[e.RowIndex];
-                string next = sched.Status == "Pending" ? "Completed" : "Pending";
+                string next = sched.Status == "Pending" ? "On-going"
+                            : sched.Status == "On-going" ? "Completed"
+                            : "Pending";
 
                 if (MessageBox.Show($"Change status of {sched.Customer.Name}'s schedule to '{next}'?",
                     "Update Status", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)

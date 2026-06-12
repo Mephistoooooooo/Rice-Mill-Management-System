@@ -13,6 +13,7 @@ namespace RiceFlow_Management_System
         public string RiceType { get; set; }
         public double Stock { get; set; }
         public double Price { get; set; }
+        public double InitialPrice { get; set; }
         public double Threshold { get; set; }
     }
 }

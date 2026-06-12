@@ -22,5 +22,6 @@ namespace RiceFlow_Management_System
         public double PricePerKg { get; set; }
         public double TotalAmount { get; set; }
         public string Status { get; set; }
+        public string SessionId { get; set; }
     }
 }

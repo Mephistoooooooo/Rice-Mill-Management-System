@@ -50,6 +50,7 @@ namespace RiceFlow_Management_System
                     AppData.CurrentUsername = username;
                     AppData.CurrentRole = role;
                     AppData.CurrentUserId = DataBaseHelper.GetUserId(username);
+                    AppData.CurrentFullName = DataBaseHelper.GetFullName(AppData.CurrentUserId);
 
                     if (role == "Secretary")
                     { new SecretaryForm().Show(); this.Hide(); }

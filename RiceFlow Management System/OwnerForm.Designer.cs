@@ -117,6 +117,8 @@ namespace RiceFlow_Management_System
             this.lblAddAccountTitle = new System.Windows.Forms.Label();
             this.lblAccUsername = new System.Windows.Forms.Label();
             this.txtAccUsername = new System.Windows.Forms.TextBox();
+            this.lblAccFullName = new System.Windows.Forms.Label();
+            this.txtAccFullName = new System.Windows.Forms.TextBox();
             this.lblAccPassword = new System.Windows.Forms.Label();
             this.txtAccPassword = new System.Windows.Forms.TextBox();
             this.lblAccRole = new System.Windows.Forms.Label();
@@ -585,9 +587,9 @@ namespace RiceFlow_Management_System
             this.lblCard2Label.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
             this.lblCard2Label.Location = new System.Drawing.Point(12, 14);
             this.lblCard2Label.Name = "lblCard2Label";
-            this.lblCard2Label.Size = new System.Drawing.Size(89, 13);
+            this.lblCard2Label.Size = new System.Drawing.Size(96, 13);
             this.lblCard2Label.TabIndex = 0;
-            this.lblCard2Label.Text = "TOTAL EXPENSES";
+            this.lblCard2Label.Text = "EXPENSES TODAY";
             // 
             // lblCard2Value
             // 
@@ -666,8 +668,8 @@ namespace RiceFlow_Management_System
             // 
             // pnlRecentTrans
             // 
-            this.pnlRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlRecentTrans.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.pnlRecentTrans.Controls.Add(this.lblRecentTransTitle);
@@ -703,8 +705,8 @@ namespace RiceFlow_Management_System
             // dgvRecentTrans
             // 
             this.dgvRecentTrans.AllowUserToAddRows = false;
-            this.dgvRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvRecentTrans.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvRecentTrans.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvRecentTrans.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -900,8 +902,8 @@ namespace RiceFlow_Management_System
             // dgvCustomerSummary
             // 
             this.dgvCustomerSummary.AllowUserToAddRows = false;
-            this.dgvCustomerSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvCustomerSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCustomerSummary.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvCustomerSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -1061,9 +1063,7 @@ namespace RiceFlow_Management_System
             this.cmbExpenseType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.cmbExpenseType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbExpenseType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.cmbExpenseType.Items.AddRange(new object[] {
-            "Hand Fee",
-            "Cargo Fee"});
+            this.cmbExpenseType.Items.AddRange(new object[] { "Hand Fee", "Cargo Fee" });
             this.cmbExpenseType.Location = new System.Drawing.Point(20, 134);
             this.cmbExpenseType.Name = "cmbExpenseType";
             this.cmbExpenseType.Size = new System.Drawing.Size(400, 23);
@@ -1200,8 +1200,8 @@ namespace RiceFlow_Management_System
             // dgvActivityLog
             // 
             this.dgvActivityLog.AllowUserToAddRows = false;
-            this.dgvActivityLog.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvActivityLog.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvActivityLog.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvActivityLog.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -1270,8 +1270,8 @@ namespace RiceFlow_Management_System
             // dgvAccounts
             // 
             this.dgvAccounts.AllowUserToAddRows = false;
-            this.dgvAccounts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvAccounts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvAccounts.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.dgvAccounts.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -1285,12 +1285,14 @@ namespace RiceFlow_Management_System
             this.dgvAccounts.Size = new System.Drawing.Size(824, 435);
             this.dgvAccounts.TabIndex = 3;
             // 
-            // pnlAddAccount
+            // pnlAddAccount — updated with FullName field, all controls properly spaced
             // 
             this.pnlAddAccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(58)))));
             this.pnlAddAccount.Controls.Add(this.lblAddAccountTitle);
             this.pnlAddAccount.Controls.Add(this.lblAccUsername);
             this.pnlAddAccount.Controls.Add(this.txtAccUsername);
+            this.pnlAddAccount.Controls.Add(this.lblAccFullName);
+            this.pnlAddAccount.Controls.Add(this.txtAccFullName);
             this.pnlAddAccount.Controls.Add(this.lblAccPassword);
             this.pnlAddAccount.Controls.Add(this.txtAccPassword);
             this.pnlAddAccount.Controls.Add(this.lblAccRole);
@@ -1299,7 +1301,7 @@ namespace RiceFlow_Management_System
             this.pnlAddAccount.Controls.Add(this.btnCancelAccount);
             this.pnlAddAccount.Location = new System.Drawing.Point(322, 150);
             this.pnlAddAccount.Name = "pnlAddAccount";
-            this.pnlAddAccount.Size = new System.Drawing.Size(440, 320);
+            this.pnlAddAccount.Size = new System.Drawing.Size(440, 370);
             this.pnlAddAccount.TabIndex = 10;
             this.pnlAddAccount.Visible = false;
             // 
@@ -1319,7 +1321,7 @@ namespace RiceFlow_Management_System
             this.lblAccUsername.AutoSize = true;
             this.lblAccUsername.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblAccUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblAccUsername.Location = new System.Drawing.Point(20, 60);
+            this.lblAccUsername.Location = new System.Drawing.Point(20, 58);
             this.lblAccUsername.Name = "lblAccUsername";
             this.lblAccUsername.Size = new System.Drawing.Size(68, 13);
             this.lblAccUsername.TabIndex = 1;
@@ -1331,20 +1333,42 @@ namespace RiceFlow_Management_System
             this.txtAccUsername.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtAccUsername.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtAccUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.txtAccUsername.Location = new System.Drawing.Point(20, 78);
+            this.txtAccUsername.Location = new System.Drawing.Point(20, 76);
             this.txtAccUsername.Name = "txtAccUsername";
             this.txtAccUsername.Size = new System.Drawing.Size(400, 18);
             this.txtAccUsername.TabIndex = 2;
+            // 
+            // lblAccFullName
+            // 
+            this.lblAccFullName.AutoSize = true;
+            this.lblAccFullName.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblAccFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
+            this.lblAccFullName.Location = new System.Drawing.Point(20, 106);
+            this.lblAccFullName.Name = "lblAccFullName";
+            this.lblAccFullName.Size = new System.Drawing.Size(65, 13);
+            this.lblAccFullName.TabIndex = 3;
+            this.lblAccFullName.Text = "FULL NAME";
+            // 
+            // txtAccFullName
+            // 
+            this.txtAccFullName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
+            this.txtAccFullName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtAccFullName.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtAccFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
+            this.txtAccFullName.Location = new System.Drawing.Point(20, 124);
+            this.txtAccFullName.Name = "txtAccFullName";
+            this.txtAccFullName.Size = new System.Drawing.Size(400, 18);
+            this.txtAccFullName.TabIndex = 4;
             // 
             // lblAccPassword
             // 
             this.lblAccPassword.AutoSize = true;
             this.lblAccPassword.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblAccPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblAccPassword.Location = new System.Drawing.Point(20, 112);
+            this.lblAccPassword.Location = new System.Drawing.Point(20, 156);
             this.lblAccPassword.Name = "lblAccPassword";
             this.lblAccPassword.Size = new System.Drawing.Size(67, 13);
-            this.lblAccPassword.TabIndex = 3;
+            this.lblAccPassword.TabIndex = 5;
             this.lblAccPassword.Text = "PASSWORD";
             // 
             // txtAccPassword
@@ -1353,20 +1377,20 @@ namespace RiceFlow_Management_System
             this.txtAccPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtAccPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtAccPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.txtAccPassword.Location = new System.Drawing.Point(20, 130);
+            this.txtAccPassword.Location = new System.Drawing.Point(20, 174);
             this.txtAccPassword.Name = "txtAccPassword";
             this.txtAccPassword.Size = new System.Drawing.Size(400, 18);
-            this.txtAccPassword.TabIndex = 4;
+            this.txtAccPassword.TabIndex = 6;
             // 
             // lblAccRole
             // 
             this.lblAccRole.AutoSize = true;
             this.lblAccRole.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.lblAccRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(143)))), ((int)(((byte)(168)))));
-            this.lblAccRole.Location = new System.Drawing.Point(20, 164);
+            this.lblAccRole.Location = new System.Drawing.Point(20, 208);
             this.lblAccRole.Name = "lblAccRole";
             this.lblAccRole.Size = new System.Drawing.Size(34, 13);
-            this.lblAccRole.TabIndex = 5;
+            this.lblAccRole.TabIndex = 7;
             this.lblAccRole.Text = "ROLE";
             // 
             // cmbAccRole
@@ -1374,13 +1398,11 @@ namespace RiceFlow_Management_System
             this.cmbAccRole.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(29)))), ((int)(((byte)(39)))));
             this.cmbAccRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbAccRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.cmbAccRole.Items.AddRange(new object[] {
-            "Staff",
-            "Secretary"});
-            this.cmbAccRole.Location = new System.Drawing.Point(20, 182);
+            this.cmbAccRole.Items.AddRange(new object[] { "Staff", "Secretary" });
+            this.cmbAccRole.Location = new System.Drawing.Point(20, 226);
             this.cmbAccRole.Name = "cmbAccRole";
             this.cmbAccRole.Size = new System.Drawing.Size(400, 23);
-            this.cmbAccRole.TabIndex = 6;
+            this.cmbAccRole.TabIndex = 8;
             // 
             // btnSaveAccount
             // 
@@ -1390,10 +1412,10 @@ namespace RiceFlow_Management_System
             this.btnSaveAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveAccount.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSaveAccount.ForeColor = System.Drawing.Color.Black;
-            this.btnSaveAccount.Location = new System.Drawing.Point(20, 240);
+            this.btnSaveAccount.Location = new System.Drawing.Point(20, 296);
             this.btnSaveAccount.Name = "btnSaveAccount";
             this.btnSaveAccount.Size = new System.Drawing.Size(180, 36);
-            this.btnSaveAccount.TabIndex = 7;
+            this.btnSaveAccount.TabIndex = 9;
             this.btnSaveAccount.Text = "Save Account";
             this.btnSaveAccount.UseVisualStyleBackColor = false;
             this.btnSaveAccount.Click += new System.EventHandler(this.btnSaveAccount_Click);
@@ -1405,10 +1427,10 @@ namespace RiceFlow_Management_System
             this.btnCancelAccount.FlatAppearance.BorderSize = 0;
             this.btnCancelAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelAccount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.btnCancelAccount.Location = new System.Drawing.Point(220, 240);
+            this.btnCancelAccount.Location = new System.Drawing.Point(220, 296);
             this.btnCancelAccount.Name = "btnCancelAccount";
             this.btnCancelAccount.Size = new System.Drawing.Size(180, 36);
-            this.btnCancelAccount.TabIndex = 8;
+            this.btnCancelAccount.TabIndex = 10;
             this.btnCancelAccount.Text = "Cancel";
             this.btnCancelAccount.UseVisualStyleBackColor = false;
             this.btnCancelAccount.Click += new System.EventHandler(this.btnCancelAccount_Click);
@@ -1500,7 +1522,6 @@ namespace RiceFlow_Management_System
             this.pnlAddAccount.ResumeLayout(false);
             this.pnlAddAccount.PerformLayout();
             this.ResumeLayout(false);
-
         }
         #endregion
 
@@ -1597,6 +1618,8 @@ namespace RiceFlow_Management_System
         private System.Windows.Forms.Label lblAddAccountTitle;
         private System.Windows.Forms.Label lblAccUsername;
         private System.Windows.Forms.TextBox txtAccUsername;
+        private System.Windows.Forms.Label lblAccFullName;
+        private System.Windows.Forms.TextBox txtAccFullName;
         private System.Windows.Forms.Label lblAccPassword;
         private System.Windows.Forms.TextBox txtAccPassword;
         private System.Windows.Forms.Label lblAccRole;

@@ -15,5 +15,6 @@ namespace RiceFlow_Management_System
         public double TotalAmount { get; set; }
         public DateTime Date { get; set; }
         public string Status { get; set; }
+        public string SessionId { get; set; }
     }
 }
